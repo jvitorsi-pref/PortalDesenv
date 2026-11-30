@@ -57,6 +57,8 @@ namespace WebInterface.AreaRestrita.AdmSiga.Cursos
         {
             Response.Cache.SetCacheability(HttpCacheability.NoCache);
             Response.Cache.SetNoStore();
+            // O painel é apenas alternativa ao SweetAlert e não deve reaparecer no próximo postback.
+            if (IsPostBack) pnlErroAcao.Visible = false;
             if (!IsPostBack)
             {
                 Session.Remove(ChaveAula);
@@ -156,12 +158,15 @@ namespace WebInterface.AreaRestrita.AdmSiga.Cursos
             lblAviso.Text = HttpUtility.HtmlEncode(texto);
             lblAviso.CssClass = erro ? "aviso erro" : "aviso";
             lblAviso.Visible = true;
+            AvisoCurso.Exibir(this, texto, erro, lblAviso);
         }
 
         private void ErroAcao(string texto)
         {
             lblErroAcao.Text = HttpUtility.HtmlEncode(texto);
             pnlErroAcao.Visible = true;
+            pnlPresenca.Visible = Session[ChaveAula] is int;
+            AvisoCurso.Exibir(this, texto, true, pnlErroAcao);
         }
 
         protected void btnFecharErro_Click(object sender, EventArgs e)
@@ -513,9 +518,14 @@ namespace WebInterface.AreaRestrita.AdmSiga.Cursos
             if (assunto.Length == 0 || assunto.Length > 200 || mensagem.Length == 0 ||
                 mensagem.Length > 2000 || !mensagem.Contains(Local))
             {
-                lblErroPrevia.Text = HttpUtility.HtmlEncode("Revise assunto (até 200 caracteres), mensagem (até 2000) e mantenha o local informado.");
-                lblErroPrevia.Visible = true;
+                var mensagens = new List<string>();
+                var campos = new List<string>();
+                if (assunto.Length == 0 || assunto.Length > 200)
+                { mensagens.Add("Informe o assunto (até 200 caracteres)."); campos.Add(txtAssunto.ID); }
+                if (mensagem.Length == 0 || mensagem.Length > 2000 || !mensagem.Contains(Local))
+                { mensagens.Add("Informe a mensagem (até 2000 caracteres) e mantenha o local informado."); campos.Add(txtMensagem.ID); }
                 pnlPrevia.Visible = true;
+                AvisoCurso.Validar(this, mensagens, campos, lblErroPrevia);
                 return;
             }
             try
@@ -602,7 +612,11 @@ namespace WebInterface.AreaRestrita.AdmSiga.Cursos
                 Session[ChaveModo] = "P_EDIT";
                 CarregarGrid(aula);
                 pnlPresenca.Visible = true;
-                Aviso("Revise as presenças; clique em Confirmar presença para recalcular a conclusão.", false);
+                string orientacao = "Revise as presenças; clique em Confirmar presença para recalcular a conclusão.";
+                lblAviso.Text = HttpUtility.HtmlEncode(orientacao);
+                lblAviso.CssClass = "aviso";
+                lblAviso.Visible = true;
+                AvisoCurso.Atencao(this, orientacao); // A orientação deve continuar visível após o aviso.
             }
             catch (Exception ex) { ErroAcao(CursoAlunoDAL.MensagemErro(ex, "Não foi possível editar as presenças.")); }
         }
@@ -686,9 +700,14 @@ namespace WebInterface.AreaRestrita.AdmSiga.Cursos
             string mensagem = (txtMensagemCertificado.Text ?? "").Trim();
             if (assunto.Length == 0 || assunto.Length > 200 || mensagem.Length == 0 || mensagem.Length > 2000)
             {
-                lblErroCertificados.Text = HttpUtility.HtmlEncode("Revise assunto (até 200 caracteres) e mensagem (até 2000 caracteres).");
-                lblErroCertificados.Visible = true;
+                var mensagens = new List<string>();
+                var campos = new List<string>();
+                if (assunto.Length == 0 || assunto.Length > 200)
+                { mensagens.Add("Informe o assunto (até 200 caracteres)."); campos.Add(txtAssuntoCertificado.ID); }
+                if (mensagem.Length == 0 || mensagem.Length > 2000)
+                { mensagens.Add("Informe a mensagem (até 2000 caracteres)."); campos.Add(txtMensagemCertificado.ID); }
                 pnlCertificados.Visible = true;
+                AvisoCurso.Validar(this, mensagens, campos, lblErroCertificados);
                 return;
             }
             try
@@ -805,6 +824,7 @@ namespace WebInterface.AreaRestrita.AdmSiga.Cursos
                 lblErroCertificados.Visible = true;
                 pnlErroAcao.Visible = false;
                 pnlCertificados.Visible = true;
+                AvisoCurso.Exibir(this, mensagem, true, lblErroCertificados);
             }
             else ErroAcao(mensagem);
         }

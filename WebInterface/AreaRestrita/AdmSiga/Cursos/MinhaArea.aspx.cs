@@ -120,7 +120,8 @@ namespace WebInterface.AreaRestrita.AdmSiga.Cursos
             string cpf = Digitos(txtCpf.Text);
             if (!CpfValido(cpf))
             {
-                ErroIdentificacao("Informe um CPF válido para continuar.");
+                AvisoCurso.Validar(this, new List<string> { "Informe um CPF válido para continuar." },
+                    new List<string> { txtCpf.ID }, lblErro);
                 return;
             }
             try
@@ -398,21 +399,21 @@ namespace WebInterface.AreaRestrita.AdmSiga.Cursos
                 camposErro.Add(campoArea.ID);
             }
 
-            if (!validador.ValidaDDL(this, campoSecretaria) ||
+            if (campoSecretaria.SelectedIndex <= 0 ||
                 string.IsNullOrWhiteSpace(campoSecretaria.SelectedValue) ||
                 campoSecretaria.Items.FindByValue(campoSecretaria.SelectedValue) == null)
             {
                 mensagensErro.Add("Selecione uma secretaria válida.");
                 camposErro.Add(campoSecretaria.ID);
             }
-            if (!validador.ValidaDDL(this, campoNivelGeo) ||
+            if (campoNivelGeo.SelectedIndex <= 0 ||
                 string.IsNullOrWhiteSpace(campoNivelGeo.SelectedValue) ||
                 campoNivelGeo.Items.FindByValue(campoNivelGeo.SelectedValue) == null)
             {
                 mensagensErro.Add("Selecione seu nível de geoprocessamento.");
                 camposErro.Add(campoNivelGeo.ID);
             }
-            if (!validador.ValidaDDL(this, campoNivelQgis) ||
+            if (campoNivelQgis.SelectedIndex <= 0 ||
                 string.IsNullOrWhiteSpace(campoNivelQgis.SelectedValue) ||
                 campoNivelQgis.Items.FindByValue(campoNivelQgis.SelectedValue) == null)
             {
@@ -428,10 +429,7 @@ namespace WebInterface.AreaRestrita.AdmSiga.Cursos
 
             if (mensagensErro.Count == 0) return true;
             // O helper do portal destaca os campos e apresenta todos os avisos juntos.
-            validador.DisparaMensagemErro(this, mensagensErro, camposErro);
-            string resumo = string.Join(" • ", mensagensErro);
-            if (cadastro) ErroCadastro(resumo);
-            else Aviso(resumo, true); // Resumo acessível caso o navegador bloqueie o script.
+            AvisoCurso.Validar(this, mensagensErro, camposErro, cadastro ? lblCadastroErro : lblAviso);
             return false;
         }
 
@@ -716,6 +714,7 @@ namespace WebInterface.AreaRestrita.AdmSiga.Cursos
             lblErroAvaliacao.Text = HttpUtility.HtmlEncode(mensagem);
             lblErroAvaliacao.Visible = true;
             pnlAvaliacao.Visible = true;
+            AvisoCurso.Exibir(this, mensagem, true, lblErroAvaliacao);
         }
 
         protected void btnEnviarAvaliacao_Click(object sender, EventArgs e)
@@ -735,7 +734,14 @@ namespace WebInterface.AreaRestrita.AdmSiga.Cursos
             if (!int.TryParse(ddlNotaAvaliacao.SelectedValue, out nota) || nota < 1 || nota > 5 ||
                 texto.Length < 1 || texto.Length > 2000 || Encoding.UTF8.GetByteCount(texto) > 4000)
             {
-                ErroAvaliacao("Escolha uma nota de 1 a 5 e escreva até 2000 caracteres (máximo de 4000 bytes em UTF-8).");
+                var mensagens = new List<string>();
+                var campos = new List<string>();
+                if (!int.TryParse(ddlNotaAvaliacao.SelectedValue, out nota) || nota < 1 || nota > 5)
+                { mensagens.Add("Escolha uma nota de 1 a 5."); campos.Add(ddlNotaAvaliacao.ID); }
+                if (texto.Length < 1 || texto.Length > 2000 || Encoding.UTF8.GetByteCount(texto) > 4000)
+                { mensagens.Add("Escreva até 2000 caracteres (máximo de 4000 bytes em UTF-8)."); campos.Add(txtAvaliacao.ID); }
+                pnlAvaliacao.Visible = true;
+                AvisoCurso.Validar(this, mensagens, campos, lblErroAvaliacao);
                 return;
             }
             try
@@ -844,12 +850,14 @@ namespace WebInterface.AreaRestrita.AdmSiga.Cursos
         {
             lblErro.Text = HttpUtility.HtmlEncode(texto);
             lblErro.Visible = true;
+            AvisoCurso.Exibir(this, texto, true, lblErro);
         }
 
         private void ErroCadastro(string texto)
         {
             lblCadastroErro.Text = HttpUtility.HtmlEncode(texto);
             lblCadastroErro.Visible = true;
+            AvisoCurso.Exibir(this, texto, true, lblCadastroErro);
         }
 
         private void Aviso(string texto, bool erro)
@@ -857,6 +865,7 @@ namespace WebInterface.AreaRestrita.AdmSiga.Cursos
             lblAviso.Text = HttpUtility.HtmlEncode(texto);
             lblAviso.CssClass = erro ? "mensagem erro" : "mensagem";
             lblAviso.Visible = true;
+            AvisoCurso.Exibir(this, texto, erro, lblAviso);
         }
 
         protected string E(object valor)

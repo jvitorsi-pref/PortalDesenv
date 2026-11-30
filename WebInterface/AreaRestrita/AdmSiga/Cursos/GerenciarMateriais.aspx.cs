@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Configuration;
 using System.Data;
+using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Web;
@@ -63,6 +64,7 @@ namespace WebInterface.AreaRestrita.AdmSiga.Cursos
             lblAviso.Text = HttpUtility.HtmlEncode(texto);
             lblAviso.CssClass = erro ? "aviso erro" : "aviso";
             lblAviso.Visible = true;
+            AvisoCurso.Exibir(this, texto, erro, lblAviso);
         }
 
         private void Lista()
@@ -158,12 +160,17 @@ namespace WebInterface.AreaRestrita.AdmSiga.Cursos
         {
             int curso;
             string titulo = (txtTitulo.Text ?? "").Trim(), descricao = (txtDescricao.Text ?? "").Trim();
-            if (!int.TryParse(ddlCurso.SelectedValue, out curso) || titulo.Length == 0 ||
-                titulo.Length > 200 || descricao.Length > 500)
-            {
-                Aviso("Confira o curso, título e descrição.", true);
-                return;
-            }
+            var mensagens = new List<string>();
+            var campos = new List<string>();
+            var validador = new Validacao();
+            if (!int.TryParse(ddlCurso.SelectedValue, out curso))
+            { mensagens.Add("Selecione um curso."); campos.Add(ddlCurso.ID); }
+            if (!validador.ValidaTXT(this, txtTitulo) || titulo.Length > 200)
+            { mensagens.Add("Informe o título (até 200 caracteres)."); campos.Add(txtTitulo.ID); }
+            if (descricao.Length > 500)
+            { mensagens.Add("A descrição deve ter no máximo 500 caracteres."); campos.Add(txtDescricao.ID); }
+            if (mensagens.Count > 0)
+            { AvisoCurso.Validar(this, mensagens, campos, lblAviso); return; }
             string antigo = null;
             try
             {
@@ -182,7 +189,8 @@ namespace WebInterface.AreaRestrita.AdmSiga.Cursos
             }
             if (!Material.HasValue && !uplArquivo.HasFile)
             {
-                Aviso("Selecione um arquivo.", true);
+                AvisoCurso.Validar(this, new List<string> { "Selecione um arquivo." },
+                    new List<string> { uplArquivo.ID }, lblAviso);
                 return;
             }
             string novo = null, caminho = null;
@@ -195,7 +203,8 @@ namespace WebInterface.AreaRestrita.AdmSiga.Cursos
                         uplArquivo.PostedFile.ContentLength < 1 ||
                         uplArquivo.PostedFile.ContentLength > 10 * 1024 * 1024)
                     {
-                        Aviso("Arquivo inválido ou maior que 10 MB.", true);
+                        AvisoCurso.Validar(this, new List<string> { "Arquivo inválido ou maior que 10 MB." },
+                            new List<string> { uplArquivo.ID }, lblAviso);
                         return;
                     }
                     string raiz = "C:/Sites/PORTAL/ARQUIVOS/CURSOS";

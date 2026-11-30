@@ -2,7 +2,8 @@
 <%@ Register Src="~/AreaRestrita/Controles/BotaoSair.ascx" TagName="BotaoSair" TagPrefix="uc" %>
 <%@ Register Src="~/AreaRestrita/Controles/BotaoVoltar.ascx" TagName="BotaoVoltar" TagPrefix="uc" %>
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
-    <link rel="stylesheet" type="text/css" href='<%= ResolveUrl("~/AreaRestrita/AdmSiga/Cursos/CursosSIGA.css") %>' />
+    <link rel="stylesheet" href='<%= ResolveUrl("~/AreaRestrita/AdmSiga/Cursos/CursosSIGA.css") %>' />
+    <script src='<%= ResolveUrl("~/AreaRestrita/AdmSiga/Cursos/ValidacaoCursos.js") %>'></script>
     <style type="text/css">
         /* AreaNaveg, botao, ComboBox, caixa_texto_menor e DtaGrid vêm do Portal. */
         .presenca-curso .AreaNaveg { width: 100%; max-width: 100%; height: auto !important; min-height: 0 !important; margin: 0; padding: 18px; box-sizing: border-box; background: #f4f4f4; }
@@ -84,13 +85,13 @@
                         <h2 class="Subtitulo">Prévia do e-mail de lembrete</h2>
                         <asp:Label ID="lblDestinatarios" runat="server" CssClass="aviso" />
                         <asp:Label ID="lblErroPrevia" runat="server" CssClass="aviso erro" Visible="false" role="alert" />
-                        <div class="campo"><label for="<%= txtAssunto.ClientID %>">Assunto do e-mail (fora do corpo)</label><asp:TextBox ID="txtAssunto" runat="server" CssClass="caixa_texto_menor" Width="100%" MaxLength="200" /></div>
+                        <div class="campo"><label id="lbltxtAssunto" for="<%= txtAssunto.ClientID %>">Assunto do e-mail (fora do corpo)</label><asp:TextBox ID="txtAssunto" runat="server" CssClass="caixa_texto_menor" Width="100%" MaxLength="200" /></div>
                         <table class="email-cabecalho"><tbody>
                             <tr><td><img src="https://siga.santoandre.sp.gov.br/Includes/Imagens/Logo_Siga_Nome_540x86.png" alt="SIGA — Sistema de Informações Geográficas Andreense" /></td></tr>
                             <tr><td style="text-align:right"><asp:Label ID="lblDataEmail" runat="server" /></td></tr>
                         </tbody></table>
                         <p class="email-saudacao">Sr(a). <asp:Label ID="lblNomeDestinatario" runat="server" /></p>
-                        <div class="campo email-mensagem"><label for="<%= txtMensagem.ClientID %>">Mensagem (editável; mantenha o local)</label><asp:TextBox ID="txtMensagem" runat="server" CssClass="caixa_texto_menor" Width="100%" TextMode="MultiLine" Rows="7" /></div>
+                        <div class="campo email-mensagem"><label id="lbltxtMensagem" for="<%= txtMensagem.ClientID %>">Mensagem (editável; mantenha o local)</label><asp:TextBox ID="txtMensagem" runat="server" CssClass="caixa_texto_menor" Width="100%" TextMode="MultiLine" Rows="7" /></div>
                         <div class="email-assinatura"><strong style="color:blue">Equipe Siga</strong><br />Gerência de Geoinformação<br />Secretaria de Inovação e Tecnologia<br />Prefeitura Municipal de Santo André</div>
                         <img class="email-brasao" src="https://siga.santoandre.sp.gov.br/Includes/Imagens/imgPSA.png" alt="Prefeitura Municipal de Santo André" />
                         <div class="email-assinatura">Atenciosamente,<br /><strong>SIGA</strong><br />Sistema de Informações Geográficas Andreense</div>
@@ -106,14 +107,14 @@
                         <asp:Label ID="lblCertificados" runat="server" CssClass="aviso" />
                         <asp:Label ID="lblErroCertificados" runat="server" CssClass="aviso erro" role="alert" Visible="false" />
                         <p>Revise o assunto e a mensagem que acompanharão o PDF individual de cada concluinte. O anexo não muda.</p>
-                        <div class="campo"><label for="<%= txtAssuntoCertificado.ClientID %>">Assunto do e-mail (fora do corpo)</label>
+                        <div class="campo"><label id="lbltxtAssuntoCertificado" for="<%= txtAssuntoCertificado.ClientID %>">Assunto do e-mail (fora do corpo)</label>
                             <asp:TextBox ID="txtAssuntoCertificado" runat="server" CssClass="caixa_texto_menor" Width="100%" MaxLength="200" /></div>
                         <table class="email-cabecalho"><tbody>
                             <tr><td><img src="https://siga.santoandre.sp.gov.br/Includes/Imagens/Logo_Siga_Nome_540x86.png" alt="SIGA — Sistema de Informações Geográficas Andreense" /></td></tr>
                             <tr><td style="text-align:right"><asp:Label ID="lblDataCertEmail" runat="server" /></td></tr>
                         </tbody></table>
                         <p class="email-saudacao">Sr(a). <asp:Label ID="lblNomeCertEmail" runat="server" /></p>
-                        <div class="campo email-mensagem"><label for="<%= txtMensagemCertificado.ClientID %>">Mensagem que acompanha o PDF (editável)</label>
+                        <div class="campo email-mensagem"><label id="lbltxtMensagemCertificado" for="<%= txtMensagemCertificado.ClientID %>">Mensagem que acompanha o PDF (editável)</label>
                             <asp:TextBox ID="txtMensagemCertificado" runat="server" CssClass="caixa_texto_menor" Width="100%" TextMode="MultiLine" Rows="6" /></div>
                         <div class="email-assinatura"><strong style="color:blue">Equipe Siga</strong><br />Gerência de Geoinformação<br />Secretaria de Inovação e Tecnologia<br />Prefeitura Municipal de Santo André</div>
                         <img class="email-brasao" src="https://siga.santoandre.sp.gov.br/Includes/Imagens/imgPSA.png" alt="Prefeitura Municipal de Santo André" />

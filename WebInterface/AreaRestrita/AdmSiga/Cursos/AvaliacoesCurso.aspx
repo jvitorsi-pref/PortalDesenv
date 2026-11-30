@@ -2,7 +2,7 @@
 <%@ Register Src="~/AreaRestrita/Controles/BotaoSair.ascx" TagName="BotaoSair" TagPrefix="uc" %>
 <%@ Register Src="~/AreaRestrita/Controles/BotaoVoltar.ascx" TagName="BotaoVoltar" TagPrefix="uc" %>
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
-    <link rel="stylesheet" type="text/css" href='<%= ResolveUrl("~/AreaRestrita/AdmSiga/Cursos/CursosSIGA.css") %>' />
+    <link rel="stylesheet" href='<%= ResolveUrl("~/AreaRestrita/AdmSiga/Cursos/CursosSIGA.css") %>' />
     <style type="text/css">
         .avaliacoes-curso .AreaNaveg { height:auto !important; min-height:0 !important; padding:18px; box-sizing:border-box; }
         .avaliacoes-curso .comentario { text-align:left; white-space:normal; overflow-wrap:anywhere; min-width:250px; }

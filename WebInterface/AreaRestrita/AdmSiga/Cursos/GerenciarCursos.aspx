@@ -2,7 +2,8 @@
 <%@ Register Src="~/AreaRestrita/Controles/BotaoSair.ascx" TagName="BotaoSair" TagPrefix="uc" %>
 <%@ Register Src="~/AreaRestrita/Controles/BotaoVoltar.ascx" TagName="BotaoVoltar" TagPrefix="uc" %>
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
-    <link rel="stylesheet" type="text/css" href='<%= ResolveUrl("~/AreaRestrita/AdmSiga/Cursos/CursosSIGA.css") %>' />
+    <link rel="stylesheet" href='<%= ResolveUrl("~/AreaRestrita/AdmSiga/Cursos/CursosSIGA.css") %>' />
+    <script src='<%= ResolveUrl("~/AreaRestrita/AdmSiga/Cursos/ValidacaoCursos.js") %>'></script>
     <style type="text/css">
         /* Visual do Portal: AreaNaveg, row/col, botao, btnCampos, ComboBox,
            caixa_texto_menor e DtaGrid vêm do tema; só a estrutura é local. */
@@ -35,12 +36,6 @@
         .gc .gc-modal-layer--inner .gc-dialog { width: 100%; max-width: none; }
         .gc hr { border: 0; border-top: 1px solid #ddd; margin: 18px 0; }
         @media(max-width:700px) { .gc .gc-previa-email-linha { margin-left: 0; } .gc .gc-campo { grid-template-columns: 1fr; gap: 3px; } .gc .gc-campo label { padding-top: 0; } .gc .gc-secao, .gc .gc-dialog { padding: 14px; } .gc .gc-modal-layer { padding: 8px; } }
-        /* btnCampos não é global: estas três regras reproduzem Horizontal.aspx. */
-        .gc .btnCampos { font-size:16px; font-weight:bold; background-color:#48a638; padding:16px;
-            border-radius:10px 10px 0 0; border:none; box-sizing:border-box; height:48px; }
-        .gc .btnCampos-ativo { background-color:#f4f4f4; font-size:16px; font-weight:bold; padding:13px;
-            border-radius:10px 10px 0 0; height:48px; border:none; box-shadow:0 -2px 6px rgba(0,0,0,.08); }
-        .gc .btnCampos:hover { background:#034426; color:white; cursor:pointer; }
     </style>
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
@@ -109,7 +104,7 @@
                                                 CommandName="excluir"
                                                 CommandArgument='<%# Eval("ID") %>'
                                                 CausesValidation="false"
-                                                OnClientClick="return confirm('Excluir o curso? Cursos com vínculos não podem ser excluídos.');" />
+                                                OnClientClick="return confirmarAcaoCurso(this, 'Excluir o curso? Cursos com vínculos não podem ser excluídos.');" />
                                         </td>
                                         <td>
                                             <%# System.Web.HttpUtility.HtmlEncode(System.Convert.ToString(Eval("NOM_CURSO"))) %>
@@ -175,20 +170,20 @@
                         </p>
                         <div class="gc-linha">
                             <div class="gc-campo">
-                                <label for="<%= txtNome.ClientID %>">
+                                <label id="lbltxtNome" for="<%= txtNome.ClientID %>">
                                     Nome *
                                 </label>
                                 <asp:TextBox ID="txtNome" runat="server" CssClass="caixa_texto_menor" Width="100%" MaxLength="150" />
                             </div>
                             <div class="gc-campo">
-                                <label for="<%= ddlPre.ClientID %>">
+                                <label id="lblddlPre" for="<%= ddlPre.ClientID %>">
                                     Pré-requisito
                                 </label>
                                 <asp:DropDownList ID="ddlPre" runat="server" CssClass="ComboBox" Width="100%" />
                             </div>
                         </div>
                         <div class="gc-campo">
-                            <label for="<%= txtDescricao.ClientID %>">
+                            <label id="lbltxtDescricao" for="<%= txtDescricao.ClientID %>">
                                 Descrição
                             </label>
                             <asp:TextBox
@@ -318,14 +313,14 @@
                                 <asp:Label ID="lblDestinatariosAviso" runat="server" CssClass="gc-aviso" />
                                 <asp:Label ID="lblErroAviso" runat="server" CssClass="gc-aviso erro" Visible="false" role="alert" />
                                 <p>O nome será individualizado para cada aluno; o aviso não reserva vaga.</p>
-                                <div class="gc-campo"><label for="<%= txtAssunto.ClientID %>">Assunto do e-mail (fora do corpo)</label>
+                                <div class="gc-campo"><label id="lbltxtAssunto" for="<%= txtAssunto.ClientID %>">Assunto do e-mail (fora do corpo)</label>
                                     <asp:TextBox ID="txtAssunto" runat="server" CssClass="caixa_texto_menor" Width="100%" MaxLength="200" /></div>
                                 <table class="gc-email-cabecalho"><tbody>
                                     <tr><td><img src="https://siga.santoandre.sp.gov.br/Includes/Imagens/Logo_Siga_Nome_540x86.png" alt="SIGA — Sistema de Informações Geográficas Andreense" /></td></tr>
                                     <tr><td style="text-align:right"><asp:Label ID="lblDataAviso" runat="server" /></td></tr>
                                 </tbody></table>
                                 <p class="gc-previa-email-linha">Sr(a). [nome de cada aluno]</p>
-                                <div class="gc-campo gc-email-mensagem"><label for="<%= txtMensagem.ClientID %>">Mensagem (editável)</label>
+                                <div class="gc-campo gc-email-mensagem"><label id="lbltxtMensagem" for="<%= txtMensagem.ClientID %>">Mensagem (editável)</label>
                                     <asp:TextBox ID="txtMensagem" runat="server" CssClass="caixa_texto_menor" TextMode="MultiLine" Rows="7" Width="100%" /></div>
                                 <p class="gc-previa-email-linha"><strong style="color:blue">Equipe Siga</strong><br />Gerência de Geoinformação<br />Secretaria de Inovação e Tecnologia<br />Prefeitura Municipal de Santo André</p>
                                 <img class="gc-email-brasao" src="https://siga.santoandre.sp.gov.br/Includes/Imagens/imgPSA.png" alt="Prefeitura Municipal de Santo André" />
@@ -383,13 +378,13 @@
                                 <h3 class="Subtitulo">Dados da turma</h3>
                                 <div class="gc-linha">
                                     <div class="gc-campo">
-                                        <label for="<%= txtCap.ClientID %>">
+                                        <label id="lbltxtCap" for="<%= txtCap.ClientID %>">
                                             Capacidade *
                                         </label>
                                         <asp:TextBox ID="txtCap" runat="server" CssClass="caixa_texto_menor" Width="150px" />
                                     </div>
                                     <div class="gc-campo">
-                                        <label for="<%= ddlFormato.ClientID %>">
+                                        <label id="lblddlFormato" for="<%= ddlFormato.ClientID %>">
                                             Formato *
                                         </label>
                                         <asp:DropDownList ID="ddlFormato" runat="server" CssClass="ComboBox">
@@ -432,7 +427,7 @@
                                                                     CommandName="cancelar"
                                                                     CommandArgument='<%# Eval("ID") %>'
                                                                     Visible='<%# !SomenteLeitura && System.Convert.ToString(Eval("DSC_STATUS")) != "CANCELADO" %>'
-                                                                    OnClientClick="return confirm('Cancelar esta matrícula mantendo o histórico?');"
+                                                                    OnClientClick="return confirmarAcaoCurso(this, 'Cancelar esta matrícula mantendo o histórico?');"
                                                                     CausesValidation="false" />
                                                             </td>
                                                             <td>
@@ -494,7 +489,7 @@
                                                                 CommandName="excluir"
                                                                 CommandArgument='<%# Eval("ID") %>'
                                                                 CausesValidation="false"
-                                                                OnClientClick="return confirm('Excluir esta aula? Turmas com presença não permitem excluir aulas.');" />
+                                                                OnClientClick="return confirmarAcaoCurso(this, 'Excluir esta aula? Turmas com presença não permitem excluir aulas.');" />
                                                         </td>
                                                         <td>
                                                             <%# Eval("HORA_INICIO", "{0:dd/MM/yyyy HH:mm}") %>
@@ -513,13 +508,13 @@
                                     <h3 class="Subtitulo">Editar aula na turma</h3>
                                     <div class="gc-linha">
                                         <div class="gc-campo">
-                                            <label for="<%= txtInicio.ClientID %>">
+                                            <label id="lbltxtInicio" for="<%= txtInicio.ClientID %>">
                                                 Início dd/MM/aaaa HH:mm
                                             </label>
                                             <asp:TextBox ID="txtInicio" runat="server" CssClass="caixa_texto_menor" Width="220px" />
                                         </div>
                                         <div class="gc-campo">
-                                            <label for="<%= txtFim.ClientID %>">
+                                            <label id="lbltxtFim" for="<%= txtFim.ClientID %>">
                                                 Fim dd/MM/aaaa HH:mm
                                             </label>
                                             <asp:TextBox ID="txtFim" runat="server" CssClass="caixa_texto_menor" Width="220px" />

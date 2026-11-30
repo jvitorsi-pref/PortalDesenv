@@ -2,28 +2,19 @@
 <%@ Register Src="~/AreaRestrita/Controles/BotaoSair.ascx" TagName="BotaoSair" TagPrefix="uc" %>
 <%@ Register Src="~/AreaRestrita/Controles/BotaoVoltar.ascx" TagName="BotaoVoltar" TagPrefix="uc" %>
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
-    <link rel="stylesheet" type="text/css" href='<%= ResolveUrl("~/AreaRestrita/AdmSiga/Cursos/CursosSIGA.css") %>' />
+    <link rel="stylesheet" href='<%= ResolveUrl("~/AreaRestrita/AdmSiga/Cursos/CursosSIGA.css") %>' />
+    <script src='<%= ResolveUrl("~/AreaRestrita/AdmSiga/Cursos/ValidacaoCursos.js") %>'></script>
     <style type="text/css">
         /* Controles visuais são do Portal; somente disposição local. */
         
         .gm .abas { display: flex; flex-wrap: wrap; gap: 4px; margin: 14px 0 0; }
         .gm .AreaNaveg { height: auto !important; min-height: 0 !important; box-sizing: border-box; padding: 18px; margin-bottom: 18px; }
         .gm .secao-edicao { background: #f4f4f4; }
-        .gm .campo { display: grid; grid-template-columns: 20% minmax(0,1fr); gap: 12px; align-items: start; text-align: left; margin: 12px 0; }
-        .gm .campo label { font-weight: bold; padding-top: 16px; }
-        .gm .campo .caixa_texto_menor, .gm .campo .ComboBox, .gm .campo input[type=file] { max-width: 480px; width: 100%; box-sizing: border-box; }
-        .gm .campo textarea.caixa_texto_menor { max-width: 680px; width: 100%; }
         .gm .acoes-icone { width: 70px; white-space: nowrap; }
         .gm .icone-grid { width: 20px; height: 20px; margin-right: 5px; vertical-align: middle; cursor: pointer; }
         .gm .aviso { display: block; margin: 10px 0; padding: 10px; border-left: 4px solid #48a638; background: #f4f4f4; }
         .gm .erro { border-color: #b43d2c; }
         @media(max-width:700px) { .gm .campo { grid-template-columns:1fr; gap:3px; } .gm .campo label { padding-top:0; } .gm .AreaNaveg { padding:14px; } }
-        /* btnCampos não é global: estas três regras reproduzem Horizontal.aspx. */
-        .gm .btnCampos { font-size:16px; font-weight:bold; background-color:#48a638; padding:16px;
-            border-radius:10px 10px 0 0; border:none; box-sizing:border-box; height:48px; }
-        .gm .btnCampos-ativo { background-color:#f4f4f4; font-size:16px; font-weight:bold; padding:13px;
-            border-radius:10px 10px 0 0; height:48px; border:none; box-shadow:0 -2px 6px rgba(0,0,0,.08); }
-        .gm .btnCampos:hover { background:#034426; color:white; cursor:pointer; }
     </style>
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
@@ -96,7 +87,7 @@
                                                 CommandArgument='<%# Eval("ID") %>'
                                                 Visible='<%# System.Convert.ToString(Eval("IND_DISPONIVEL")) == "S" %>'
                                                 CausesValidation="false"
-                                                OnClientClick="return confirm('Inativar material sem apagar seu histórico?');" />
+                                                OnClientClick="return confirmarAcaoCurso(this, 'Inativar material sem apagar seu histórico?');" />
                                         </td>
                                         <td>
                                             <%# System.Web.HttpUtility.HtmlEncode(System.Convert.ToString(Eval("NOM_CURSO"))) %>
@@ -117,19 +108,19 @@
             <asp:Panel ID="pnlEditar" runat="server" CssClass="AreaNaveg secao-edicao" Visible="false">
                 <h2 class="Subtitulo">Cadastro de material</h2>
                 <div class="campo">
-                    <label for="<%= ddlCurso.ClientID %>">
+                    <label id="lblddlCurso" for="<%= ddlCurso.ClientID %>">
                         Curso *
                     </label>
                     <asp:DropDownList ID="ddlCurso" runat="server" CssClass="ComboBox" Width="450px" />
                 </div>
                 <div class="campo">
-                    <label for="<%= txtTitulo.ClientID %>">
+                    <label id="lbltxtTitulo" for="<%= txtTitulo.ClientID %>">
                         T&iacute;tulo *
                     </label>
                     <asp:TextBox ID="txtTitulo" runat="server" CssClass="caixa_texto_menor" Width="450px" MaxLength="200" />
                 </div>
                 <div class="campo">
-                    <label for="<%= txtDescricao.ClientID %>">
+                    <label id="lbltxtDescricao" for="<%= txtDescricao.ClientID %>">
                         Descri&ccedil;&atilde;o
                     </label>
                     <asp:TextBox
@@ -141,7 +132,7 @@
                         Rows="3" />
                 </div>
                 <div class="campo">
-                    <label for="<%= uplArquivo.ClientID %>">
+                    <label id="lbluplArquivo" for="<%= uplArquivo.ClientID %>">
                         Arquivo (obrigat&oacute;rio no novo material)
                     </label>
                     <asp:FileUpload ID="uplArquivo" runat="server" />

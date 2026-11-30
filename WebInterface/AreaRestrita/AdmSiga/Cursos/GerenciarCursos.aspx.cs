@@ -19,8 +19,8 @@ namespace WebInterface.AreaRestrita.AdmSiga.Cursos
         protected string ConfirmacaoLixeira(object vinculos)
         {
             return Convert.ToString(vinculos) == "S"
-                ? "return confirm('Cancelar turma vinculada? Aulas e histórico serão preservados; matrículas confirmadas serão canceladas.');"
-                : "return confirm('Excluir definitivamente esta turma sem aulas nem matrículas?');";
+                ? "return confirmarAcaoCurso(this, 'Cancelar turma vinculada? Aulas e histórico serão preservados; matrículas confirmadas serão canceladas.');"
+                : "return confirmarAcaoCurso(this, 'Excluir definitivamente esta turma sem aulas nem matrículas?');";
         }
 
         private bool TurmaCancelada(int id)
@@ -181,6 +181,7 @@ namespace WebInterface.AreaRestrita.AdmSiga.Cursos
             lblAviso.Visible = true;
             lblAvisoDialog.Visible = pnlCurso.Visible;
             lblAvisoTurma.Visible = pnlCurso.Visible && pnlTurmaForm.Visible;
+            AvisoCurso.Exibir(this, texto, erro, lblAviso, lblAvisoDialog, lblAvisoTurma);
         }
 
         private void Falha(Exception ex, string msg)
@@ -347,17 +348,17 @@ namespace WebInterface.AreaRestrita.AdmSiga.Cursos
         {
             string nome = (txtNome.Text ?? "").Trim(), desc = (txtDescricao.Text ?? "").Trim();
             int pre;
-            if (nome.Length == 0 || nome.Length > 150 || desc.Length > 500)
-            {
-                Aviso("Confira o nome e a descrição (máx. 500 caracteres).", true);
-                return;
-            }
+            var mensagens = new List<string>();
+            var campos = new List<string>();
+            if (!new Validacao().ValidaTXT(this, txtNome) || nome.Length > 150)
+            { mensagens.Add("Informe o nome do curso (até 150 caracteres)."); campos.Add(txtNome.ID); }
+            if (desc.Length > 500)
+            { mensagens.Add("A descrição deve ter no máximo 500 caracteres."); campos.Add(txtDescricao.ID); }
             int? requisito = int.TryParse(ddlPre.SelectedValue, out pre) ? (int?)pre : null;
             if (Curso.HasValue && requisito == Curso)
-            {
-                Aviso("Curso não pode exigir a si mesmo.", true);
-                return;
-            }
+            { mensagens.Add("Curso não pode exigir a si mesmo."); campos.Add(ddlPre.ID); }
+            if (mensagens.Count > 0)
+            { AvisoCurso.Validar(this, mensagens, campos, lblAvisoDialog); return; }
             try
             {
                 int id = _dal.SalvarCurso(Curso, nome, desc, requisito);
@@ -460,10 +461,17 @@ namespace WebInterface.AreaRestrita.AdmSiga.Cursos
                     return;
                 }
             }
-            int cap;
-            if (!Curso.HasValue || !int.TryParse(txtCap.Text, out cap) || cap < 1 || cap > 9999)
+            if (!Curso.HasValue)
             {
-                Aviso("Capacidade deve ser de 1 a 9999.", true);
+                Aviso("Salve o curso antes de cadastrar turmas.", true);
+                return;
+            }
+            int cap;
+            if (!int.TryParse(txtCap.Text, out cap) || cap < 1 || cap > 9999)
+            {
+                AvisoCurso.Validar(this,
+                    new List<string> { "Capacidade deve ser de 1 a 9999." },
+                    new List<string> { txtCap.ID }, lblAvisoTurma);
                 return;
             }
             try
@@ -574,15 +582,26 @@ namespace WebInterface.AreaRestrita.AdmSiga.Cursos
                     return;
                 }
             }
+            if (!Turma.HasValue)
+            {
+                Aviso("Salve a turma antes de cadastrar aulas.", true);
+                return;
+            }
             DateTime ini, fim;
             var ci = CultureInfo.GetCultureInfo("pt-BR");
-            if (!Turma.HasValue ||
-                !DateTime.TryParseExact(txtInicio.Text, "dd/MM/yyyy HH:mm", ci, DateTimeStyles.None,
-                                        out ini) ||
-                !DateTime.TryParseExact(txtFim.Text, "dd/MM/yyyy HH:mm", ci, DateTimeStyles.None, out fim) ||
-                fim <= ini)
+            bool inicioValido = DateTime.TryParseExact(txtInicio.Text, "dd/MM/yyyy HH:mm", ci, DateTimeStyles.None, out ini);
+            bool fimValido = DateTime.TryParseExact(txtFim.Text, "dd/MM/yyyy HH:mm", ci, DateTimeStyles.None, out fim);
+            var mensagens = new List<string>();
+            var campos = new List<string>();
+            if (!inicioValido)
+            { mensagens.Add("Informe o início no formato dd/MM/aaaa HH:mm."); campos.Add(txtInicio.ID); }
+            if (!fimValido)
+            { mensagens.Add("Informe o fim no formato dd/MM/aaaa HH:mm."); campos.Add(txtFim.ID); }
+            if (inicioValido && fimValido && fim <= ini)
+            { mensagens.Add("O fim deve ser posterior ao início."); campos.Add(txtInicio.ID); campos.Add(txtFim.ID); }
+            if (mensagens.Count > 0)
             {
-                Aviso("Use dd/MM/aaaa HH:mm, com fim posterior ao início.", true);
+                AvisoCurso.Validar(this, mensagens, campos, lblAvisoTurma);
                 return;
             }
             try
@@ -704,9 +723,14 @@ namespace WebInterface.AreaRestrita.AdmSiga.Cursos
             string assunto = (txtAssunto.Text ?? "").Trim(), mensagem = (txtMensagem.Text ?? "").Trim();
             if (assunto.Length == 0 || assunto.Length > 200 || mensagem.Length == 0 || mensagem.Length > 2000)
             {
-                lblErroAviso.Text = HttpUtility.HtmlEncode("Confira assunto (até 200 caracteres) e mensagem (até 2000 caracteres).");
-                lblErroAviso.Visible = true;
+                var mensagens = new List<string>();
+                var campos = new List<string>();
+                if (assunto.Length == 0 || assunto.Length > 200)
+                { mensagens.Add("Informe o assunto (até 200 caracteres)."); campos.Add(txtAssunto.ID); }
+                if (mensagem.Length == 0 || mensagem.Length > 2000)
+                { mensagens.Add("Informe a mensagem (até 2000 caracteres)."); campos.Add(txtMensagem.ID); }
                 pnlPreviaAviso.Visible = true;
+                AvisoCurso.Validar(this, mensagens, campos, lblErroAviso);
                 return;
             }
             try

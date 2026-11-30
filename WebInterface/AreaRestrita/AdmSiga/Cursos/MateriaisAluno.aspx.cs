@@ -60,6 +60,7 @@ namespace WebInterface.AreaRestrita.AdmSiga.Cursos
             lblAviso.Text = HttpUtility.HtmlEncode(texto);
             lblAviso.CssClass = erro ? "mensagem erro" : "mensagem";
             lblAviso.Visible = true;
+            AvisoCurso.Exibir(this, texto, erro, lblAviso);
         }
 
         protected void rptMateriais_ItemCommand(object source, RepeaterCommandEventArgs e)

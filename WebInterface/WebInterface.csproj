@@ -290,22 +290,19 @@
     <Content Include="AreaRestrita\AdmSiga\ControleAcesso\PermissaoTabelaUsuario.aspx" />
     <Content Include="AreaRestrita\AdmSiga\ControleAcesso\VincularCanalGrupo.aspx" />
     <Content Include="AreaRestrita\AdmSiga\ControleAcesso\VincularUsuarioGrupo.aspx" />
-    <Content Include="AreaRestrita\AdmSiga\Cursos\AlunoCalendarioCurso.aspx" />
-    <Content Include="AreaRestrita\AdmSiga\Cursos\AlunoCertificado.aspx" />
-    <Content Include="AreaRestrita\AdmSiga\Cursos\AlunoEditar.aspx" />
-    <Content Include="AreaRestrita\AdmSiga\Cursos\ConfirmacaoPresenca.aspx" />
-    <Content Include="AreaRestrita\AdmSiga\Cursos\CursoCadastrar.aspx" />
-    <Content Include="AreaRestrita\AdmSiga\Cursos\CursoModulo.aspx" />
-    <Content Include="AreaRestrita\AdmSiga\Cursos\GerenciarMaterialCurso.aspx" />
+    <Content Include="AreaRestrita\AdmSiga\Cursos\AvaliacoesCurso.aspx" />
+    <Content Include="AreaRestrita\AdmSiga\Cursos\GerenciarAlunos.aspx" />
+    <Content Include="AreaRestrita\AdmSiga\Cursos\GerenciarCursos.aspx" />
+    <Content Include="AreaRestrita\AdmSiga\Cursos\GerenciarMateriais.aspx" />
+    <Content Include="AreaRestrita\AdmSiga\Cursos\GerenciarPresencas.aspx" />
     <Content Include="AreaRestrita\AdmSiga\Cursos\InscricaoCurso.aspx" />
-    <Content Include="AreaRestrita\AdmSiga\Cursos\InscricaoManual.aspx" />
-    <Content Include="AreaRestrita\AdmSiga\Cursos\ListarAlunosCurso.aspx" />
-    <Content Include="AreaRestrita\AdmSiga\Cursos\ListarAvaliacoesCursos.aspx" />
-    <Content Include="AreaRestrita\AdmSiga\Cursos\ListarCursos.aspx" />
-    <Content Include="AreaRestrita\AdmSiga\Cursos\ListarInscritos.aspx" />
+    <Content Include="AreaRestrita\AdmSiga\Cursos\LembreteCurso.aspx" />
+    <Content Include="AreaRestrita\AdmSiga\Cursos\ListaPresenca.aspx" />
+    <Content Include="AreaRestrita\AdmSiga\Cursos\MateriaisAluno.aspx" />
     <Content Include="AreaRestrita\AdmSiga\Cursos\MaterialCurso.aspx" />
-    <Content Include="AreaRestrita\AdmSiga\Cursos\MenuRelatorios.aspx" />
-    <Content Include="AreaRestrita\AdmSiga\Cursos\Relatorios\Rel_Secretaria.aspx" />
+    <Content Include="AreaRestrita\AdmSiga\Cursos\MinhaArea.aspx" />
+    <Content Include="AreaRestrita\AdmSiga\Cursos\CursosSIGA.css" />
+    <Content Include="AreaRestrita\AdmSiga\Cursos\ValidacaoCursos.js" />
     <Content Include="AreaRestrita\AdmSiga\EAD\GerenciarVideoAulas.aspx" />
     <Content Include="AreaRestrita\AdmSiga\Equipe\Atividades.aspx" />
     <Content Include="AreaRestrita\AdmSiga\Equipe\CamadasAtividades.aspx" />
@@ -1677,54 +1674,42 @@
     <Compile Include="AreaRestrita\AdmSiga\ControleAcesso\VincularUsuarioGrupo.aspx.designer.cs">
       <DependentUpon>VincularUsuarioGrupo.aspx</DependentUpon>
     </Compile>
-    <Compile Include="AreaRestrita\AdmSiga\Cursos\AlunoCalendarioCurso.aspx.cs">
-      <DependentUpon>AlunoCalendarioCurso.aspx</DependentUpon>
+    <Compile Include="AreaRestrita\AdmSiga\Cursos\AvaliacoesCurso.aspx.cs">
+      <DependentUpon>AvaliacoesCurso.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
-    <Compile Include="AreaRestrita\AdmSiga\Cursos\AlunoCalendarioCurso.aspx.designer.cs">
-      <DependentUpon>AlunoCalendarioCurso.aspx</DependentUpon>
+    <Compile Include="AreaRestrita\AdmSiga\Cursos\AvaliacoesCurso.aspx.designer.cs">
+      <DependentUpon>AvaliacoesCurso.aspx</DependentUpon>
     </Compile>
-    <Compile Include="AreaRestrita\AdmSiga\Cursos\AlunoCertificado.aspx.cs">
-      <DependentUpon>AlunoCertificado.aspx</DependentUpon>
+    <Compile Include="AreaRestrita\AdmSiga\Cursos\AvisoCurso.cs" />
+    <Compile Include="AreaRestrita\AdmSiga\Cursos\CertificadoCursoPdf.cs" />
+    <Compile Include="AreaRestrita\AdmSiga\Cursos\GerenciarAlunos.aspx.cs">
+      <DependentUpon>GerenciarAlunos.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
-    <Compile Include="AreaRestrita\AdmSiga\Cursos\AlunoCertificado.aspx.designer.cs">
-      <DependentUpon>AlunoCertificado.aspx</DependentUpon>
+    <Compile Include="AreaRestrita\AdmSiga\Cursos\GerenciarAlunos.aspx.designer.cs">
+      <DependentUpon>GerenciarAlunos.aspx</DependentUpon>
     </Compile>
-    <Compile Include="AreaRestrita\AdmSiga\Cursos\AlunoEditar.aspx.cs">
-      <DependentUpon>AlunoEditar.aspx</DependentUpon>
+    <Compile Include="AreaRestrita\AdmSiga\Cursos\GerenciarCursos.aspx.cs">
+      <DependentUpon>GerenciarCursos.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
-    <Compile Include="AreaRestrita\AdmSiga\Cursos\AlunoEditar.aspx.designer.cs">
-      <DependentUpon>AlunoEditar.aspx</DependentUpon>
+    <Compile Include="AreaRestrita\AdmSiga\Cursos\GerenciarCursos.aspx.designer.cs">
+      <DependentUpon>GerenciarCursos.aspx</DependentUpon>
     </Compile>
-    <Compile Include="AreaRestrita\AdmSiga\Cursos\ConfirmacaoPresenca.aspx.cs">
-      <DependentUpon>ConfirmacaoPresenca.aspx</DependentUpon>
+    <Compile Include="AreaRestrita\AdmSiga\Cursos\GerenciarMateriais.aspx.cs">
+      <DependentUpon>GerenciarMateriais.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
-    <Compile Include="AreaRestrita\AdmSiga\Cursos\ConfirmacaoPresenca.aspx.designer.cs">
-      <DependentUpon>ConfirmacaoPresenca.aspx</DependentUpon>
+    <Compile Include="AreaRestrita\AdmSiga\Cursos\GerenciarMateriais.aspx.designer.cs">
+      <DependentUpon>GerenciarMateriais.aspx</DependentUpon>
     </Compile>
-    <Compile Include="AreaRestrita\AdmSiga\Cursos\CursoCadastrar.aspx.cs">
-      <DependentUpon>CursoCadastrar.aspx</DependentUpon>
+    <Compile Include="AreaRestrita\AdmSiga\Cursos\GerenciarPresencas.aspx.cs">
+      <DependentUpon>GerenciarPresencas.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
-    <Compile Include="AreaRestrita\AdmSiga\Cursos\CursoCadastrar.aspx.designer.cs">
-      <DependentUpon>CursoCadastrar.aspx</DependentUpon>
-    </Compile>
-    <Compile Include="AreaRestrita\AdmSiga\Cursos\CursoModulo.aspx.cs">
-      <DependentUpon>CursoModulo.aspx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
-    <Compile Include="AreaRestrita\AdmSiga\Cursos\CursoModulo.aspx.designer.cs">
-      <DependentUpon>CursoModulo.aspx</DependentUpon>
-    </Compile>
-    <Compile Include="AreaRestrita\AdmSiga\Cursos\GerenciarMaterialCurso.aspx.cs">
-      <DependentUpon>GerenciarMaterialCurso.aspx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
-    <Compile Include="AreaRestrita\AdmSiga\Cursos\GerenciarMaterialCurso.aspx.designer.cs">
-      <DependentUpon>GerenciarMaterialCurso.aspx</DependentUpon>
+    <Compile Include="AreaRestrita\AdmSiga\Cursos\GerenciarPresencas.aspx.designer.cs">
+      <DependentUpon>GerenciarPresencas.aspx</DependentUpon>
     </Compile>
     <Compile Include="AreaRestrita\AdmSiga\Cursos\InscricaoCurso.aspx.cs">
       <DependentUpon>InscricaoCurso.aspx</DependentUpon>
@@ -1733,40 +1718,26 @@
     <Compile Include="AreaRestrita\AdmSiga\Cursos\InscricaoCurso.aspx.designer.cs">
       <DependentUpon>InscricaoCurso.aspx</DependentUpon>
     </Compile>
-    <Compile Include="AreaRestrita\AdmSiga\Cursos\InscricaoManual.aspx.cs">
-      <DependentUpon>InscricaoManual.aspx</DependentUpon>
+    <Compile Include="AreaRestrita\AdmSiga\Cursos\LembreteCurso.aspx.cs">
+      <DependentUpon>LembreteCurso.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
-    <Compile Include="AreaRestrita\AdmSiga\Cursos\InscricaoManual.aspx.designer.cs">
-      <DependentUpon>InscricaoManual.aspx</DependentUpon>
+    <Compile Include="AreaRestrita\AdmSiga\Cursos\LembreteCurso.aspx.designer.cs">
+      <DependentUpon>LembreteCurso.aspx</DependentUpon>
     </Compile>
-    <Compile Include="AreaRestrita\AdmSiga\Cursos\ListarAlunosCurso.aspx.cs">
-      <DependentUpon>ListarAlunosCurso.aspx</DependentUpon>
+    <Compile Include="AreaRestrita\AdmSiga\Cursos\ListaPresenca.aspx.cs">
+      <DependentUpon>ListaPresenca.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
-    <Compile Include="AreaRestrita\AdmSiga\Cursos\ListarAlunosCurso.aspx.designer.cs">
-      <DependentUpon>ListarAlunosCurso.aspx</DependentUpon>
+    <Compile Include="AreaRestrita\AdmSiga\Cursos\ListaPresenca.aspx.designer.cs">
+      <DependentUpon>ListaPresenca.aspx</DependentUpon>
     </Compile>
-    <Compile Include="AreaRestrita\AdmSiga\Cursos\ListarAvaliacoesCursos.aspx.cs">
-      <DependentUpon>ListarAvaliacoesCursos.aspx</DependentUpon>
+    <Compile Include="AreaRestrita\AdmSiga\Cursos\MateriaisAluno.aspx.cs">
+      <DependentUpon>MateriaisAluno.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
-    <Compile Include="AreaRestrita\AdmSiga\Cursos\ListarAvaliacoesCursos.aspx.designer.cs">
-      <DependentUpon>ListarAvaliacoesCursos.aspx</DependentUpon>
-    </Compile>
-    <Compile Include="AreaRestrita\AdmSiga\Cursos\ListarCursos.aspx.cs">
-      <DependentUpon>ListarCursos.aspx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
-    <Compile Include="AreaRestrita\AdmSiga\Cursos\ListarCursos.aspx.designer.cs">
-      <DependentUpon>ListarCursos.aspx</DependentUpon>
-    </Compile>
-    <Compile Include="AreaRestrita\AdmSiga\Cursos\ListarInscritos.aspx.cs">
-      <DependentUpon>ListarInscritos.aspx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
-    <Compile Include="AreaRestrita\AdmSiga\Cursos\ListarInscritos.aspx.designer.cs">
-      <DependentUpon>ListarInscritos.aspx</DependentUpon>
+    <Compile Include="AreaRestrita\AdmSiga\Cursos\MateriaisAluno.aspx.designer.cs">
+      <DependentUpon>MateriaisAluno.aspx</DependentUpon>
     </Compile>
     <Compile Include="AreaRestrita\AdmSiga\Cursos\MaterialCurso.aspx.cs">
       <DependentUpon>MaterialCurso.aspx</DependentUpon>
@@ -1775,20 +1746,14 @@
     <Compile Include="AreaRestrita\AdmSiga\Cursos\MaterialCurso.aspx.designer.cs">
       <DependentUpon>MaterialCurso.aspx</DependentUpon>
     </Compile>
-    <Compile Include="AreaRestrita\AdmSiga\Cursos\MenuRelatorios.aspx.cs">
-      <DependentUpon>MenuRelatorios.aspx</DependentUpon>
+    <Compile Include="AreaRestrita\AdmSiga\Cursos\MinhaArea.aspx.cs">
+      <DependentUpon>MinhaArea.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
-    <Compile Include="AreaRestrita\AdmSiga\Cursos\MenuRelatorios.aspx.designer.cs">
-      <DependentUpon>MenuRelatorios.aspx</DependentUpon>
+    <Compile Include="AreaRestrita\AdmSiga\Cursos\MinhaArea.aspx.designer.cs">
+      <DependentUpon>MinhaArea.aspx</DependentUpon>
     </Compile>
-    <Compile Include="AreaRestrita\AdmSiga\Cursos\Relatorios\Rel_Secretaria.aspx.cs">
-      <DependentUpon>Rel_Secretaria.aspx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
-    <Compile Include="AreaRestrita\AdmSiga\Cursos\Relatorios\Rel_Secretaria.aspx.designer.cs">
-      <DependentUpon>Rel_Secretaria.aspx</DependentUpon>
-    </Compile>
+    <Compile Include="AreaRestrita\AdmSiga\Cursos\ModeloEmailCurso.cs" />
     <Compile Include="AreaRestrita\AdmSiga\EAD\GerenciarVideoAulas.aspx.cs">
       <DependentUpon>GerenciarVideoAulas.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>

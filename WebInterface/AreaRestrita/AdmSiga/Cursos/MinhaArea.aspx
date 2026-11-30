@@ -2,11 +2,11 @@
 <%@ Register Src="~/AreaRestrita/Controles/BotaoSair.ascx" TagName="BotaoSair" TagPrefix="uc" %>
 <%@ Register Src="~/AreaRestrita/Controles/BotaoVoltar.ascx" TagName="BotaoVoltar" TagPrefix="uc" %>
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
+    <link rel="stylesheet" href='<%= ResolveUrl("~/AreaRestrita/AdmSiga/Cursos/CursosSIGA.css") %>' />
     
     <script type="text/javascript" src="../../../Includes/JavaScripts/mascara.js"></script>
     <%-- Reutiliza AreaNaveg, Titulo, Subtitulo, caixa_texto_menor, ComboBox e botao do portal.
          As abas usam o mesmo aspecto de Horizontal.aspx (btnCampos/btnCampos-ativo). --%>
-    <link rel="stylesheet" type="text/css" href='<%= ResolveUrl("~/AreaRestrita/AdmSiga/Cursos/CursosSIGA.css") %>' />
     <style type="text/css">
         /* Layout semelhante às linhas col-20/col-75 de EduEquipamentos; classes do tema preservadas. */
         
@@ -15,10 +15,6 @@
         .minha-area .AreaNaveg { height: auto !important; min-height: 0 !important; box-sizing: border-box; padding: 18px; margin-bottom: 18px; }
         .minha-area .area-cpf, .minha-area .area-cadastro { background: #f4f4f4; }
         .minha-area .campos-grid { display: block; }
-        .minha-area .campo { display: grid; grid-template-columns: 20% minmax(0,1fr); gap: 12px; align-items: start; margin: 12px 0; text-align: left; }
-        .minha-area .campo label { font-weight: bold; padding-top: 16px; }
-        .minha-area .campo .caixa_texto_menor, .minha-area .campo .ComboBox { max-width: 480px; width: 100%; box-sizing: border-box; }
-        .minha-area .campo textarea.caixa_texto_menor { max-width: 680px; width: 100%; }
         .minha-area .campo input[readonly], .minha-area .campo textarea[readonly] { background: #eee; }
         .minha-area .area-unificada { padding: 0 18px 18px; }
         .minha-area .cabecalho-aluno { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 18px 0 10px; }
@@ -43,41 +39,8 @@
         .minha-area .modal-conteudo h3 { margin-top: 0; }
         .minha-area .modal-conteudo li { margin: 6px 0; }
         @media(max-width:700px) { .minha-area .campo { grid-template-columns:1fr; gap:3px; } .minha-area .campo label { padding-top:0; } .minha-area .AreaNaveg, .minha-area .conteudo-aba { padding:14px; } }
-        /* btnCampos não é global: estas três regras reproduzem Horizontal.aspx. */
-        .minha-area .btnCampos { font-size:16px; font-weight:bold; background-color:#48a638; padding:16px;
-            border-radius:10px 10px 0 0; border:none; box-sizing:border-box; height:48px; }
-        .minha-area .btnCampos-ativo { background-color:#f4f4f4; font-size:16px; font-weight:bold; padding:13px;
-            border-radius:10px 10px 0 0; height:48px; border:none; box-shadow:0 -2px 6px rgba(0,0,0,.08); }
-        .minha-area .btnCampos:hover { background:#034426; color:white; cursor:pointer; }
     </style>
-    <%-- Contrato de Validacao.DisparaMensagemErro: lbl + ID do campo em camposErro.
-         Mesmo com ClientID prefixado pelo Web Forms, os IDs dos labels HTML são literais. --%>
-    <script type="text/javascript">
-        function destacarCampos(campos) {
-            if (typeof campos === 'string') {
-                try { campos = JSON.parse(campos); }
-                catch (e) { return; }
-            }
-            if (!Array.isArray(campos)) return;
-            campos.forEach(function (id) {
-                var label = document.getElementById('lbl' + id);
-                if (!label) return;
-                label.style.color = 'red';
-                if (label.textContent.indexOf('*') === -1) label.appendChild(document.createTextNode(' *'));
-            });
-        }
-
-        function dispararSwal(mensagens, campos) {
-            if (typeof Swal === 'undefined' || !Swal.fire) {
-                destacarCampos(campos);
-                return;
-            }
-            return Swal.fire({
-                title: 'Atenção!', html: mensagens, icon: 'warning',
-                didClose: function () { destacarCampos(campos); }
-            });
-        }
-    </script>
+    <script src='<%= ResolveUrl("~/AreaRestrita/AdmSiga/Cursos/ValidacaoCursos.js") %>'></script>
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
     <form id="frmMasterPortal" method="post" runat="server">
@@ -332,7 +295,7 @@
                             OnClick="btnSalvarDados_Click" CausesValidation="false" Visible="false" />
                         <asp:Button ID="btnCancelarDados" runat="server" Text="Cancelar" CssClass="botao"
                             OnClick="btnCancelarDados_Click" CausesValidation="false" Visible="false"
-                            OnClientClick="return confirm('Descartar as alterações não salvas?');" />
+                            OnClientClick="return confirmarAcaoCurso(this, 'Descartar as alterações não salvas?');" />
                     </div>
                 </asp:Panel>
                 <asp:Panel ID="pnlCursos" runat="server" CssClass="conteudo-aba" Visible="false">
@@ -379,7 +342,7 @@
                                             <asp:Button ID="btnCancelarInscricao" runat="server" CssClass="botao" Text="Cancelar inscrição"
                                                 CommandName="cancelarInscricao" CommandArgument='<%# Eval("ID_INSCRICAO_ATIVA") %>'
                                                 Visible='<%# System.Convert.ToString(Eval("ID_INSCRICAO_ATIVA")) != "" && (System.Convert.ToString(Eval("DSC_STATUS_PORTAL")) == "Inscrito" || System.Convert.ToString(Eval("DSC_STATUS_PORTAL")) == "Em andamento") %>'
-                                                OnClientClick="return confirm('Cancelar sua inscrição? O histórico será preservado. Se a turma ainda não tiver começado e houver vaga, você poderá se inscrever novamente. Não entrará automaticamente na lista de espera.');" CausesValidation="false" />
+                                                OnClientClick="return confirmarAcaoCurso(this, 'Cancelar sua inscrição? O histórico será preservado. Se a turma ainda não tiver começado e houver vaga, você poderá se inscrever novamente. Não entrará automaticamente na lista de espera.');" CausesValidation="false" />
                                             <asp:Button ID="btnCertificado" runat="server" CssClass="botao" Text="Certificado"
                                                 CommandName="certificado" CommandArgument='<%# Eval("ID_CERTIFICADO") %>'
                                                 Visible='<%# System.Convert.ToString(Eval("DSC_STATUS_PORTAL")) == "Finalizado" && System.Convert.ToString(Eval("IND_CERTIFICADO_DISPONIVEL")) == "S" %>' CausesValidation="false" />
@@ -393,7 +356,7 @@
                                             <asp:Button ID="btnSairEspera" runat="server" CssClass="botao" Text="Sair da lista"
                                                 CommandName="sair" CommandArgument='<%# Eval("ID_ESPERA") %>'
                                                 Visible='<%# System.Convert.ToString(Eval("ID_ESPERA")) != "" && System.Convert.ToString(Eval("IND_MATRICULADO")) == "N" && System.Convert.ToString(Eval("DSC_STATUS_PORTAL")) != "Finalizado" %>'
-                                                OnClientClick="return confirm('Sair desta lista?');" CausesValidation="false" />
+                                                OnClientClick="return confirmarAcaoCurso(this, 'Sair desta lista?');" CausesValidation="false" />
                                         </td>
                                     </tr></ItemTemplate>
                                 </asp:Repeater>
@@ -434,7 +397,7 @@
                             <asp:Label ID="lblErroAvaliacao" runat="server" CssClass="mensagem erro" Visible="false" role="alert" />
                             <asp:Label ID="lblDataAvaliacao" runat="server" Visible="false" CssClass="mensagem" />
                             <div class="campo">
-                                <label for="<%= ddlNotaAvaliacao.ClientID %>">Nota (de 1 a 5)</label>
+                                <label id="lblddlNotaAvaliacao" for="<%= ddlNotaAvaliacao.ClientID %>">Nota (de 1 a 5)</label>
                                 <asp:DropDownList ID="ddlNotaAvaliacao" runat="server" CssClass="ComboBox">
                                     <asp:ListItem Text="Selecione" Value="" /><asp:ListItem Text="1 / 5" Value="1" />
                                     <asp:ListItem Text="2 / 5" Value="2" /><asp:ListItem Text="3 / 5" Value="3" />
@@ -442,7 +405,7 @@
                                 </asp:DropDownList>
                             </div>
                             <div class="campo">
-                                <label for="<%= txtAvaliacao.ClientID %>">Seu comentário</label>
+                                <label id="lbltxtAvaliacao" for="<%= txtAvaliacao.ClientID %>">Seu comentário</label>
                                 <asp:TextBox ID="txtAvaliacao" runat="server" CssClass="caixa_texto_menor"
                                     TextMode="MultiLine" Rows="7" Width="100%" MaxLength="2000" />
                             </div>

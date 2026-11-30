@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Data;
+using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
 using System.Net.Mail;
@@ -70,6 +71,7 @@ namespace WebInterface.AreaRestrita.AdmSiga.Cursos
             lblAviso.Text = HttpUtility.HtmlEncode(txt);
             lblAviso.CssClass = err ? "aviso erro" : "aviso";
             lblAviso.Visible = true;
+            AvisoCurso.Exibir(this, txt, err, lblAviso);
         }
 
         private void Falha(Exception ex, string msg)
@@ -213,29 +215,31 @@ namespace WebInterface.AreaRestrita.AdmSiga.Cursos
         {
             string cpf = Digitos(txtCpf.Text), nome = (txtNome.Text ?? "").Trim(),
                    email = (txtEmail.Text ?? "").Trim();
-            if (!CpfValido(cpf) || nome.Length < 3 || !nome.Contains(" ") || nome.Length > 150 ||
-                email.Length > 150 || string.IsNullOrWhiteSpace(txtArea.Text) ||
-                Digitos(txtTelefone.Text).Length < 10 || ddlSecretaria.SelectedValue == "" ||
-                ddlGeo.SelectedValue == "" || ddlQgis.SelectedValue == "" ||
-                (txtObs.Text ?? "").Length > 1000)
-            {
-                Aviso("Confira CPF, nome completo e demais campos obrigatórios.", true);
-                return;
-            }
+            var mensagens = new List<string>();
+            var campos = new List<string>();
+            var validador = new Validacao();
+            if (!CpfValido(cpf)) { mensagens.Add("Informe um CPF válido."); campos.Add(txtCpf.ID); }
+            if (!validador.ValidaTXT(this, txtNome) || nome.Length < 3 || !nome.Contains(" ") || nome.Length > 150)
+            { mensagens.Add("Informe o nome completo (até 150 caracteres)."); campos.Add(txtNome.ID); }
+            bool emailValido = false;
             try
             {
-                MailAddress a = new MailAddress(email);
-                if (!string.Equals(a.Address, email, StringComparison.OrdinalIgnoreCase))
-                    throw new FormatException();
+                MailAddress endereco = new MailAddress(email);
+                emailValido = email.Length <= 150 && string.Equals(endereco.Address, email, StringComparison.OrdinalIgnoreCase);
             }
-            catch (Exception ex)
+            catch (FormatException) { }
+            catch (ArgumentException) { }
+            if (!emailValido) { mensagens.Add("Informe um e-mail válido."); campos.Add(txtEmail.ID); }
+            if (!validador.ValidaTXT(this, txtArea)) { mensagens.Add("Informe a área."); campos.Add(txtArea.ID); }
+            if (Digitos(txtTelefone.Text).Length < 10) { mensagens.Add("Informe o telefone com DDD."); campos.Add(txtTelefone.ID); }
+            if (ddlSecretaria.SelectedValue == "") { mensagens.Add("Selecione a secretaria."); campos.Add(ddlSecretaria.ID); }
+            if (ddlGeo.SelectedValue == "") { mensagens.Add("Selecione o nível de geoprocessamento."); campos.Add(ddlGeo.ID); }
+            if (ddlQgis.SelectedValue == "") { mensagens.Add("Selecione o nível de QGIS."); campos.Add(ddlQgis.ID); }
+            if ((txtObs.Text ?? "").Length > 1000) { mensagens.Add("As observações devem ter no máximo 1000 caracteres."); campos.Add(txtObs.ID); }
+            if (mensagens.Count > 0)
             {
-                if (ex is FormatException || ex is ArgumentException)
-                {
-                    Aviso("E-mail inválido.", true);
-                    return;
-                }
-                throw;
+                AvisoCurso.Validar(this, mensagens, campos, lblAviso);
+                return;
             }
             CursoAlunoInfo info = new CursoAlunoInfo();
             info.Id = Aluno.HasValue ? Aluno.Value.ToString() : null;

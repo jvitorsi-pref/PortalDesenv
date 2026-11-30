@@ -120,6 +120,7 @@
     <Compile Include="AreaRestrita\ControleAcesso\UrlPagDAL.cs" />
     <Compile Include="AreaRestrita\Cultura\BustoEstatuaOutrosDAL.cs" />
     <Compile Include="AreaRestrita\Cultura\EquipamentosDAL.cs" />
+    <Compile Include="AreaRestrita\Cursos\AdministracaoCursoDAL.cs" />
     <Compile Include="AreaRestrita\Cursos\CursoAvaliacaoDAL.cs" />
     <Compile Include="AreaRestrita\Cursos\CursoCadastroDAL.cs" />
     <Compile Include="AreaRestrita\Cursos\CursoDatasDAL.cs" />

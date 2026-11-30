@@ -2,7 +2,8 @@
 <%@ Register Src="~/AreaRestrita/Controles/BotaoSair.ascx" TagName="BotaoSair" TagPrefix="uc" %>
 <%@ Register Src="~/AreaRestrita/Controles/BotaoVoltar.ascx" TagName="BotaoVoltar" TagPrefix="uc" %>
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
-    <link rel="stylesheet" type="text/css" href='<%= ResolveUrl("~/AreaRestrita/AdmSiga/Cursos/CursosSIGA.css") %>' />
+    <link rel="stylesheet" href='<%= ResolveUrl("~/AreaRestrita/AdmSiga/Cursos/CursosSIGA.css") %>' />
+    <script src='<%= ResolveUrl("~/AreaRestrita/AdmSiga/Cursos/ValidacaoCursos.js") %>'></script>
     <style type="text/css">
         /* Padrão dos exemplos EduEquipamentos/Entidades: lista branca e edição cinza. */
         
@@ -10,21 +11,11 @@
         .ga .AreaNaveg { height: auto !important; min-height: 0 !important; box-sizing: border-box; padding: 18px; margin-bottom: 18px; }
         .ga .secao-edicao { background: #f4f4f4; }
         .ga .campos { display: block; }
-        .ga .campo { display: grid; grid-template-columns: 20% minmax(0,1fr); gap: 12px; align-items: start; text-align: left; margin: 12px 0; }
-        .ga .campo label { font-weight: bold; padding-top: 16px; }
-        .ga .campo .caixa_texto_menor, .ga .campo .ComboBox { max-width: 480px; width: 100%; box-sizing: border-box; }
-        .ga .campo textarea.caixa_texto_menor { max-width: 680px; width: 100%; }
         .ga .acoes-icone { width: 45px; white-space: nowrap; }
         .ga .icone-grid { width: 20px; height: 20px; vertical-align: middle; cursor: pointer; }
         .ga .aviso { display: block; margin: 10px 0; padding: 10px; border-left: 4px solid #48a638; background: #f4f4f4; }
         .ga .erro { border-color: #b43d2c; }
         @media(max-width:700px) { .ga .campo { grid-template-columns:1fr; gap:3px; } .ga .campo label { padding-top:0; } .ga .AreaNaveg { padding:14px; } }
-        /* btnCampos não é global: estas três regras reproduzem Horizontal.aspx. */
-        .ga .btnCampos { font-size:16px; font-weight:bold; background-color:#48a638; padding:16px;
-            border-radius:10px 10px 0 0; border:none; box-sizing:border-box; height:48px; }
-        .ga .btnCampos-ativo { background-color:#f4f4f4; font-size:16px; font-weight:bold; padding:13px;
-            border-radius:10px 10px 0 0; height:48px; border:none; box-shadow:0 -2px 6px rgba(0,0,0,.08); }
-        .ga .btnCampos:hover { background:#034426; color:white; cursor:pointer; }
     </style>
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
@@ -107,55 +98,55 @@
                 <h2 class="Subtitulo">Cadastro do aluno</h2>
                 <div class="campos">
                     <div class="campo">
-                        <label for="<%= txtNome.ClientID %>">
+                        <label id="lbltxtNome" for="<%= txtNome.ClientID %>">
                             Nome completo *
                         </label>
                         <asp:TextBox ID="txtNome" runat="server" CssClass="caixa_texto_menor" Width="100%" MaxLength="150" />
                     </div>
                     <div class="campo">
-                        <label for="<%= txtCpf.ClientID %>">
+                        <label id="lbltxtCpf" for="<%= txtCpf.ClientID %>">
                             CPF *
                         </label>
                         <asp:TextBox ID="txtCpf" runat="server" CssClass="caixa_texto_menor" Width="100%" MaxLength="14" />
                     </div>
                     <div class="campo">
-                        <label for="<%= txtEmail.ClientID %>">
+                        <label id="lbltxtEmail" for="<%= txtEmail.ClientID %>">
                             E-mail *
                         </label>
                         <asp:TextBox ID="txtEmail" runat="server" CssClass="caixa_texto_menor" Width="100%" MaxLength="150" />
                     </div>
                     <div class="campo">
-                        <label for="<%= txtTelefone.ClientID %>">
+                        <label id="lbltxtTelefone" for="<%= txtTelefone.ClientID %>">
                             Telefone *
                         </label>
                         <asp:TextBox ID="txtTelefone" runat="server" CssClass="caixa_texto_menor" Width="100%" MaxLength="20" />
                     </div>
                     <div class="campo">
-                        <label for="<%= ddlSecretaria.ClientID %>">
+                        <label id="lblddlSecretaria" for="<%= ddlSecretaria.ClientID %>">
                             Secretaria *
                         </label>
                         <asp:DropDownList ID="ddlSecretaria" runat="server" CssClass="ComboBox" Width="100%" />
                     </div>
                     <div class="campo">
-                        <label for="<%= txtArea.ClientID %>">
+                        <label id="lbltxtArea" for="<%= txtArea.ClientID %>">
                             &Aacute;rea *
                         </label>
                         <asp:TextBox ID="txtArea" runat="server" CssClass="caixa_texto_menor" Width="100%" MaxLength="100" />
                     </div>
                     <div class="campo">
-                        <label for="<%= ddlGeo.ClientID %>">
+                        <label id="lblddlGeo" for="<%= ddlGeo.ClientID %>">
                             N&iacute;vel Geo *
                         </label>
                         <asp:DropDownList ID="ddlGeo" runat="server" CssClass="ComboBox" Width="100%" />
                     </div>
                     <div class="campo">
-                        <label for="<%= ddlQgis.ClientID %>">
+                        <label id="lblddlQgis" for="<%= ddlQgis.ClientID %>">
                             N&iacute;vel QGIS *
                         </label>
                         <asp:DropDownList ID="ddlQgis" runat="server" CssClass="ComboBox" Width="100%" />
                     </div>
                     <div class="campo">
-                        <label for="<%= txtObs.ClientID %>">
+                        <label id="lbltxtObs" for="<%= txtObs.ClientID %>">
                             Observa&ccedil;&otilde;es
                         </label>
                         <asp:TextBox ID="txtObs" runat="server" CssClass="caixa_texto_menor" Width="100%" TextMode="MultiLine" Rows="3" />

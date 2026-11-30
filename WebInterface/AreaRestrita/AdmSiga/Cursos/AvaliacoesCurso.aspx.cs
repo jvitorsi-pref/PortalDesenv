@@ -28,9 +28,11 @@ namespace WebInterface.AreaRestrita.AdmSiga.Cursos
             catch (Exception ex)
             {
                 System.Diagnostics.Trace.TraceError("Avaliações cursos: " + ex.GetType().FullName);
-                lblErro.Text = HttpUtility.HtmlEncode(CursoAlunoDAL.MensagemErro(ex,
-                    "Não foi possível carregar as avaliações dos cursos."));
+                string mensagem = CursoAlunoDAL.MensagemErro(ex,
+                    "Não foi possível carregar as avaliações dos cursos.");
+                lblErro.Text = HttpUtility.HtmlEncode(mensagem);
                 lblErro.Visible = true;
+                AvisoCurso.Exibir(this, mensagem, true, lblErro);
             }
         }
     }
