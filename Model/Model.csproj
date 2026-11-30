@@ -1,0 +1,263 @@
+﻿<Project ToolsVersion="15.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>
+    </ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{3520E9F8-841D-4FCA-B998-B389BA9100E8}</ProjectGuid>
+    <ProjectTypeGuids>{349c5851-65df-11da-9384-00065b846f21};{fae04ec0-301f-11d3-bf4b-00c04f79efbc}</ProjectTypeGuids>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>Model</RootNamespace>
+    <AssemblyName>Model</AssemblyName>
+    <TargetFrameworkVersion>v4.6.1</TargetFrameworkVersion>
+    <UseIISExpress>true</UseIISExpress>
+    <Use64BitIISExpress />
+    <IISExpressSSLPort>
+    </IISExpressSSLPort>
+    <IISExpressAnonymousAuthentication>
+    </IISExpressAnonymousAuthentication>
+    <IISExpressWindowsAuthentication>
+    </IISExpressWindowsAuthentication>
+    <IISExpressUseClassicPipelineMode>
+    </IISExpressUseClassicPipelineMode>
+    <UseGlobalApplicationHostFile />
+    <TargetFrameworkProfile />
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.Web.DynamicData" />
+    <Reference Include="System.Web.Entity" />
+    <Reference Include="System.Web.ApplicationServices" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Xml" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Web.Services" />
+    <Reference Include="System.EnterpriseServices" />
+    <Reference Include="System.Xml.Linq" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Web.Debug.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </None>
+    <None Include="Web.Release.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Web.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="AreaRestrita\AdmSiga\GGI\GGINomeacaoInfo.cs" />
+    <Compile Include="AreaRestrita\AssistenciaSocial\EquipamentosInfo.cs" />
+    <Compile Include="AreaRestrita\AssistenciaSocial\EscolaOuroInfo.cs" />
+    <Compile Include="AreaRestrita\AssistenciaSocial\FundoSocSolidarInfo.cs" />
+    <Compile Include="AreaRestrita\AssistenciaSocial\SASolidariaInfo.cs" />
+    <Compile Include="AreaRestrita\AssistenciaSocial\VivaLeiteInfo.cs" />
+    <Compile Include="AreaRestrita\Conselhos\ConselhoInfo.cs" />
+    <Compile Include="AreaRestrita\ControleAcesso\TabelaUsuarioInfo.cs" />
+    <Compile Include="AreaRestrita\ControleAcesso\UrlPagInfo.cs" />
+    <Compile Include="AreaRestrita\Cultura\BustoEstatuaOutrosInfo.cs" />
+    <Compile Include="AreaRestrita\Cultura\EquipamentosInfo.cs" />
+    <Compile Include="AreaRestrita\Cursos\CursoAvaliacaoInfo.cs" />
+    <Compile Include="AreaRestrita\Cursos\CursoCadastroInfo.cs" />
+    <Compile Include="AreaRestrita\Cursos\CursoDatasInfo.cs" />
+    <Compile Include="AreaRestrita\Cursos\CursoModuloInfo.cs" />
+    <Compile Include="AreaRestrita\Cursos\CursosMatriculaInfo.cs" />
+    <Compile Include="AreaRestrita\Cursos\CursoAlunoInfo.cs" />
+    <Compile Include="AreaRestrita\Cursos\CursoAlunoInscritoInfo.cs" />
+    <Compile Include="AreaRestrita\Cursos\MaterialCursoInfo.cs" />
+    <Compile Include="AreaRestrita\DefesaCivil\AbrigosInfo.cs" />
+    <Compile Include="AreaRestrita\DefesaCivil\EmergencialInfo.cs" />
+    <Compile Include="AreaRestrita\DefesaCivil\EstacoesMeteorologicasInfo.cs" />
+    <Compile Include="AreaRestrita\DefesaCivil\PluviometroInfo.cs" />
+    <Compile Include="AreaRestrita\Defis\EntConveniadasInfo.cs" />
+    <Compile Include="AreaRestrita\AdmSiga\EAD\VideoaulasInfo.cs" />
+    <Compile Include="AreaRestrita\Defis\EquipamentosInfo.cs" />
+    <Compile Include="AreaRestrita\Educacao\EduEquipamentoInfo.cs" />
+    <Compile Include="AreaRestrita\Educacao\EduRelatoriosInfo.cs" />
+    <Compile Include="AreaRestrita\Esporte\AtvEquipeRendimentoInfo.cs" />
+    <Compile Include="AreaRestrita\Esporte\AtvFormacaoEsportivaInfo.cs" />
+    <Compile Include="AreaRestrita\Esporte\AtvPromocaoSaudeInfo.cs" />
+    <Compile Include="AreaRestrita\Esporte\CamposDistritaisInfo.cs" />
+    <Compile Include="AreaRestrita\Esporte\EquipamentoEsporteInfo.cs" />
+    <Compile Include="AreaRestrita\Funcionalidades\EnderecoProximoResult.cs" />
+    <Compile Include="AreaRestrita\FundoSocial\BancoAlimentosInfo.cs" />
+    <Compile Include="AreaRestrita\FundoSocial\EntidadeInfo.cs" />
+    <Compile Include="AreaRestrita\FundoSocial\EscolaOuroInfo.cs" />
+    <Compile Include="AreaRestrita\FundoSocial\FundoSuperintendenciaInfo.cs" />
+    <Compile Include="AreaRestrita\FundoSocial\LojaSolidariaInfo.cs" />
+    <Compile Include="AreaRestrita\Funeraria\CemiterioInfo.cs" />
+    <Compile Include="AreaRestrita\Habitacao\EmpreendimentoHabitacionalInfo.cs" />
+    <Compile Include="AreaRestrita\Metadados\CamadasInfo.cs" />
+    <Compile Include="AreaRestrita\Metadados\CategoriasTematicasInfo.cs" />
+    <Compile Include="AreaRestrita\Metadados\CitacaoInfo.cs" />
+    <Compile Include="AreaRestrita\Metadados\CodificacaoCaracteresInfo.cs" />
+    <Compile Include="AreaRestrita\Metadados\DirecionamentoMetadadoInfo.cs" />
+    <Compile Include="AreaRestrita\Metadados\DistribuicaoInfo.cs" />
+    <Compile Include="AreaRestrita\Metadados\FrequenciaManutencaoInfo.cs" />
+    <Compile Include="AreaRestrita\Metadados\FuncaoResponsavelInfo.cs" />
+    <Compile Include="AreaRestrita\Metadados\IdiomaMetadadoInfo.cs" />
+    <Compile Include="AreaRestrita\Metadados\MetadadoInfo.cs" />
+    <Compile Include="AreaRestrita\Metadados\MetadadoViewInfo.cs" />
+    <Compile Include="AreaRestrita\Metadados\PalavraChaveInfo.cs" />
+    <Compile Include="AreaRestrita\Metadados\RepresentacaoEspacialInfo.cs" />
+    <Compile Include="AreaRestrita\Metadados\StatusMetadadoInfo.cs" />
+    <Compile Include="AreaRestrita\Metadados\StatusVisualInfo.cs" />
+    <Compile Include="AreaRestrita\Metadados\TabAuxMetadadoInfo.cs" />
+    <Compile Include="AreaRestrita\Metadados\TemaInfo.cs" />
+    <Compile Include="AreaRestrita\Metadados\TipoDataInfo.cs" />
+    <Compile Include="AreaRestrita\Metadados\TipoPalavraChaveInfo.cs" />
+    <Compile Include="AreaRestrita\NovasCamadas\NovasCamadasInfo.cs" />
+    <Compile Include="AreaRestrita\PlanejUrbano\DicionarioBairrosInfo.cs" />
+    <Compile Include="AreaRestrita\PlanejUrbano\DicionarioImgInfo.cs" />
+    <Compile Include="AreaRestrita\PlanejUrbano\DicionarioInfo.cs" />
+    <Compile Include="AreaRestrita\PlanejUrbano\DicSiteImgInfo.cs" />
+    <Compile Include="AreaRestrita\PlanejUrbano\DicSiteInfo.cs" />
+    <Compile Include="AreaRestrita\PlanejUrbano\EadecoInfo.cs" />
+    <Compile Include="AreaRestrita\PlanejUrbano\EivInfo.cs" />
+    <Compile Include="AreaRestrita\PlanejUrbano\EnderecoDigInfo.cs" />
+    <Compile Include="AreaRestrita\PlanejUrbano\MobiliarioInfo.cs" />
+    <Compile Include="AreaRestrita\PlanejUrbano\ResolucoesCMPU_Info.cs" />
+    <Compile Include="AreaRestrita\PlanejUrbano\ResolucoesCMPU_Ponto_Info.cs" />
+    <Compile Include="AreaRestrita\Procedimentos\ProcedimentosInfo.cs" />
+    <Compile Include="AreaRestrita\ControleAcesso\AcoesInfo.cs" />
+    <Compile Include="AreaRestrita\ControleAcesso\CanalInfo.cs" />
+    <Compile Include="AreaRestrita\ControleAcesso\GrupoCanalInfo.cs" />
+    <Compile Include="AreaRestrita\ControleAcesso\GrupoInfo.cs" />
+    <Compile Include="AreaRestrita\ControleAcesso\ObjetosInfo.cs" />
+    <Compile Include="AreaRestrita\ControleAcesso\UsuariosInfo.cs" />
+    <Compile Include="AreaRestrita\Satrans\ParadaTrolebusInfo.cs" />
+    <Compile Include="AreaRestrita\Satrans\PontosTaxiInfo.cs" />
+    <Compile Include="AreaRestrita\Satrans\RecargaSatransInfo.cs" />
+    <Compile Include="AreaRestrita\Satrans\SatransInfo.cs" />
+    <Compile Include="AreaRestrita\Satrans\TerminaisOnibusInfo.cs" />
+    <Compile Include="AreaRestrita\Saude\BaseSAMUInfo.cs" />
+    <Compile Include="AreaRestrita\Saude\EquipamentoInfo.cs" />
+    <Compile Include="AreaRestrita\Saude\HospEstadualParticInfo.cs" />
+    <Compile Include="AreaRestrita\Saude\LeitoInfo.cs" />
+    <Compile Include="AreaRestrita\Saude\SaudeEquipamentosInfo.cs" />
+    <Compile Include="AreaRestrita\Saude\TpoEquipamentoInfo.cs" />
+    <Compile Include="AreaRestrita\SDGE\AntenaInfo.cs" />
+    <Compile Include="AreaRestrita\SDGE\AtendimentoMovelInfo.cs" />
+    <Compile Include="AreaRestrita\SDGE\CorredoresComerciaisInfo.cs" />
+    <Compile Include="AreaRestrita\SDGE\MarcasAssociadasInfo.cs" />
+    <Compile Include="AreaRestrita\SDGE\OficinasSebraeInfo.cs" />
+    <Compile Include="AreaRestrita\SDGE\ShoppingCentersInfo.cs" />
+    <Compile Include="AreaRestrita\Seguranca\BatalhaoInfo.cs" />
+    <Compile Include="AreaRestrita\Seguranca\BombeiroInfo.cs" />
+    <Compile Include="AreaRestrita\Seguranca\CamerasMonitInfo.cs" />
+    <Compile Include="AreaRestrita\Seguranca\CentroDetencoesInfo.cs" />
+    <Compile Include="AreaRestrita\Seguranca\ComandoInfo.cs" />
+    <Compile Include="AreaRestrita\Seguranca\CompanhiaInfo.cs" />
+    <Compile Include="AreaRestrita\Seguranca\CorregedoriaInfo.cs" />
+    <Compile Include="AreaRestrita\Seguranca\DelegaciasInfo.cs" />
+    <Compile Include="AreaRestrita\Seguranca\DepartamentosInfo.cs" />
+    <Compile Include="AreaRestrita\Seguranca\DestacamentoInfo.cs" />
+    <Compile Include="AreaRestrita\Seguranca\HidranteInfo.cs" />
+    <Compile Include="AreaRestrita\Seguranca\IMLInfo.cs" />
+    <Compile Include="AreaRestrita\Seguranca\InspetoriaInfo.cs" />
+    <Compile Include="AreaRestrita\Seguranca\InstitutoInfo.cs" />
+    <Compile Include="AreaRestrita\Seguranca\PatrimonialInfo.cs" />
+    <Compile Include="AreaRestrita\Seguranca\PostoFederalInfo.cs" />
+    <Compile Include="AreaRestrita\Seguranca\RodoviariaInfo.cs" />
+    <Compile Include="AreaRestrita\Seguranca\SuperintendenciaInfo.cs" />
+    <Compile Include="AreaRestrita\ServicoCidadao\LocaisAtendimentoInfo.cs" />
+    <Compile Include="AreaRestrita\Semasa\HorteloesInfo.cs" />
+    <Compile Include="AreaRestrita\Tecnologia\FluviometroInfo.cs" />
+    <Compile Include="AreaRestrita\Tecnologia\GatewayInfo.cs" />
+    <Compile Include="AreaRestrita\Tecnologia\MonitoramentoInfo.cs" />
+    <Compile Include="AreaRestrita\Tecnologia\WifiIndoorInfo.cs" />
+    <Compile Include="AreaRestrita\Tecnologia\WifiLivreInfo.cs" />
+    <Compile Include="AreaRestrita\Transito\ContagemVeicularInfo.cs" />
+    <Compile Include="AreaRestrita\Transito\GridSomaMateriais.cs" />
+    <Compile Include="AreaRestrita\Transito\HierarquizacaoViariaInfo.cs" />
+    <Compile Include="AreaRestrita\Transito\HorizontalInfo.cs" />
+    <Compile Include="AreaRestrita\Transito\HorizontalTabAuxInfo.cs" />
+    <Compile Include="AreaRestrita\Transito\InfoSigaInfo.cs" />
+    <Compile Include="AreaRestrita\Transito\MaterialHorizontalInfo.cs" />
+    <Compile Include="AreaRestrita\Transito\MaterialSession.cs" />
+    <Compile Include="AreaRestrita\Transito\RadaresInfo.cs" />
+    <Compile Include="AreaRestrita\Transito\RelatorioInfo.cs" />
+    <Compile Include="AreaRestrita\Transito\SemaforoInfo.cs" />
+    <Compile Include="AreaRestrita\Transito\SemaforoManutencaoInfo.cs" />
+    <Compile Include="AreaRestrita\Transito\SemaforoTabAuxInfo.cs" />
+    <Compile Include="AreaRestrita\Transito\SemasaInfo.cs" />
+    <Compile Include="AreaRestrita\Transito\TabelasSemaforoInfo.cs" />
+    <Compile Include="AreaRestrita\WebService\DadosLoteInfo.cs" />
+    <Compile Include="AreaRestrita\Website\ContatoEmailInfo.cs" />
+    <Compile Include="AreaRestrita\Website\ContatoMsgInfo.cs" />
+    <Compile Include="AreaRestrita\Website\ContatoTokenInfo.cs" />
+    <Compile Include="AreaRestrita\Website\PerguntasInfo.cs" />
+    <Compile Include="AreaRestrita\Website\BibliotecaInfo.cs" />
+    <Compile Include="AreaRestrita\Website\DownloadInfo.cs" />
+    <Compile Include="AreaRestrita\Website\GlossarioInfo.cs" />
+    <Compile Include="AreaRestrita\Website\NoticiasInfo.cs" />
+    <Compile Include="AreaRestrita\Website\TutorialInfo.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="AreaRestrita\CadastroFiscal\" />
+    <Folder Include="AreaRestrita\Consultas\" />
+    <Folder Include="AreaRestrita\Processos\" />
+  </ItemGroup>
+  <PropertyGroup>
+    <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
+    <VSToolsPath Condition="'$(VSToolsPath)' == ''">$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)</VSToolsPath>
+  </PropertyGroup>
+  <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
+  <Import Project="$(VSToolsPath)\WebApplications\Microsoft.WebApplication.targets" Condition="'$(VSToolsPath)' != ''" />
+  <Import Project="$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v10.0\WebApplications\Microsoft.WebApplication.targets" Condition="false" />
+  <ProjectExtensions>
+    <VisualStudio>
+      <FlavorProperties GUID="{349c5851-65df-11da-9384-00065b846f21}">
+        <WebProjectProperties>
+          <UseIIS>True</UseIIS>
+          <AutoAssignPort>True</AutoAssignPort>
+          <DevelopmentServerPort>59340</DevelopmentServerPort>
+          <DevelopmentServerVPath>/</DevelopmentServerVPath>
+          <IISUrl>http://localhost:59340/</IISUrl>
+          <NTLMAuthentication>False</NTLMAuthentication>
+          <UseCustomServer>False</UseCustomServer>
+          <CustomServerUrl>
+          </CustomServerUrl>
+          <SaveServerSettingsInUserFile>False</SaveServerSettingsInUserFile>
+        </WebProjectProperties>
+      </FlavorProperties>
+    </VisualStudio>
+  </ProjectExtensions>
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

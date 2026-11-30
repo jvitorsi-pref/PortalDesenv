@@ -1,0 +1,88 @@
+﻿/*
+ * Bootstrap Cookie Alert by Wruczek
+ * https://github.com/Wruczek/Bootstrap-Cookie-Alert
+ * Released under MIT license
+ */
+.cookiealert {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    margin: 0 !important;
+    z-index: 999;
+    opacity: 0;
+    visibility: hidden;
+    border-radius: 0;
+    transform: translateY(100%);
+    transition: all 500ms ease-out;
+    color: #ecf0f1;
+    background: #4d4e52;
+    height: 100px;
+    font-size: 15px;
+    font-weight: 300;
+    padding: 30px 10px;
+    text-align: center;
+}
+
+    .cookiealert.show {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0%);
+        transition-delay: 1000ms;
+    }
+
+    .cookiealert a {
+        text-decoration: underline
+    }
+
+    .cookiealert .acceptcookies {
+        margin-left: 10px;
+        vertical-align: baseline;
+    }
+
+ .chkacceptcookie
+ {
+
+ }
+.btnacceptcookie {
+}
+
+
+.btn-primary {
+    color: #fff;
+    background-color: #526750;
+    border-color: #526750;
+}
+
+    .btn-primary:hover {
+        color: #fff;
+        background-color: #526750;
+        border-color: #526750;
+    }
+
+    .btn-primary.focus, .btn-primary:focus {
+        box-shadow: 0 0 0 .2rem rgba(0,123,255,.5);
+    }
+
+    .btn-primary.disabled, .btn-primary:disabled {
+        color: #fff;
+        background-color: #48a638;
+        border-color: #48a638;
+    }
+
+    .btn-primary:not(:disabled):not(.disabled).active, .btn-primary:not(:disabled):not(.disabled):active, .show > .btn-primary.dropdown-toggle {
+        color: #fff;
+        background-color: #0062cc;
+        border-color: #005cbf;
+    }
+
+        .btn-primary:not(:disabled):not(.disabled).active:focus, .btn-primary:not(:disabled):not(.disabled):active:focus, .show > .btn-primary.dropdown-toggle:focus {
+            box-shadow: 0 0 0 .2rem rgba(0,123,255,.5);
+        }
+
+.btn-sm {
+    padding: .25rem .5rem;
+    font-size: 14px;
+    line-height: 1.5;
+    border-radius: .2rem;
+}

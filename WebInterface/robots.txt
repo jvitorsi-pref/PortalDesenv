@@ -1,0 +1,20 @@
+﻿User-agent: *
+Disallow: /video/
+Disallow: /ARQUIVOS/
+Disallow: /AreaRestrita/
+Disallow: /plugin/video/
+Disallow: /Politica/video/
+Disallow: /Noticia/video/
+Disallow: /TermosUso/video/
+Disallow: /Biblioteca/video/
+Disallow: /Tutorial/video/
+Disallow: /arquivos/
+Disallow: /*?play=
+Disallow: /*=cassino
+Disallow: /*=jogo
+Disallow: /*=aposta
+Disallow: /default1.aspx
+Disallow: /admin1.aspx
+
+Sitemap: https://siga.santoandre.sp.gov.br/sitemap.xml
+Sitemap: https://siga.santoandre.sp.gov.br/sitemapy.xml

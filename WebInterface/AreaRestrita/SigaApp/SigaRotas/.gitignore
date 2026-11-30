@@ -1,0 +1,8 @@
+node_modules/
+.DS_Store
+*.log
+# snapshots temporários dos testes
+data/test-auto-update-*.json
+data/test-auto-update.snapshot.json
+data/test-ocorrencias*.json
+data/siga-node.pid

@@ -1,0 +1,171 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Site.master.cs" Inherits="WebInterface.Site" %>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html prefix="og:https://ogp.me/ns#">
+<head runat="server">
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-7CZ3135FYQ"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      var caminho = window.location.pathname;
+      // pega o título definido no servidor (Page.Title) e o codifica para JS
+      var titulo = '<%= System.Web.HttpUtility.JavaScriptStringEncode(Page.Title) %>';
+
+      gtag('config', 'G-7CZ3135FYQ', { 
+        'anonymize_ip': true,
+        'page_title': titulo,
+        'page_path': caminho
+      });
+
+      gtag('event', 'acesso_pagina', {
+        'sistema': 'SIGA',
+        'pagina': caminho
+      });
+    </script>
+
+    <title>SIGA - Sistema de Informações Geográficas Andreense - Prefeitura de Santo André</title>
+    <link rel="preconnect" href="https://www.googletagmanager.com">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+    <link rel="dns-prefetch" href="//www.googletagmanager.com">
+    <link rel="dns-prefetch" href="//cdnjs.cloudflare.com">
+
+	<meta name="google-site-verification" content="mXmiiXQzaateFn4QjeMJUbDcAJyh7rUB8VuVRZ_V9iY" />
+    <link rel="shortcut icon" href="Includes/Imagens/ico_Siga.ico" />
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="description" content="Acesse o SIGA - o sistema de informações geográficas de Santo André.">
+    <meta name="robots" content="index, follow">
+	<meta content="SIGA,mapas" name="keywords">
+
+	<link rel="icon" href="https://siga.santoandre.sp.gov.br/Includes/Imagens/SIGACompartilha.png" />
+	<meta property="og:title" content="SIGA" />
+	<meta property="og:type" content="website" />
+	<meta property="og:url" content="https://siga.santoandre.sp.gov.br" />
+	<meta property="og:image" itemprop="image" content="https://siga.santoandre.sp.gov.br/Includes/Imagens/SIGACompartilha.png" />
+	<meta property="og:description" content="Sistema de Informações Geográficas Andreense" />
+	
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css"/>
+    <link type="text/css" rel="stylesheet" href="Includes/Estilos/style.css?v=2.0"/>
+	
+    <asp:ContentPlaceHolder ID="head" runat="server">
+    </asp:ContentPlaceHolder>
+
+    <script type="text/javascript">
+        function myFunction() {
+          var x = document.getElementById("myTopnav");
+          if (x.className === "topnav") {
+            x.className += " responsive";
+          } else {
+            x.className = "topnav";
+          }
+        }
+    </script>
+
+    <script type="text/javascript">
+        document.addEventListener('contextmenu', (event) => {
+            event.preventDefault(); // Impede a abertura do menu de contexto
+        });
+    </script>
+
+</head>
+
+<body>
+    <form id="frmMaster" method="post" runat="server">
+        <div class="header">
+            <div class="headerleft">
+                <a href="https://siga.santoandre.sp.gov.br/"><img id="imgLogo" runat="server" src="https://siga.santoandre.sp.gov.br/Includes/Imagens/Logo_Siga_Nome_540x86.png" alt="" /></a>
+            </div>
+            <div class="headerright">
+                <a href="https://web.santoandre.sp.gov.br/" target="_blank"><img src="https://siga.santoandre.sp.gov.br/Includes/Imagens/imgPsa.png" alt="" style="float:right;"/></a>
+            </div>
+        </div>
+         
+        <div class="topnav" id="myTopnav">
+            <a href="https://siga.santoandre.sp.gov.br/"><img src="Includes/Imagens/home.png" alt="Home" /></a>
+            <div class="menu-items">
+                <div class="dropdown">
+                    <button class="dropbtn">SIGA 
+                        <i class="fa fa-caret-down"></i>
+                    </button>
+                    <div class="dropdown-content">
+                        <a href="AreaRestrita/Login.aspx" target="_blank">Área Restrita <img src="Includes/Imagens/lock.png" alt="" /></a>
+                        <%--<a href="Indicadores">Indicadores</a>--%>
+                        <a href="Equipe">Equipe</a>
+                        <a href="Sobre">Sobre</a>
+                    </div>
+                </div> 
+                <div class="dropdown">
+                    <button class="dropbtn">Ajuda 
+                        <i class="fa fa-caret-down"></i>
+                    </button>
+                    <div class="dropdown-content">
+                        <a href="Biblioteca">Biblioteca</a>
+                        <a href="Glossario">Glossário</a>
+                        <a href="Perguntas">Perguntas</a>
+                        <a href="Tutorial">Tutoriais</a>
+                        <a href="PoliticaCookies">Cookies</a>
+                        <a href="TermosUso">Termos de uso</a>
+                    </div>
+                </div> 
+                <div class="dropdown">
+                    <button class="dropbtn">Estudos/Parcerias 
+                        <i class="fa fa-caret-down"></i>
+                    </button>
+                    <div class="dropdown-content">
+                        <a href="Projetos?proj=Academicos">Estudos Acadêmicos</a>
+                        <a href="Projetos?proj=EstudoFotov">Estudo Fotovoltaico</a>
+                        <a href="Projetos?proj=INDE">Parceria INDE</a>
+                        <a href="Projetos?proj=ParquePedroso">Mapeamento de UC</a>
+                    </div>
+                </div> 
+                <a href="Catalogo">Catálogo</a>
+                <a href="https://embed.waze.com/iframe?zoom=16&lat=-23.656098&lon=-46.530460&ct=livemap" target="_blank">Waze</a>
+                <a href="Noticia">Novidades</a>
+                <a href="FaleConosco">Fale Conosco</a>
+            </div>
+
+            <a href="javascript:void(0);" class="icon" onclick="myFunction()">
+                <img src="Includes/Estilos/ico_menu.png" alt=""/>
+            </a>
+        </div>
+
+        <hr />
+
+        <div>
+            <asp:ContentPlaceHolder ID="ContentPlaceHolder1" runat="server">
+            </asp:ContentPlaceHolder>
+        </div>
+        
+        <div class="footer">
+            <p>Prefeitura Municipal de Santo André - SP</p>
+        </div>
+
+    </form>
+
+
+  <div vw class="enabled">
+    <div vw-access-button class="active"></div>
+    <div vw-plugin-wrapper>
+      <div class="vw-plugin-top-wrapper"></div>
+    </div>
+  </div>
+  <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+  <script>
+    new window.VLibras.Widget('https://vlibras.gov.br/app');
+  </script>
+
+        <!-- DATATABLES -->
+        <link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/jquery.dataTables.min.css" />
+        <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+
+        <!-- JQUERY UI -->
+        <script type="text/javascript" src='<%= ResolveUrl("~/Includes/JavaScripts/jquery-ui.js") %>?v=2.0'></script>
+
+        <!-- DATAGRID -->
+        <script type="text/javascript" src='<%= ResolveUrl("~/Includes/JavaScripts/datagrid-init.js") %>?v=2.0'></script>
+
+</body>
+</html>

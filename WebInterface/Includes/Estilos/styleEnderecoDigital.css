@@ -1,0 +1,663 @@
+﻿﻿ /****************************** ENDEREÇO DIGITAL  ******************************/
+* {
+    font-family: 'AntennaCond Light';
+}
+
+@font-face {
+    font-family: AntennaComp Black;
+    src: url("AntennaComp/AntennaComp-Black.otf");
+}
+
+@font-face {
+    font-family: AntennaCond Light;
+    src: url("AntennaCond/AntennaCond-Light.otf");
+}
+
+.no-scroll {
+    overflow: hidden;
+}
+
+
+/****************************** LINHAS ******************************/
+.row::after {
+    content: "";
+    clear: both;
+    display: table;
+}
+
+/****************************** COLUNAS ******************************/
+[class*="colu-"] {
+    float: left;
+    padding: 15px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+@media only screen and (min-width: 650px) {
+    .colu-25 {
+        width: 25%;
+    }
+
+    .colu-75 {
+        width: 75%;
+    }
+
+    .colu-90 {
+        width: 90%;
+    }
+
+    .colu-100 {
+        width: 100%;
+    }
+}
+
+/**Tag básicas**/
+html, body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+}
+
+form {
+    flex: 1;
+}
+
+footer {
+    margin-top: auto;
+}
+
+/**Conteúdo*/
+.tituloEndDigital {
+    font-family: 'AntennaComp Black';
+    color: #184596;
+    font-size: 70px;
+    font-weight: bold;
+    position: relative;
+    z-index: 2;
+    margin: 0;
+    padding: 10px;
+}
+
+.divBannerEndDigital {
+    position: relative;
+    width: 100%;
+    background-image: url('../Imagens/EnderecoDigital/banner2EndDigital.jpg');
+    background-position: center; /* Centraliza a imagem de fundo */
+    background-size: cover; /* Ajusta a imagem de fundo para caber na área */
+    background-repeat: no-repeat;
+    border-radius: 0 0 15px 15px;
+}
+
+.ListItem {
+    font-family: Arial;
+}
+
+.bannerEndDigital {
+    position: relative;
+    width: 100%;
+    background-image: url("../Imagens/EnderecoDigital/02.png");
+    background-position: center; /* Centraliza a imagem de fundo */
+    background-size: cover; /* Ajusta a imagem de fundo para caber na área */
+    background-repeat: no-repeat; /* Impede a repetição da imagem de fundo */
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    border-radius: 10px 10px 0 0;
+    margin-top: 3%;
+}
+
+.imageMulherBanner {
+    width: 49%; /* Ajusta a largura proporcionalmente ao contêiner */
+    height: auto; /* Mantém a proporção da imagem */
+    max-width: 400px; /* Limita a largura máxima */
+    z-index: 1; /* Garante que a imagem sobreposta fique acima da imagem de fundo */
+    align-self: flex-end; /* Alinha a imagem ao final do contêiner */
+}
+
+.imageMaoBanner {
+    width: 30%; /* Ajusta a largura proporcionalmente ao contêiner */
+    height: auto; /* Mantém a proporção da imagem */
+    z-index: 1; /* Garante que a imagem sobreposta fique acima da imagem de fundo */
+    align-self: flex-start; /* Alinha a imagem ao final do contêiner */
+}
+
+.content {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+}
+
+.text-fields {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    width: 50%; /* Ajusta a largura conforme necessário */
+    margin-left: 20px; /* Espaçamento entre a imagem e os campos de texto */
+    padding-bottom: 10px;
+    max-width: 380px;
+}
+
+.pEnderecoDigital {
+    font-family: 'AntennaCond Light';
+    font-size: 25px;
+    color: #00284c;
+}
+
+.TituloFormulario {
+    font-family: 'AntennaCond Light';
+    font-size: 18px;
+    color: #00284c;
+    text-align: left;
+}
+
+.tituloCombo {
+    text-align: right;
+}
+
+.SubSubtituloEndDigital {
+    font-family: 'AntennaComp Black';
+    color: #184596;
+    font-size: 36px;
+    font-weight: bold;
+    margin-bottom: 0px
+}
+
+.infosEnderecoDigital {
+    background: #95c0e4;
+    padding: 20px;
+    box-shadow: 10px 10px 10px 10px black;
+}
+
+.infosResponsivo {
+    margin: 20px 0 20px 100px;
+}
+
+.infoText {
+    margin: 0px;
+}
+
+.infoTitulo {
+    margin: 0px;
+}
+
+.listaEndDigital {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 0 auto;
+    text-align: justify;
+    border-radius: 0 0 10px 10px;
+    background: #95c0e4;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+}
+
+.imagePlacaEndDigital {
+    width: 20%;
+}
+
+.info {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.txtInput {
+    font-size: 14px;
+    width: 55%;
+    height: 15px;
+    padding: 14px;
+    margin-right: 20px;
+    border: 1px solid #d4d4d4;
+    border-radius: 4px;
+    font-family: Arial;
+}
+
+.botao {
+    background: #95c0e4;
+    border: 0;
+    width: 100px;
+    height: 45px;
+    cursor: pointer;
+    border-radius: 10px;
+    color: #184596;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.divForm {
+    display: flex;
+}
+
+.input-file {
+    display: none;
+}
+
+.label-file {
+    display: inline-block;
+    padding: 10px 20px;
+    background-color: #95c0e4;
+    color: #184596;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.3s;
+    font-family: 'AntennaCond Light';
+    margin-top: 1%;
+}
+
+    .label-file:hover {
+        background-color: #8bb5d7;
+    }
+
+.file-name {
+    margin-left: 10px;
+    font-size: 16px;
+    font-family: 'AntennaCond Light';
+    color: #000;
+}
+
+
+/*COMBO*/
+.ComboBox {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #d4d4d4;
+    border-radius: 4px;
+    resize: vertical;
+    height: 50px;
+    font-family: Arial;
+}
+
+.pesquisaInput {
+    width: 20%;
+    margin-right: 2%;
+}
+
+.ComboBox option {
+    font-family: Arial;
+}
+
+.ComboBox:focus {
+    outline: none;
+    border-color: #184596;
+}
+
+
+b {
+    font-family: 'AntennaCond Light';
+    font-weight: bold;
+}
+
+.footerEndDigital {
+    background-color: #184596;
+    color: #ffffff;
+    text-align: center;
+    font-size: 14px;
+}
+
+.TextoFooterEndDigitalAzul {
+    color: #95c0e4;
+    font-size: 18px;
+    margin: 0;
+    font-family: 'Arial Narrow', sans-serif;
+}
+
+.TextoFooterEndDigitalBco {
+    color: #fff;
+    font-size: 13px;
+    font-weight: 100;
+    margin-bottom: 25%;
+    font-family: 'Arial Narrow', sans-serif;
+}
+
+.footerEndDigitalTexto {
+    background-color: midnightblue;
+    color: #fff;
+    text-align: center;
+    font-size: 10px;
+    font-weight: 100;
+}
+
+.socialDiv {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 3%;
+    width: 100%;
+}
+
+.linkFooter {
+    text-decoration: none;
+    color: #fff;
+    display: inline-block;
+}
+
+.footerImgTransform {
+    border-radius: 30%;
+    width: 27%;
+    transition: transform 0.3s ease;
+}
+
+.cliqueAqui {
+    transition: color 0.3s ease, font-size 0.3s ease;
+}
+
+.linkFooter h3:hover ~ .footerImgTransform,
+.linkFooter h4:hover ~ .footerImgTransform,
+.linkFooter:hover .footerImgTransform {
+    background-color: #2468e2;
+    transform: scale(1.1);
+}
+
+.linkFooter:hover .cliqueAqui {
+    font-size: 14px;
+    color: #95c0e4;
+}
+
+.infoEnderecoDigital {
+    display: flex;
+    justify-content: center;
+    border-radius: 15px;
+    align-items: center;
+}
+
+.footerImg {
+    width: 27%;
+}
+
+.imgLink {
+    width: 35px;
+}
+
+#txtInicial {
+    width: 340px;
+}
+
+#txtInformacoes {
+    width: 280px;
+    margin-left: 110px;
+}
+
+#TituloMao {
+    font-size: 65px;
+    padding: 0 3% 12% 0;
+}
+
+.faq-container {
+    width: 84%;
+    background-color: #ffffff;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+.accordion-item {
+    margin-bottom: 15px;
+    border: 1px solid #e0e0e0;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.accordion-header {
+    background-color: #00127b;
+    color: white;
+    padding: 15px 20px;
+    width: 100%;
+    text-align: left;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 1.1em;
+    font-weight: bold;
+    transition: background-color 0.3s ease;
+    border-radius: 10px;
+}
+
+.accordion-item.active .accordion-header {
+    border-radius: 10px 10px 0 0;
+    background-color: #95c0e4;
+    color: #184596;
+}
+
+.accordion-header:hover {
+    background-color: #184596;
+}
+
+.accordion-title {
+    flex-grow: 1;
+}
+
+.accordion-icon {
+    margin-left: 10px;
+    transition: transform 0.3s ease;
+}
+
+.accordion-item.active .accordion-icon {
+    transform: rotate(180deg);
+}
+
+.accordion-content {
+    background-color: #f8f8f8;
+    padding: 0 20px;
+    max-height: 0;
+    opacity: 0;
+    transition: max-height 0.4s ease-in-out, padding 0.4s ease-in-out, opacity 0.4s ease;
+    border-radius: 0 0 10px 10px;
+    border-top: 1px solid transparent;
+}
+
+    .accordion-content p {
+        margin: 15px 0;
+        line-height: 1.6;
+        color: #555;
+    }
+
+.accordion-item.active .accordion-content {
+    max-height: 500px;
+    padding: 15px 20px;
+    opacity: 1;
+    border-top: 1px solid #e0e0e0;
+}
+
+.tipoBuscaContainer {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin: 20px 0;
+    flex-wrap: wrap;
+    margin-top: 4%;
+}
+
+.tipoBuscaBtn {
+    background-color: #95c0e4;
+    border: none;
+    color: #184596;
+    font-family: 'AntennaCond Light';
+    font-size: 18px;
+    padding: 12px 25px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: bold;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+    .tipoBuscaBtn:hover {
+        background-color: #00127b;
+        color: white;
+        transform: scale(1.05);
+    }
+
+.ativo {
+    background-color: #184596;
+    color: white;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+
+
+
+/***************************** AUTO COMPLETE ******************************/
+.autocomplete_completionListElement {
+    border: 1px solid #ccc !important;
+    background-color: #fff !important;
+    color: #333 !important;
+    font-family: Arial, sans-serif !important;
+    font-size: 14px !important;
+    max-height: 200px !important;
+    overflow-y: auto !important;
+    width: 20%;
+    box-shadow: 0px 2px 10px rgba(0, 0, 0, 0.2) !important;
+    z-index: 10000 !important;
+    padding: 5px 0 !important;
+    border-radius: 6px !important;
+}
+
+.autocomplete_highlightedListItem {
+    background-color: rgba(0, 18, 123, 0.3) !important; /* Verde claro */
+    color: #000 !important;
+    font-family: Arial, sans-serif !important;
+    font-weight: bold !important;
+    cursor: pointer !important;
+}
+
+.autocomplete_listItem {
+    /*padding: 6px 12px !important;*/
+    font-weight: normal !important;
+    font-family: Arial, sans-serif !important;
+}
+
+/****************************** RESPONSIVO ENDEREÇO DIGITAL ******************************/
+
+@media screen and (max-width: 600px) {
+    .tituloEndDigital {
+        font-size: 40px;
+    }
+
+    .SubSubtituloEndDigital {
+        font-size: 28px;
+    }
+
+    .pEnderecoDigital {
+        font-size: 20px;
+    }
+
+    .TituloFormulario {
+        font-size: 14px;
+    }
+
+    .text-fields {
+        max-width: 200px;
+    }
+
+    .imageMulherBanner {
+        width: 40%;
+    }
+
+    .txtInput {
+        width: 50%;
+        font-family: Arial;
+    }
+
+    .inputEndRua {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .colu-25 {
+        width: 25%;
+    }
+
+    .colu-75 {
+        width: 75%
+    }
+
+    .footerResponsivo {
+        display: flex;
+    }
+
+    .imagePlacaEndDigital {
+        width: 35%;
+    }
+
+    .imageMaoBanner {
+        width: 60%;
+    }
+
+    #txtInicial {
+        width: 130%;
+        margin-left: 6%;
+    }
+
+    #txtInformacoes {
+        width: 110%;
+        margin-left: 6%;
+        text-align: left;
+    }
+
+    ul {
+        padding-right: 7%;
+    }
+
+    .formResponsivo {
+        width: 93%;
+    }
+
+    #TituloMao {
+        padding: 0 5% 14% 0;
+        font-size: 41px;
+    }
+
+    .comboResponsivo {
+        width: 75%;
+    }
+
+    .tituloCombo {
+        text-align: left;
+    }
+
+    .label-file {
+        padding: 5px 10px;
+    }
+
+    .autocomplete_completionListElement {
+        width: 50%;
+    }
+
+    .pesquisaInput {
+        width: 50%;
+        margin-right: 0;
+    }
+}
+/****************************** LOADING ******************************/
+.loadingDiv {
+    font-family: Verdana;
+    font-size: 10pt;
+    display: none; /* Inicialmente oculto */
+    background-color: rgba(255, 255, 255, 0.7);
+    z-index: 999;
+    position: fixed; /* Posição fixa para cobrir a tela */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+#loadingMessage {
+    width: 100%;
+    height: 100%;
+    z-index: 1000;
+    background-image: url(../Imagens/EnderecoDigital/Loading_EndDigital.gif);
+    background-repeat: no-repeat;
+    background-position: center;
+    background-color: rgba(255,255,255,0.7);
+    top: 0px;
+    left: 0px;
+    position: absolute;
+}

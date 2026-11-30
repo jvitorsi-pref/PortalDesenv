@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Roteamento viário de Santo André — a pé</title>
+<!-- Mesma arte do APK, sem recorte ou mudança de identidade. -->
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png" />
+<link rel="stylesheet" href="vendor/ol/ol.css" />
+<link rel="stylesheet" href="vendor/ol/ol-ext.css?v=20261124b" />
+<link rel="stylesheet" href="styles.css?v=20261124b" />
+<!--
+  Aplicativo instalável (PWA): o manifesto habilita a instalação na tela
+  inicial e o Service Worker (public/sw.js) permite abrir o aplicativo sem
+  conexão. O Service Worker guarda apenas o "esqueleto" do aplicativo
+  (HTML, CSS, JS); as respostas da API (/api/*) nunca são armazenadas,
+  porque têm dados grandes e mudam com frequência.
+-->
+<link rel="manifest" href="manifest.webmanifest" />
+<meta name="theme-color" content="#045127" />
+</head>
+<body>
+<div class="app" data-layout="split">
+  <header class="app-header">
+    <img src="logo-siga-app.png" width="163" height="40" alt="SIGA APP" />
+    <div class="sync-pill" id="campo-sync-pill" data-sync-state="IDLE" aria-live="polite">
+      <span class="sync-pill__dot" aria-hidden="true"></span>
+      <span id="campo-sync-texto">Salvo no dispositivo</span>
+      <button type="button" id="campo-sync-retry" class="sync-pill__retry" hidden>Tentar novamente</button>
+    </div>
+    <nav class="mode-switch" aria-label="Visualização">
+      <button type="button" data-layout-mode="split" aria-pressed="true">Dividido</button>
+      <button type="button" data-layout-mode="map" aria-pressed="false">Mapa</button>
+      <button type="button" data-layout-mode="panel" aria-pressed="false">Painel</button>
+    </nav>
+  </header>
+
+  <!-- ─────────────── Painel lateral ─────────────── -->
+  <aside class="panel">
+
+
+    <section class="block">
+      <div class="block__title">Pontos do trajeto</div>
+
+      <!--
+        Lista dinâmica de pontos: A (origem), B, C, … (paradas) e o destino.
+        Cada ponto aceita o Endereço Digital (CEP Digital de Santo André) ou,
+        como alternativa, coordenadas decimais / seleção no mapa.
+        Não há card de destino separado: A é origem e destino, e o retorno é
+        automático.
+      -->
+      <div id="points" class="points"></div>
+
+      <p class="modes__nota">A é a origem e o destino. O retorno a A é automático.
+        Calcular rota respeita a ordem dos cards; Calcular rota otimizada busca a menor distância total do circuito.</p>
+
+      <details class="prefs-box" id="prefs-box">
+        <summary class="prefs-box__summary">
+          <span>Preferências do trajeto</span>
+          <span class="prefs-box__badge" id="prefs-summary-text">Considerar alertas</span>
+        </summary>
+        <div class="prefs-box__body">
+          <div class="prefs-modes" role="radiogroup" aria-label="Como tratar ocorrências">
+            <label class="prefs-mode">
+              <input type="radio" name="prefmodo" value="considerar" checked />
+              <span><b>Considerar alertas</b><i>desvia quando compensa e avisa</i></span>
+            </label>
+            <label class="prefs-mode">
+              <input type="radio" name="prefmodo" value="priorizar_sem_dificuldades" />
+              <span><b>Priorizar sem dificuldades</b><i>maior peso em trechos ruins ou íngremes</i></span>
+            </label>
+            <label class="prefs-mode">
+              <input type="radio" name="prefmodo" value="ignorar" />
+              <span><b>Ignorar alertas</b><i>usa sempre o menor caminho da rede</i></span>
+            </label>
+          </div>
+          <div class="prefs-evitar">
+            <div class="prefs-evitar__titulo">Evitar sempre estas condições:</div>
+            <div class="prefs-evitar__grid" id="prefs-evitar-list"></div>
+          </div>
+        </div>
+      </details>
+
+      <button id="add-stop" class="btn btn--ghost btn--block" type="button">+ Adicionar parada</button>
+      <button id="calc" class="btn btn--primary btn--block" type="button">Calcular rota</button>
+      <button id="calc-optimized" class="btn btn--primary btn--block" type="button">Calcular rota otimizada</button>
+      <button id="clear" class="btn btn--ghost btn--block" type="button">Limpar</button>
+      <button id="btn-nova-ocorrencia" class="btn btn--ghost btn--occ btn--block" type="button">+ Registrar ocorrência no mapa</button>
+
+      <div id="campo-gps-recovery" class="campo-recovery" hidden>
+        <div class="campo-recovery__txt" id="campo-gps-recovery-txt">Execução GPS anterior interrompida.</div>
+        <div class="campo-recovery__acoes">
+          <button type="button" class="mini" id="campo-gps-finalizar">Salvar trilha capturada</button>
+          <button type="button" class="mini" id="campo-gps-descartar">Descartar</button>
+        </div>
+      </div>
+
+      <details class="saved-routes-box" id="campo-rotas-box">
+        <summary class="prefs-box__summary">
+          <span>Rotas salvas offline</span>
+          <span class="prefs-box__badge" id="campo-rotas-count">0</span>
+        </summary>
+        <div class="saved-routes-box__body" id="campo-rotas-lista">
+          <p class="campo-vazio">Nenhuma rota salva no dispositivo.</p>
+        </div>
+      </details>
+    </section>
+
+    <section class="block block--result" id="result-block" hidden>
+      <div class="block__title">Resultado</div>
+
+      <div id="route-alternatives" class="route-alts" hidden></div>
+
+      <div class="distance" id="distance">
+        <span class="distance__value" id="distance-value">—</span>
+        <span class="distance__unit" id="distance-unit"></span>
+      </div>
+
+      <div id="legs" class="legs"></div>
+
+      <!--
+        Nota compacta do trajeto: o método de otimização continua sendo
+        declarado (a otimização é exata até 16 paradas e heurística acima
+        disso — nunca se promete o ótimo global quando a heurística foi
+        usada) e a economia sobre a ordem do usuário é informada.
+      -->
+      <div class="route-note" id="route-note" hidden></div>
+      <div class="route-occ" id="route-occurrences" hidden></div>
+
+      <!--
+        Navegação ativa: o trajeto percorrido é exatamente o que foi
+        calculado acima — a navegação acompanha a posição sobre a
+        geometria já desenhada, sem recalcular a rota.
+
+        "GPS real" usa a localização do aparelho (o navegador pede a
+        permissão). "Simulação" é o MODO DE TESTE do desenvolvedor: a
+        posição é fictícia, calculada sobre a própria geometria da rota, e
+        a tela fica permanentemente marcada como simulada.
+      -->
+      <fieldset class="modes modes--nav" id="nav-modos">
+        <legend>Fonte da posição</legend>
+        <label class="mode">
+          <input type="radio" name="navmodo" value="gps" checked />
+          <span><b>GPS real</b><i>localização do aparelho (o navegador pede a permissão)</i></span>
+        </label>
+        <label class="mode">
+          <input type="radio" name="navmodo" value="simulacao" />
+          <span><b>Simulação</b><i>modo de teste do desenvolvedor — a posição é fictícia</i></span>
+        </label>
+        <p class="modes__nota">
+          As regras de navegação (progresso sobre a geometria, chegada,
+          desvio) são as mesmas nos dois modos; só a origem da posição
+          muda. Na simulação a tela fica marcada com <b>MODO DE TESTE</b>.
+        </p>
+      </fieldset>
+
+      <button id="export-gpx" class="btn btn--export btn--block" type="button" hidden>
+        Exportar GPX
+      </button>
+      <p id="export-gpx-feedback" class="gpx-feedback" role="status" hidden></p>
+
+      <button id="save-route-offline" class="btn btn--ghost btn--block" type="button" hidden>
+        Salvar rota offline
+      </button>
+      <button id="add-route-obs" class="btn btn--ghost btn--block" type="button" hidden>
+        + Observação nesta rota
+      </button>
+
+      <button id="start-nav" class="btn btn--nav btn--block" type="button" hidden>
+        &#9654; Começar trajeto
+      </button>
+
+      <div id="route-campo-obs" class="route-campo-obs" hidden></div>
+
+      <details id="streets-details" open>
+        <summary>Logradouros percorridos <span class="count" id="streets-count"></span></summary>
+        <ol class="streets" id="streets"></ol>
+      </details>
+    </section>
+
+    <footer class="panel__foot">
+      <span id="status" class="status status--idle">Pronto</span>
+    </footer>
+  </aside>
+
+  <!-- ─────────────── Mapa ─────────────── -->
+  <main class="map-wrap">
+    <div id="map" class="map"></div>
+
+    <div class="basemap-control" id="basemap-control">
+      <div class="basemap-switch" id="basemap-switch" role="group" aria-label="Mapa de fundo">
+        <button type="button" data-basemap="osm" aria-pressed="true">Mapa padrão</button>
+        <button type="button" data-basemap="satelite" aria-pressed="false">Satélite</button>
+      </div>
+      <div class="occ-toolbar">
+        <button type="button" class="occ-pill" id="occ-map-toggle" aria-pressed="true">
+          Alertas no mapa (<span id="occ-count">0</span>)
+        </button>
+        <button type="button" class="occ-pill occ-pill--add" id="occ-map-add">
+          + Ocorrência
+        </button>
+      </div>
+      <div class="basemap-notice" id="basemap-notice" role="status" hidden>
+        <span class="basemap-notice__text" id="basemap-notice-text"></span>
+        <button type="button" class="basemap-notice__btn" id="basemap-fallback-btn">Usar mapa padrão</button>
+      </div>
+    </div>
+
+    <div class="legend">
+      <div><span class="swatch swatch--axis"></span> Eixo viário oficial</div>
+      <div><span class="swatch swatch--axis-unofficial"></span> Eixo não oficializado</div>
+      <div><span class="swatch swatch--route"></span> Rota selecionada</div>
+      <div id="legend-alt" hidden><span class="swatch swatch--route-alt"></span> Rota alternativa</div>
+      <div id="legend-return"><span class="swatch swatch--route-return"></span> Retorno a A</div>
+      <div><span class="swatch swatch--origin"></span> Origem e destino (A)</div>
+      <div><span class="swatch swatch--stop"></span> Parada intermediária</div>
+      <div id="legend-dest" hidden><span class="swatch swatch--dest"></span> Destino</div>
+      <div class="legend__occ-group" id="legend-occ">
+        <div><span class="swatch swatch--occ-info"></span> Informativo</div>
+        <div><span class="swatch swatch--occ-penaliza"></span> Custo aumentado</div>
+        <div><span class="swatch swatch--occ-evita"></span> Evita o trecho</div>
+      </div>
+      <div id="legend-trechos" class="legend__trechos" hidden>
+        <div class="legend__titulo">
+          <span>Trechos da rota</span>
+          <span class="legend__cont" id="legend-cont"></span>
+        </div>
+        <div id="legend-trechos-lista"></div>
+        <button type="button" class="legend__restaurar" id="legend-restaurar" hidden>
+          Mostrar todos
+        </button>
+        <div class="legend__dica">clique num trecho para ocultá-lo</div>
+      </div>
+    </div>
+
+    <div class="drag-hint" id="drag-hint" hidden>
+      Arraste as paradas <b>B</b>, <b>C</b>… no painel para mudar a ordem da rota
+    </div>
+
+    <div class="pick-banner" id="pick-banner" hidden>
+      Clique no mapa para definir a <strong id="pick-label">origem</strong>
+      <button type="button" id="pick-cancel">Cancelar</button>
+    </div>
+
+    <!--
+      Painel da navegação ativa: posição atual, instrução do momento,
+      próxima parada, distância restante e progresso do trajeto.
+    -->
+    <div class="nav-panel" id="nav-panel" hidden>
+      <div class="nav-panel__head">
+        <span class="nav-badge" id="nav-badge">GPS real</span>
+        <span class="nav-panel__estado" id="nav-estado">Em navegação</span>
+        <button type="button" class="nav-panel__x" id="nav-fechar" title="Encerrar a navegação">&#10005;</button>
+      </div>
+
+      <div class="nav-panel__instr" id="nav-instr">&mdash;</div>
+      <div class="nav-panel__sec" id="nav-secundario"></div>
+
+      <div class="nav-panel__progress">
+        <div class="nav-panel__bar"><div class="nav-panel__fill" id="nav-progress"></div></div>
+        <div class="nav-panel__ptext">
+          <span id="nav-progresso">0%</span>
+          <span id="nav-restante">&mdash;</span>
+        </div>
+      </div>
+
+      <dl class="nav-panel__grid">
+        <div><dt>Posição</dt><dd id="nav-posicao">&mdash;</dd></div>
+        <div><dt>Precisão</dt><dd id="nav-precisao">&mdash;</dd></div>
+        <div><dt>Próxima parada</dt><dd id="nav-parada">&mdash;</dd></div>
+        <div><dt>Trecho</dt><dd id="nav-trecho">&mdash;</dd></div>
+      </dl>
+
+      <div class="nav-panel__alerta" id="nav-alerta" hidden></div>
+
+      <div class="nav-panel__botoes">
+        <button type="button" class="mini" id="nav-pausar">Pausar</button>
+        <button type="button" class="mini" id="nav-centralizar">Centralizar</button>
+        <button type="button" class="mini" id="nav-add-obs">+ Observação</button>
+        <button type="button" class="mini" id="nav-encerrar">Encerrar</button>
+      </div>
+    </div>
+
+    <!-- Faixa permanente enquanto a posição é SIMULADA. -->
+    <div class="sim-banner" id="sim-banner" hidden>
+      <b>MODO DE TESTE</b> &mdash; a posi&ccedil;&atilde;o exibida &eacute; <b>SIMULADA</b>, n&atilde;o o GPS real
+    </div>
+
+    <!--
+      Controles do simulador (modo de teste do desenvolvedor): iniciar,
+      pausar, reiniciar, passo a passo, velocidade, ponto de início e
+      cenários (desvio, perda de sinal, recuperação, posição manual).
+    -->
+    <div class="sim-panel" id="sim-panel" hidden>
+      <div class="sim-panel__head"><b>Simulador &middot; modo de teste</b></div>
+      <div class="sim-panel__row">
+        <button type="button" class="mini" id="sim-iniciar">Iniciar</button>
+        <button type="button" class="mini" id="sim-pausar">Pausar</button>
+        <button type="button" class="mini" id="sim-reiniciar">Reiniciar</button>
+        <button type="button" class="mini" id="sim-voltar" title="Voltar 100 m">&#9664; 100 m</button>
+        <button type="button" class="mini" id="sim-avancar" title="Avançar 100 m">100 m &#9654;</button>
+      </div>
+      <div class="sim-panel__row">
+        <label class="sim-panel__campo">Velocidade
+          <select id="sim-velocidade"></select>
+        </label>
+        <label class="sim-panel__campo">Come&ccedil;ar em
+          <select id="sim-inicio"></select>
+        </label>
+      </div>
+      <div class="sim-panel__row">
+        <button type="button" class="mini" id="sim-desvio">Cen&aacute;rio: desvio</button>
+        <button type="button" class="mini" id="sim-perder">Cen&aacute;rio: perder sinal</button>
+        <button type="button" class="mini" id="sim-recuperar">Cen&aacute;rio: recuperar</button>
+      </div>
+      <div class="sim-panel__row">
+        <input id="sim-lat" class="sim-panel__input" placeholder="lat" inputmode="decimal" />
+        <input id="sim-lon" class="sim-panel__input" placeholder="lon" inputmode="decimal" />
+        <button type="button" class="mini" id="sim-manual">Posi&ccedil;&atilde;o manual</button>
+      </div>
+      <div class="sim-panel__estado" id="sim-estado"></div>
+    </div>
+
+    <!-- Modal de registro colaborativo de ocorrência no segmento da via -->
+    <div class="occ-modal" id="occ-modal" role="dialog" aria-modal="true" aria-labelledby="occ-modal-titulo" hidden>
+      <div class="occ-modal__card">
+        <div class="occ-modal__head">
+          <strong id="occ-modal-titulo">Registrar ocorrência no trecho</strong>
+          <button type="button" class="occ-modal__close" id="occ-modal-fechar" aria-label="Fechar">&#10005;</button>
+        </div>
+        <form id="occ-form" class="occ-form">
+          <div class="occ-seg-box" id="occ-seg-box">
+            <div class="occ-seg-box__via" id="occ-seg-via">Selecionando segmento…</div>
+            <div class="occ-seg-box__meta" id="occ-seg-meta"></div>
+            <label class="occ-seg-select-wrap" id="occ-seg-select-wrap" hidden>
+              <span>Outro trecho próximo:</span>
+              <select id="occ-seg-select"></select>
+            </label>
+          </div>
+
+          <div class="occ-field">
+            <label class="occ-field__label">Tipo de condição</label>
+            <div class="occ-cats" id="occ-cats"></div>
+          </div>
+
+          <div class="occ-field">
+            <label class="occ-field__label">Como esta condição afeta o trecho</label>
+            <div class="occ-radios" id="occ-classifs"></div>
+          </div>
+
+          <div class="occ-field">
+            <label class="occ-field__label">Duração esperada</label>
+            <div class="occ-temp-row">
+              <label class="occ-chip">
+                <input type="radio" name="occ_temp" value="temporaria" checked />
+                <span>Temporária</span>
+              </label>
+              <label class="occ-chip">
+                <input type="radio" name="occ_temp" value="permanente" />
+                <span>Permanente</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="occ-field">
+            <label class="occ-field__label" for="occ-desc">Descrição breve (opcional)</label>
+            <textarea id="occ-desc" rows="2" maxlength="280" placeholder="Ex.: calçada interrompida próximo ao número 120"></textarea>
+          </div>
+
+          <p class="occ-form__erro" id="occ-form-erro" hidden></p>
+
+          <div class="occ-modal__actions">
+            <button type="button" class="btn btn--ghost" id="occ-modal-cancelar">Cancelar</button>
+            <button type="submit" class="btn btn--primary" id="occ-modal-salvar">Salvar ocorrência</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Card de detalhes e interações colaborativas da ocorrência selecionada -->
+    <div class="occ-detail" id="occ-detail-modal" role="dialog" aria-labelledby="occ-detail-titulo" hidden>
+      <div class="occ-detail__head">
+        <div>
+          <span class="occ-badge" id="occ-detail-classif"></span>
+          <h3 id="occ-detail-titulo"></h3>
+        </div>
+        <button type="button" class="occ-modal__close" id="occ-detail-fechar" aria-label="Fechar">&#10005;</button>
+      </div>
+      <div class="occ-detail__via" id="occ-detail-via"></div>
+      <p class="occ-detail__desc" id="occ-detail-desc"></p>
+      <div class="occ-detail__stats" id="occ-detail-stats"></div>
+      <p class="occ-detail__msg" id="occ-detail-msg" hidden></p>
+      <div class="occ-detail__actions">
+        <button type="button" class="mini occ-btn-act occ-btn-act--ok" id="occ-act-confirmar">Confirmar</button>
+        <button type="button" class="mini occ-btn-act" id="occ-act-resolver">Sinalizar resolvida</button>
+        <button type="button" class="mini occ-btn-act occ-btn-act--warn" id="occ-act-contestar">Contestar</button>
+      </div>
+    </div>
+
+    <!-- Modal de criação/edição de observação georreferenciada vinculada à rota -->
+    <div class="occ-modal" id="campo-obs-modal" role="dialog" aria-modal="true" aria-labelledby="campo-obs-modal-titulo" hidden>
+      <div class="occ-modal__card">
+        <div class="occ-modal__head">
+          <strong id="campo-obs-modal-titulo">Nova observação da rota</strong>
+          <button type="button" class="occ-modal__close" id="campo-obs-fechar" aria-label="Fechar">&#10005;</button>
+        </div>
+        <form id="campo-obs-form" class="occ-form">
+          <div class="occ-seg-box">
+            <div class="occ-seg-box__via" id="campo-obs-rota-label">Rota vinculada</div>
+            <div class="occ-seg-box__meta" id="campo-obs-coord-label">Coordenadas</div>
+          </div>
+          <div class="occ-field">
+            <label class="occ-field__label" for="campo-obs-tipo">Tipo de observação</label>
+            <select id="campo-obs-tipo" class="campo-select"></select>
+          </div>
+          <div class="occ-field">
+            <label class="occ-field__label" for="campo-obs-desc">Descrição da observação</label>
+            <textarea id="campo-obs-desc" rows="3" maxlength="1000" required placeholder="Descreva a situação observada neste ponto da rota"></textarea>
+          </div>
+          <p class="occ-form__erro" id="campo-obs-erro" hidden></p>
+          <div class="occ-modal__actions">
+            <button type="button" class="btn btn--ghost" id="campo-obs-cancelar">Cancelar</button>
+            <button type="submit" class="btn btn--primary" id="campo-obs-salvar">Salvar no dispositivo</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script src="config.js?v=20261124b"></script>
+<script src="vendor/ol/ol.js"></script>
+<script src="vendor/ol/ol-ext.js?v=20261124b"></script>
+<script src="vendor/jspdf.min.js"></script>
+<script src="vendor/FileSaver.min.js"></script>
+<script src="impressao.js?v=20261124b"></script>
+<script type="module" src="app.js?v=20261124b"></script>
+</body>
+</html>

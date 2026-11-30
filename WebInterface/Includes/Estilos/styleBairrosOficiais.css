@@ -1,0 +1,475 @@
+﻿/****************************** ENDEREÇO DIGITAL  ******************************/
+/*
+    Azul claro
+    color:#0dc2e6;
+    Azul escuro
+    color: #004a82;
+*/
+
+@font-face {
+    font-family: AntennaComp Black;
+    src: url("AntennaComp/AntennaComp-Black.otf");
+}
+
+@font-face {
+    font-family: AntennaCond Light;
+    src: url("AntennaCond/AntennaCond-Light.otf");
+}
+
+b {
+    font-family: AntennaCond;
+    font-weight: bold;
+}
+
+
+.SubSubtituloBairrosOficiais {
+    font-family: 'AntennaComp Black';
+    color: #184596;
+    font-size: 28px;
+    font-weight: bold;
+}
+
+.pBairrosOficiais {
+    font-family: 'AntennaCond Light';
+    font-size: 22px;
+    color: #00284c;
+}
+
+.pBairrosOficiaisTinos {
+    font-family: "Tinos", serif;
+    font-size: 20px;
+    color: #00284c;
+}
+
+.responsivoBairrosOficiais {
+    display: flex;
+}
+
+.footerBairrosOficiais {
+    background-color: #184596;
+    color: #ffffff;
+    text-align: center;
+    font-size: 14px;
+    /*padding: 20px 0;*/
+}
+
+.TextoFooterBairrosOficiaisAzul {
+    color: #6EC1E4;
+    font-size: 20px;
+}
+
+.TextoFooterBairrosOficiaisBco {
+    color: #fff;
+    font-size: 12px;
+    font-weight: 100;
+}
+
+.footerBairrosOficiaisTexto {
+    background-color: midnightblue;
+    color: #fff;
+    text-align: center;
+    font-size: 10px;
+    font-weight: 100;
+}
+
+.socialDiv {
+    flex-wrap: wrap;
+}
+
+.footerImg {
+    width: 50px;
+}
+
+.imgLink {
+    width: 35px;
+}
+
+.TextoFooterBairrosOficiaisAzul {
+    font-size: 16px;
+}
+
+.TextoFooterBairrosOficiaisBco {
+    font-size: 10px;
+}
+
+.colu-90 {
+    width: 90%;
+}
+
+.colu-83 {
+    width: 83.33%;
+}
+
+.colu-75 {
+    width: 75%;
+}
+
+.colu-66 {
+    width: 66.66%;
+}
+
+.colu-60 {
+    width: 60%;
+}
+
+.colu-50 {
+    width: 50%;
+}
+
+.colu-40 {
+    width: 40%;
+}
+
+.colu-33 {
+    width: 33.33%;
+}
+
+.colu-25 {
+    width: 25%;
+}
+
+.infosResponsivo {
+    margin: 20px 0 20px 120px;
+}
+
+.image-item-Bairros-Oficiais {
+    width: 800px;
+    height: 1000px;
+    object-fit: contain; /* ou object-fit: contain; */
+    transition: all 600ms ease-in-out;
+}
+
+.containerImg {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 20px 0 0 0;
+}
+
+.MaxImages {
+    -ms-overflow-style: none; /* IE and Edge */
+    scrollbar-width: none; /* Firefox */
+    overflow-x: auto;
+}
+
+    .MaxImages img {
+        cursor: pointer;
+        transition: transform 0.3s ease;
+    }
+
+.imagem-ampliada-Bairros-Oficiais {
+    display: none; /* Certifique-se de que comece oculta */
+    flex-direction: column;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    justify-content: center;
+    align-items: center;
+    background-color: rgba(0, 0, 0, 0.8);
+    z-index: 1000;
+}
+
+    .imagem-ampliada-Bairros-Oficiais img {
+        max-width: 90%;
+        max-height: 90%;
+        border: 5px solid #fff;
+        box-shadow: 0 0 15px rgba(0, 0, 0, 0.5);
+    }
+
+.fechar-btn {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background-color: white;
+    color: #184596;
+    padding: 5px 10px;
+    cursor: pointer;
+    border-radius: 3px;
+    font-size: 16px;
+}
+
+#ImagemMacrozonas {
+    max-width: 500px
+}
+
+#pTxtMacrozonas {
+    max-width: 50%
+}
+
+#gridBairrosEsquerda {
+    width: 32.33%;
+    border: 2px solid purple;
+    margin: 0 auto;
+    border-radius: 20px
+}
+
+#gridBairrosMeio {
+    width: 32.33%;
+    border: 2px solid purple;
+    margin: 0 auto;
+    border-radius: 20px
+}
+
+#gridBairrosDireita {
+    width: 32.33%;
+    border: 2px solid purple;
+    margin: 0 auto;
+    border-radius: 20px
+}
+.MsgMapa {
+    display: none;
+}
+/****************************** RESPONSIVO ENDEREÇO DIGITAL ******************************/
+@media screen and (max-width: 1024px) {
+    .pBairrosOficiais {
+        font-size: 26px;
+    }
+
+    .SubSubtituloBairrosOficiais {
+        font-size: 70px !important;
+    }
+
+    .imageBairrosOficiais {
+        margin-top: 0;
+    }
+
+    .responsivoBairrosOficiais {
+        display: block;
+    }
+
+    .bannerBairrosOficiais {
+        display: block;
+    }
+
+    .infosResponsivo {
+        margin: 0;
+    }
+
+    .colu-50, .colu-75, .colu-40, .colu-33, .colu-66, .colu-60 {
+        width: 100%;
+    }
+
+    .SubSubtituloBairrosOficiais {
+        font-size: 25px;
+        text-align: center;
+    }
+
+    .imgCheckBairrosOficiais {
+        display: none;
+    }
+
+    .divBeneficiosBairrosOficiais {
+        display: block;
+    }
+
+    .containerBairrosOficiais {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .imageBairrosOficiais {
+        order: 2;
+    }
+
+    #tituloPesquisa {
+        margin-top: 70px;
+    }
+
+    #tituloBairrosOficiais {
+        font-size: 30px;
+        margin-bottom: 50px;
+    }
+
+    #txtBairrosOficiais {
+        width: 600px;
+        padding: 50px 30px;
+        font-size: 24px;
+    }
+
+    #btnEncontrarBairrosOficiais {
+        width: 150px;
+        padding: 25px 0;
+        font-size: 20px;
+    }
+
+    .pBeneficiosBairrosOficiais {
+        font-size: 25px;
+        text-align: center;
+    }
+
+    .col-33 {
+        text-align: center;
+    }
+
+    .imgTexto {
+        display: flex;
+        justify-content: center;
+    }
+
+        .imgTexto img {
+            position: relative;
+            top: 10px;
+        }
+
+    .infoBairrosOficiais {
+        display: block;
+        text-align: center;
+    }
+
+    .appBairrosOficiais {
+        display: block;
+        text-align: center;
+    }
+
+    .imgAppsBairrosOficiais {
+        border-radius: 5px;
+        width: 150px;
+        margin-top: 20px;
+    }
+
+    .info {
+        display: block !important;
+    }
+
+    .containerImg {
+        display: block;
+        margin: 20px 0 0 0;
+    }
+
+    #ImagemMacrozonas {
+        max-width: 100%
+    }
+
+    #pTxtMacrozonas {
+        max-width: 100%
+    }
+
+    #gridBairrosEsquerda {
+        width: 100%;
+        border: 2px solid purple;
+        margin: 0 auto;
+        border-radius: 20px
+    }
+
+    #gridBairrosMeio {
+        width: 100%;
+        border: 2px solid purple;
+        margin: 0 auto;
+        border-radius: 20px
+    }
+
+    #gridBairrosDireita {
+        width: 100%;
+        border: 2px solid purple;
+        margin: 0 auto;
+        border-radius: 20px
+    }
+    .MsgMapa {
+        display: block;
+        color: gray;
+        font-size: 10px;
+    }
+}
+
+
+@media screen and (min-width: 1025px) and (max-width: 1440px) {
+    .colu-50 {
+        width: 80%;
+    }
+
+    .bottom-image {
+        position: absolute;
+        top: -35px;
+    }
+}
+
+@media screen and (min-width: 1450px) and (max-width: 1680px) {
+    .colu-50 {
+        width: 60%;
+    }
+
+    .bottom-image {
+        position: absolute;
+        top: 165px;
+    }
+}
+
+@media screen and (min-width: 1690px) and (max-width: 1920px) {
+    .colu-50 {
+        width: 60%;
+    }
+
+    .bottom-image {
+        position: absolute;
+        top: 0;
+    }
+}
+
+@media screen and (min-width: 1930px) and (max-width: 2560px) {
+    .colu-50 {
+        width: 60%;
+    }
+
+    .bottom-image {
+        position: absolute;
+        top: 50px;
+    }
+}
+
+
+.faq-container {
+    max-width: 100%;
+    margin: auto;
+    background: #fff;
+    padding: 20px;
+    border-radius: 5px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+}
+
+.faq-item {
+    margin-bottom: 10px;
+}
+
+.faq-question {
+    width: 100%;
+    text-align: left;
+    background: #004a82;
+    color: white;
+    border: none;
+    padding: 15px;
+    cursor: pointer;
+    font-size: 16px;
+    border-radius: 5px;
+    transition: background 0.3s ease;
+}
+
+    .faq-question:hover {
+        background: #811c9e;
+    }
+
+.faq-answer {
+    display: none;
+    padding: 15px;
+    border: 1px solid #dbbee4;
+    border-radius: 5px;
+    margin-top: 5px;
+}
+
+.activeVisible {
+    background: #dbbee4;
+}
+
+.container-title {
+    font-size: 20px
+}
+
+.container-conteudo {
+    align-content: center;
+    font-size: 15px
+}
+
+.conteudo-lavender {
+    background-color: lavender;
+}

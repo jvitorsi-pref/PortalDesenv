@@ -1,0 +1,117 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Portal.master.cs" Inherits="WebInterface.AreaRestrita.Portal" %>
+
+<!DOCTYPE html>
+
+<html>
+<head runat="server">
+    <title>Portal SIGA</title>
+    <link rel="shortcut icon" href="../Includes/Imagens/ico_Siga.ico" />
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- CSS Global -->
+    <link rel="stylesheet" href="~/Includes/Estilos/style.css" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" />
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <link rel="stylesheet" href='<%= ResolveUrl("~/Includes/JavaScripts/font-awesome.min.css") %>' />
+    <link rel="stylesheet" href='<%= ResolveUrl("~/Includes/JavaScripts/jquery-ui.css") %>' />
+    <link rel="stylesheet" href='<%= ResolveUrl("~/Includes/SweetAlert/sweetalert2.min.css") %>' />
+
+    <%--    <link rel="stylesheet" href="~/Includes/SweetAlert/sweetalert2.min.css" />
+    <link rel="stylesheet" href="~/Includes/JavaScripts/font-awesome.min.css" />
+    <link rel="stylesheet" href="~/Includes/JavaScripts/jquery-ui.css" />--%>
+
+    <asp:ContentPlaceHolder ID="head" runat="server">
+    </asp:ContentPlaceHolder>
+    <script>
+        function myFunction() {
+            var x = document.getElementById("myTopnav");
+            if (x.className === "topnav") {
+                x.className += " responsive";
+            } else {
+                x.className = "topnav";
+            }
+        }
+    </script>
+    <script>
+        document.addEventListener('contextmenu', (event) => {
+            event.preventDefault(); // Impede a abertura do menu de contexto
+        });
+    </script>
+</head>
+
+<body>
+
+    <div class="header">
+        <div class="headerleft">
+            <a href="https://siga.santoandre.sp.gov.br/AreaRestrita/Login.aspx">
+                <img id="imgLogoR" runat="server" src="https://siga.santoandre.sp.gov.br/Includes/Imagens/Logo_Siga_Nome_540x86.png" /></a>
+        </div>
+        <div class="headerright">
+            <img src="https://siga.santoandre.sp.gov.br/Includes/Imagens/imgPsa.png" style="float: right;" />
+        </div>
+    </div>
+
+    <hr />
+    <!-- Scripts Globais -->
+    <div runat="server">
+
+        <!-- JQUERY (apenas UMA versão) -->
+        <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+        <!-- DATATABLES -->
+        <link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/jquery.dataTables.min.css" />
+        <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+
+        <link rel="stylesheet" href="https://cdn.datatables.net/buttons/2.4.1/css/buttons.dataTables.min.css" />
+        <script src="https://cdn.datatables.net/buttons/2.4.1/js/dataTables.buttons.min.js"></script>
+
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.53/pdfmake.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.53/vfs_fonts.js"></script>
+
+        <script src="https://cdn.datatables.net/buttons/2.4.1/js/buttons.html5.min.js"></script>
+        <script src="https://cdn.datatables.net/buttons/2.4.1/js/buttons.print.min.js"></script>
+
+
+        <!-- JQUERY UI -->
+        <script type="text/javascript" src='<%= ResolveUrl("~/Includes/JavaScripts/jquery-ui.js") %>'></script>
+        <script type="text/javascript" src='<%= ResolveUrl("~/Includes/JavaScripts/jquery-ui.min.js") %>'></script>
+
+        <!-- OUTROS SCRIPTS -->
+        <%--<script type="text/javascript" src='<%= ResolveUrl("~/Includes/JavaScripts/jsUpdateProgress.js") %>'></script>--%>
+        <script type="text/javascript" src='<%= ResolveUrl("~/Includes/JavaScripts/Loading.js") %>'></script>
+        <script type="text/javascript" src='<%= ResolveUrl("~/Includes/JavaScripts/mascara.js") %>'></script>
+        <script type="text/javascript" src='<%= ResolveUrl("~/Includes/JavaScripts/controlesModal.js") %>'></script>
+        <script type="text/javascript" src='<%= ResolveUrl("~/Includes/JavaScripts/funcoesSwal.js") %>'></script>
+
+        <!-- DATAGRID -->
+        <script type="text/javascript" src='<%= ResolveUrl("~/Includes/JavaScripts/datagrid-init.js") %>'></script>
+
+        <!-- SWEET ALERT -->
+        <script type="text/javascript" src='<%= ResolveUrl("~/Includes/SweetAlert/sweetalert2.min.js") %>'></script>
+        <script type="text/javascript" src='<%= ResolveUrl("~/Includes/SweetAlert/sweetalert2.all.js") %>'></script>
+        <script type="text/javascript" src='<%= ResolveUrl("~/Includes/SweetAlert/sweetalert2.all.min.js") %>'></script>
+
+
+<%--        <script type="text/javascript" src='<%= ResolveUrl("~/Includes/JavaScripts/jquery-1.7.2.min.js") %>'></script>
+        <script type="text/javascript" src='<%= ResolveUrl("~/Includes/JavaScripts/jquery_183.min.js") %>'></script>
+        <script type="text/javascript" src='<%= ResolveUrl("~/Includes/JavaScripts/jquery.min.js") %>'></script>
+        <script type="text/javascript" src='<%= ResolveUrl("~/Includes/SweetAlert/sweetalert2.all.js") %>'></script>
+        <script type="text/javascript" src='<%= ResolveUrl("~/Includes/SweetAlert/sweetalert2.all.min.js") %>'></script>--%>
+
+    </div>
+
+    <div>
+        <asp:ContentPlaceHolder ID="ContentPlaceHolder1" runat="server">
+        </asp:ContentPlaceHolder>
+    </div>
+
+    <%--    <script src="~/Includes/JavaScripts/jquery_183.min.js"></script>
+    <script src="~/Includes/JavaScripts/mascara.js"></script>
+    <script src="~/Includes/JavaScripts/Loading.js"></script>
+    <script src="~/Includes/JavaScripts/funcoesSwal.js"></script>
+    <script src="~/Includes/JavaScripts/controlesModal.js"></script>
+    <script src="~/Includes/SweetAlert/sweetalert2.min.js"></script>--%>
+</body>
+</html>

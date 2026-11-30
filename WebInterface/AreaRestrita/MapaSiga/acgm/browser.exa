@@ -1,0 +1,304 @@
+# Example -- default ActiveCGM menu bar for Browsers
+
+# Required menu bar
+
+MENU_BAR
+   "Redline-pulldown_menu"
+END
+
+# Define pop-up menu
+
+POPUP_MENU
+   "View-Refresh_item"
+   SEPARATOR
+   "View-Fit_item"
+   SEPARATOR
+   "View-ZoomBox_item"
+   "View-ZoomIn_item"
+   "View-ZoomOut_item"
+   SEPARATOR
+   "View-Magnify_item"
+   "View-Magnify_text_item"
+   "View-Pan_item"
+   SEPARATOR
+   "Redline-pulldown_menu"
+   SEPARATOR
+   "Copy-Clipboard_menu"
+   SEPARATOR
+   "Print_item"
+   "Save_item"
+   SEPARATOR
+   "About_item"
+END
+
+# Define View related items for pop-up menu
+
+MENU_ITEM "View-Refresh_item"
+   LABEL "&Refresh"
+   STATUS_BAR_HELP "Refresh the active or target window"
+   EXECUTE "displaywindow"
+END
+
+MENU_ITEM "View-Fit_item"
+   LABEL "&Fit All"
+   STATUS_BAR_HELP "Fit the graphics to the size of the window"
+   CONDITION SHEET_IS_LOADED
+   EXECUTE "zoom -fit"
+END
+
+MENU_ITEM "View-Pan_item"
+   LABEL "Pa&n"
+   STATUS_BAR_HELP "Pan view in target window"
+   CONDITION SHEET_IS_LOADED
+   EXECUTE "pan -interactive"
+END
+
+MENU_ITEM "View-ZoomBox_item"
+   LABEL "Zoom &Box"
+   STATUS_BAR_HELP "Use a rubber band box to specify the area of the window to display"
+   CONDITION SHEET_IS_LOADED
+   EXECUTE "zoom -box"
+END
+
+MENU_ITEM "View-ZoomIn_item"
+   LABEL "Zoom &In"
+   STATUS_BAR_HELP "Display the window in greater detail"
+   CONDITION SHEET_IS_LOADED
+   EXECUTE "zoom -in"
+END
+
+MENU_ITEM "View-ZoomOut_item"
+   LABEL "Zoom &Out"
+   STATUS_BAR_HELP "Display the window from a greater distance"
+   CONDITION SHEET_IS_LOADED
+   EXECUTE "zoom -out"
+END
+
+MENU_ITEM "View-Magnify_item"
+   LABEL "&Magnify"
+   STATUS_BAR_HELP "Display a magnifier window for the active or target window"
+   CONDITION SHEET_IS_LOADED AND MAGNIFY_IN_RANGE
+   EXECUTE "openmagnifier"
+END
+
+MENU_ITEM "View-Magnify_text_item"
+   LABEL "&Text Magnification"
+   STATUS_BAR_HELP "Display text object in user tip on mouse-over"
+   EXECUTE "openmagnifier -text toggle"
+END
+
+# Define Redline pull-down menu
+
+MENU_ITEM "Redline-pulldown_menu"
+   LABEL "Redline"
+   SUB_ITEMS
+      "Redline-Retrieve_item"
+      "Redline-Submit_item"
+      SEPARATOR
+      "Redline-Callout_item"
+      "Redline-Line_item"
+      "Redline-Circle_item"
+      "Redline-MultiLine_menu"
+      "Redline-Text_item"
+      SEPARATOR
+      "Redline-LineSize_menu"
+      "Redline-TextSize_menu"
+      SEPARATOR
+      "Redline-Delete_item"
+   END
+END
+
+# Create the items for the Redline pull-down menu
+
+MENU_ITEM "Redline-Retrieve_item"
+   LABEL "&Retrieve Redlines"
+   STATUS_BAR_HELP "Retrieve redline markups for current graphic"
+   CONDITION REDLINING_IS_ACTIVE
+   EXECUTE  "openredlines"
+END
+
+MENU_ITEM "Redline-Submit_item"
+   LABEL "&Submit Redlines"
+   STATUS_BAR_HELP "Submit redline markups to originating server"
+   CONDITION REDLINING_IS_ACTIVE
+   EXECUTE "savewindow -redline"
+END
+
+MENU_ITEM "Redline-Callout_item"
+   LABEL "Call&out"
+   STATUS_BAR_HELP "Add a callout redline object"
+   CONDITION REDLINING_IS_ACTIVE
+   EXECUTE  "addcallout -interactive"
+END
+
+MENU_ITEM "Redline-Line_item"
+   LABEL "Simple &Line"
+   STATUS_BAR_HELP "Add a line redline object"
+   CONDITION REDLINING_IS_ACTIVE
+   EXECUTE "addline"
+END
+
+MENU_ITEM "Redline-Circle_item"
+   LABEL "&Circle"
+   STATUS_BAR_HELP "Add a circle redline object"
+   CONDITION REDLINING_IS_ACTIVE
+   EXECUTE "addcircle -cp"
+END
+
+MENU_ITEM "Redline-MultiLine_menu"
+   LABEL "Co&mpound Line"
+   SUB_ITEMS
+      "Redline-Multiline-Multiline_item"
+      "Redline-Multiline-Rectangle_item"
+      "Redline-Multiline-Sketch_item"
+   END
+END
+
+MENU_ITEM "Redline-Multiline-Multiline_item"
+   LABEL "&Multiline"
+   STATUS_BAR_HELP "Add a multiline redline object"
+   CONDITION REDLINING_IS_ACTIVE
+   EXECUTE "addmultiline"
+END
+
+MENU_ITEM "Redline-Multiline-Rectangle_item"
+   LABEL "&Rectangle"
+   STATUS_BAR_HELP "Add a rectangle redline object"
+   CONDITION REDLINING_IS_ACTIVE
+   EXECUTE "addrectangle"
+END
+
+MENU_ITEM "Redline-Multiline-Sketch_item"
+   LABEL "&Sketch"
+   STATUS_BAR_HELP "Add a redline sketch object"
+   CONDITION REDLINING_IS_ACTIVE
+   EXECUTE "addmultiline -sketch"
+END
+
+MENU_ITEM "Redline-Text_item"
+   LABEL "&Text"
+   STATUS_BAR_HELP "Add a redline text object"
+   CONDITION REDLINING_IS_ACTIVE
+   EXECUTE "addtext -interactive"
+END
+
+MENU_ITEM "Redline-LineSize_menu"
+   LABEL "Li&ne Size"
+   STATUS_BAR_HELP "Change redline line size"
+   CONDITION REDLINING_IS_ACTIVE
+   SUB_ITEMS
+      "Redline-LineSize-Thin_item"
+      "Redline-LineSize-Medium_item"
+      "Redline-LineSize-Thick_item"
+   END
+END
+
+MENU_ITEM "Redline-LineSize-Thin_item"
+   LABEL "&Thin"
+   STATUS_BAR_HELP "Change redline line size to thin"
+   CONDITION REDLINING_IS_ACTIVE
+   EXECUTE "setredlineobject -thinline"
+END
+
+MENU_ITEM "Redline-LineSize-Medium_item"
+   LABEL "&Medium"
+   STATUS_BAR_HELP "Change redline line size to medium"
+   CONDITION REDLINING_IS_ACTIVE
+   EXECUTE "setredlineobject -mediumline"
+END
+
+MENU_ITEM "Redline-LineSize-Thick_item"
+   LABEL "Thic&k"
+   STATUS_BAR_HELP "Change redline line size to thick"
+   CONDITION REDLINING_IS_ACTIVE
+   EXECUTE "setredlineobject -thickline"
+END
+
+MENU_ITEM "Redline-TextSize_menu"
+   LABEL "Text Si&ze"
+   STATUS_BAR_HELP "Change redline text size"
+   CONDITION REDLINING_IS_ACTIVE
+   SUB_ITEMS
+      "Redline-TextSize-Small_item"
+      "Redline-TextSize-Medium_item"
+      "Redline-TextSize-Large_item"
+   END
+END
+
+MENU_ITEM "Redline-TextSize-Small_item"
+   LABEL "&Small"
+   STATUS_BAR_HELP "Change redline text size to small"
+   CONDITION REDLINING_IS_ACTIVE
+   EXECUTE "setredlineobject -smalltext"
+END
+
+MENU_ITEM "Redline-TextSize-Medium_item"
+   LABEL "&Medium"
+   STATUS_BAR_HELP "Change redline text size to medium"
+   CONDITION REDLINING_IS_ACTIVE
+   EXECUTE "setredlineobject -mediumtext"
+END
+
+MENU_ITEM "Redline-TextSize-Large_item"
+   LABEL "&Large"
+   STATUS_BAR_HELP "Change redline text size to large"
+   CONDITION REDLINING_IS_ACTIVE
+   EXECUTE "setredlineobject -largetext"
+END
+
+MENU_ITEM "Redline-Delete_item"
+   LABEL "&Delete"
+   STATUS_BAR_HELP "Delete redline objects"
+   CONDITION REDLINING_IS_ACTIVE AND REDLINING_EXISTS
+   EXECUTE "delete"
+END
+
+# Define Clipboard pull-down menu
+
+MENU_ITEM "Copy-Clipboard_menu"
+   LABEL "Copy to Clipboard"
+   CONDITION SHEET_IS_LOADED
+   SUB_ITEMS
+      "Copy-Clipboard-Window_item"
+      "Copy-Clipboard-Region_item"
+   END
+END
+
+# Create the items for the Clipboard  pull-down menu
+
+MENU_ITEM "Copy-Clipboard-Window_item"
+   LABEL "&Entire Window"
+   STATUS_BAR_HELP "Copy contents of window to the Windows clipboard"
+   EXECUTE "sysclipboard -copy"
+END
+
+MENU_ITEM "Copy-Clipboard-Region_item"
+   LABEL "&Region"
+   STATUS_BAR_HELP "Copy a selected region to the Windows clipboard"
+   EXECUTE "sysclipboard -copy -region"
+END
+
+# Define Print item for pop-up menu
+
+MENU_ITEM "Print_item"
+   LABEL "&Print"
+   STATUS_BAR_HELP "Print the graphic"
+   CONDITION SHEET_IS_LOADED
+   EXECUTE "print -dialog"
+END
+
+MENU_ITEM "Save_item"
+   LABEL "&Save..."
+   STATUS_BAR_HELP "Save file"
+   CONDITION SHEET_IS_LOADED
+   EXECUTE "savesinglecgm -menu"
+END
+
+# Define About item for pop-up menu
+
+MENU_ITEM "About_item"
+   LABEL "&About"
+   STATUS_BAR_HELP "About ActiveCGM"
+   EXECUTE "about"
+END
+

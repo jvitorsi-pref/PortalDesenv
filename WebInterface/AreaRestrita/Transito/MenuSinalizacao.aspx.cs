@@ -1,0 +1,18 @@
+﻿using PortalSiga.WebControls;
+using System;
+
+namespace WebInterface.AreaRestrita.Transito
+{
+    public partial class MenuSinalizacao : PageBase
+    {
+        protected void Page_Load(object sender, EventArgs e)
+        {
+            // Define qual permissão é necessária para acessar essa página
+            PermissaoNecessaria = "TransitoSinalizacao";
+
+            if (!IsPostBack)
+            {
+            }
+        }
+    }
+}
