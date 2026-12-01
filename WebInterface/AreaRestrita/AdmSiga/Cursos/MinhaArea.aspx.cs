@@ -181,8 +181,8 @@ namespace WebInterface.AreaRestrita.AdmSiga.Cursos
         private void ConfigurarEdicao(bool editando)
         {
             txtNome.Enabled = txtEmail.Enabled = txtTelefone.Enabled =
-                txtArea.Enabled = txtObservacoes.Enabled = !editando;
-            txtCpfCadastro.Enabled = true; 
+                txtArea.Enabled = txtObservacoes.Enabled = editando;
+            txtCpfCadastro.Enabled = false;
             ddlSecretariaPerfil.Enabled = ddlNivelGeoPerfil.Enabled = ddlNivelQgisPerfil.Enabled = editando;
             btnEditarDados.Visible = !editando;
             btnSalvarDados.Visible = btnCancelarDados.Visible = editando;
@@ -208,10 +208,6 @@ namespace WebInterface.AreaRestrita.AdmSiga.Cursos
                     return;
                 }
                 AbrirArea(atual, "dados");
-                CarregarCombosPerfil();
-                SelecionarCombo(ddlSecretariaPerfil, atual.IdSecretaria);
-                SelecionarCombo(ddlNivelGeoPerfil, atual.NivelGeo);
-                SelecionarCombo(ddlNivelQgisPerfil, atual.NivelQgis);
                 Session[ChaveEdicao] = true;
                 ConfigurarEdicao(true);
             }
@@ -505,9 +501,10 @@ namespace WebInterface.AreaRestrita.AdmSiga.Cursos
             txtTelefone.Text = usuario.Telefone;
             txtArea.Text = usuario.Area;
             txtObservacoes.Text = usuario.Observacoes;
-            //txtSecretaria.Text = NomeCombo(_dal.ComboSecretaria(), usuario.IdSecretaria);
-            //txtNivelGeo.Text = NomeCombo(_dal.ComboNivelGeo(), usuario.NivelGeo);
-            //txtNivelQgis.Text = NomeCombo(_dal.ComboNivelQgis(), usuario.NivelQgis);
+            CarregarCombosPerfil();
+            SelecionarCombo(ddlSecretariaPerfil, usuario.IdSecretaria);
+            SelecionarCombo(ddlNivelGeoPerfil, usuario.NivelGeo);
+            SelecionarCombo(ddlNivelQgisPerfil, usuario.NivelQgis);
             ConfigurarEdicao(false);
             pnlDados.Visible = aba == "dados";
             pnlCursos.Visible = aba == "cursos";
