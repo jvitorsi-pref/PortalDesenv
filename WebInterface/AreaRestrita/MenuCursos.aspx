@@ -14,11 +14,7 @@
                 <uc:BotaoSair runat="server" ID="BotaoSair1" />
             </div>
         </div>
-        <div class="AreaNaveg menu-cursos-area">
-            <h1 class="Titulo" style="text-align:center">Cursos</h1>
-            <p style="text-align:center; margin:0 0 24px">
-                Consulte seus cursos e acesse os materiais disponíveis.
-            </p>
+        <div class="AreaNaveg">
             <div class="AreaNaveg-grid">
                 <div class="AreaNaveg-card">
                     <a id="linkMinhaArea" runat="server" href="~/AreaRestrita/AdmSiga/Cursos/MinhaArea.aspx" class="AreaNaveg-botao">

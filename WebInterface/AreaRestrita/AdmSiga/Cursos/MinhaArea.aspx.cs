@@ -180,17 +180,16 @@ namespace WebInterface.AreaRestrita.AdmSiga.Cursos
 
         private void ConfigurarEdicao(bool editando)
         {
-            txtNome.ReadOnly = txtEmail.ReadOnly = txtTelefone.ReadOnly =
-                txtArea.ReadOnly = txtObservacoes.ReadOnly = !editando;
-            txtCpfCadastro.ReadOnly = true; // O CPF nao vem do formulario ao salvar.
-            txtSecretaria.Visible = txtNivelGeo.Visible = txtNivelQgis.Visible = !editando;
-            ddlSecretariaPerfil.Visible = ddlNivelGeoPerfil.Visible = ddlNivelQgisPerfil.Visible = editando;
+            txtNome.Enabled = txtEmail.Enabled = txtTelefone.Enabled =
+                txtArea.Enabled = txtObservacoes.Enabled = !editando;
+            txtCpfCadastro.Enabled = true; 
+            ddlSecretariaPerfil.Enabled = ddlNivelGeoPerfil.Enabled = ddlNivelQgisPerfil.Enabled = editando;
             btnEditarDados.Visible = !editando;
             btnSalvarDados.Visible = btnCancelarDados.Visible = editando;
-            lblRiscoEdicao.Visible = editando;
         }
 
         protected void btnEditarDados_Click(object sender, EventArgs e)
+
         {
             int? id = Session[ChaveId] as Nullable<int>;
             if (!id.HasValue)
@@ -506,9 +505,9 @@ namespace WebInterface.AreaRestrita.AdmSiga.Cursos
             txtTelefone.Text = usuario.Telefone;
             txtArea.Text = usuario.Area;
             txtObservacoes.Text = usuario.Observacoes;
-            txtSecretaria.Text = NomeCombo(_dal.ComboSecretaria(), usuario.IdSecretaria);
-            txtNivelGeo.Text = NomeCombo(_dal.ComboNivelGeo(), usuario.NivelGeo);
-            txtNivelQgis.Text = NomeCombo(_dal.ComboNivelQgis(), usuario.NivelQgis);
+            //txtSecretaria.Text = NomeCombo(_dal.ComboSecretaria(), usuario.IdSecretaria);
+            //txtNivelGeo.Text = NomeCombo(_dal.ComboNivelGeo(), usuario.NivelGeo);
+            //txtNivelQgis.Text = NomeCombo(_dal.ComboNivelQgis(), usuario.NivelQgis);
             ConfigurarEdicao(false);
             pnlDados.Visible = aba == "dados";
             pnlCursos.Visible = aba == "cursos";

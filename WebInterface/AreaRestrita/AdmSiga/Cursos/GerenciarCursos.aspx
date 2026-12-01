@@ -4,39 +4,6 @@
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
     <link rel="stylesheet" href='<%= ResolveUrl("~/AreaRestrita/AdmSiga/Cursos/CursosSIGA.css") %>' />
     <script src='<%= ResolveUrl("~/AreaRestrita/AdmSiga/Cursos/ValidacaoCursos.js") %>'></script>
-    <style type="text/css">
-        /* Visual do Portal: AreaNaveg, row/col, botao, btnCampos, ComboBox,
-           caixa_texto_menor e DtaGrid vêm do tema; só a estrutura é local. */
-        
-        .gc .AreaNaveg { height: auto !important; min-height: 0 !important; box-sizing: border-box; padding: 18px; }
-        .gc .gc-header, .gc .gc-dialog-topo { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
-        .gc .gc-header h1, .gc .gc-dialog-topo h2 { margin: 0; }
-        .gc .gc-contexto { margin: 8px 0 16px; }
-        .gc .gc-acoes { width: 70px; white-space: nowrap; }
-        .gc .gc-icon { width: 20px; height: 20px; margin-right: 5px; vertical-align: middle; cursor: pointer; }
-        .gc .gc-abas { display: flex; flex-wrap: wrap; gap: 4px; margin: 16px 0 0; }
-        .gc .gc-secao { background: #f4f4f4; padding: 18px 20px; margin: 0 0 12px; height: auto !important; }
-        .gc .gc-campo { display: grid; grid-template-columns: 20% minmax(0,1fr); gap: 12px; align-items: start; margin: 12px 0; text-align: left; }
-        .gc .gc-campo label { font-weight: bold; padding-top: 16px; }
-        .gc .gc-campo .caixa_texto_menor, .gc .gc-campo .ComboBox { max-width: 480px; width: 100%; box-sizing: border-box; }
-        .gc .gc-campo textarea.caixa_texto_menor { max-width: 680px; width: 100%; }
-        .gc .gc-previa-email-linha { margin-left:0; text-align:left; }
-        .gc .gc-email-cabecalho { width:100%; border:0; }
-        .gc .gc-email-cabecalho img { max-width:540px; width:100%; height:auto; }
-        .gc .gc-email-brasao { display:block; width:217px; max-width:100%; height:auto; margin:18px 0; }
-        .gc .gc-email-mensagem { display:block; }
-        .gc .gc-email-mensagem label { display:block; margin-bottom:8px; }
-        .gc .gc-email-mensagem textarea.caixa_texto_menor { width:100%; max-width:none; }
-        .gc .gc-linha { display: block; }
-        .gc .gc-aviso { display: block; margin: 12px 0; padding: 10px; border-left: 4px solid #48a638; background: #f4f4f4; }
-        .gc .gc-aviso.erro { border-color: #b43d2c; }
-        .gc .gc-modal-layer { position: fixed; z-index: 1000; inset: 0; overflow-y: auto; padding: 24px 12px; box-sizing: border-box; background: rgba(0,0,0,.55); }
-        .gc .gc-modal-layer--inner { z-index: 1010; background: rgba(0,0,0,.65); }
-        .gc .gc-dialog { width: 100%; max-width: none; margin: 0 auto; padding: 20px; background: #fff; box-sizing: border-box; box-shadow: 0 10px 28px rgba(0,0,0,.25); }
-        .gc .gc-modal-layer--inner .gc-dialog { width: 100%; max-width: none; }
-        .gc hr { border: 0; border-top: 1px solid #ddd; margin: 18px 0; }
-        @media(max-width:700px) { .gc .gc-previa-email-linha { margin-left: 0; } .gc .gc-campo { grid-template-columns: 1fr; gap: 3px; } .gc .gc-campo label { padding-top: 0; } .gc .gc-secao, .gc .gc-dialog { padding: 14px; } .gc .gc-modal-layer { padding: 8px; } }
-    </style>
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
     <form id="frmMasterPortal" runat="server">

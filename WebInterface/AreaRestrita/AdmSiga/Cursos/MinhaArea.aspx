@@ -2,44 +2,9 @@
 <%@ Register Src="~/AreaRestrita/Controles/BotaoSair.ascx" TagName="BotaoSair" TagPrefix="uc" %>
 <%@ Register Src="~/AreaRestrita/Controles/BotaoVoltar.ascx" TagName="BotaoVoltar" TagPrefix="uc" %>
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
-    <link rel="stylesheet" href='<%= ResolveUrl("~/AreaRestrita/AdmSiga/Cursos/CursosSIGA.css") %>' />
+    <link rel="stylesheet" href='<%= ResolveUrl("~/AreaRestrita/Includes/Estilos/style.css") %>' />
     
     <script type="text/javascript" src="../../../Includes/JavaScripts/mascara.js"></script>
-    <%-- Reutiliza AreaNaveg, Titulo, Subtitulo, caixa_texto_menor, ComboBox e botao do portal.
-         As abas usam o mesmo aspecto de Horizontal.aspx (btnCampos/btnCampos-ativo). --%>
-    <style type="text/css">
-        /* Layout semelhante às linhas col-20/col-75 de EduEquipamentos; classes do tema preservadas. */
-        
-        .minha-area .titulo-local, .minha-area .sub-local { text-align: center; }
-        .minha-area .area-cpf { max-width: 700px; margin: 0 auto; }
-        .minha-area .AreaNaveg { height: auto !important; min-height: 0 !important; box-sizing: border-box; padding: 18px; margin-bottom: 18px; }
-        .minha-area .area-cpf, .minha-area .area-cadastro { background: #f4f4f4; }
-        .minha-area .campos-grid { display: block; }
-        .minha-area .campo input[readonly], .minha-area .campo textarea[readonly] { background: #eee; }
-        .minha-area .area-unificada { padding: 0 18px 18px; }
-        .minha-area .cabecalho-aluno { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 18px 0 10px; }
-        .minha-area .cabecalho-aluno h2 { margin: 0; }
-        .minha-area .area-abas { display: flex; flex-wrap: wrap; gap: 4px; margin: 14px 0 0; }
-        .minha-area .conteudo-aba { background: #f4f4f4; padding: 18px; height: auto !important; min-height: 0 !important; }
-        .minha-area .lista-item { padding: 12px; margin: 12px 0; border: 1px solid #ddd; background: #fff; text-align: left; }
-        .minha-area .lista-item h3 { margin: 0 0 8px; }
-        .minha-area .lista-item p { margin: 5px 0; }
-        .minha-area .acoes-grid { white-space: nowrap; }
-        .minha-area .aviso-oferta-espera { display: block; margin-top: 6px; font-size: 13px;
-            line-height: 1.3; color: #195b30; font-weight: bold; }
-        .minha-area .acoes-grid .botao { margin: 2px; }
-        .minha-area .mensagem { display: block; margin: 12px 0; padding: 10px; border-left: 4px solid #48a638; background: #f4f4f4; }
-        .minha-area .erro { border-color: #b43d2c; }
-        .minha-area .acoes { display: flex; flex-wrap: wrap; gap: 12px; margin: 16px 0; }
-        .minha-area .ajuda { margin: 10px 0; }
-        .minha-area .modal-fundo { position: fixed; inset: 0; z-index: 9999; background: rgba(0,0,0,.55);
-            display: flex; justify-content: center; align-items: center; padding: 18px; box-sizing: border-box; }
-        .minha-area .modal-conteudo { background: #fff; width: min(700px, 100%); max-height: 90vh;
-            overflow-y: auto; padding: 22px; box-sizing: border-box; text-align: left; border-radius: 8px; }
-        .minha-area .modal-conteudo h3 { margin-top: 0; }
-        .minha-area .modal-conteudo li { margin: 6px 0; }
-        @media(max-width:700px) { .minha-area .campo { grid-template-columns:1fr; gap:3px; } .minha-area .campo label { padding-top:0; } .minha-area .AreaNaveg, .minha-area .conteudo-aba { padding:14px; } }
-    </style>
     <script src='<%= ResolveUrl("~/AreaRestrita/AdmSiga/Cursos/ValidacaoCursos.js") %>'></script>
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
@@ -53,12 +18,7 @@
             </div>
         </div>
         <div class="minha-area cursos-siga-page">
-            <h1 class="Titulo titulo-local">Minha &Aacute;rea</h1>
-            <p class="Subtitulo sub-local">
-                Seus dados e cursos em um s&oacute; lugar.
-            </p>
             <asp:Panel ID="pnlIdentificacao" runat="server" CssClass="AreaNaveg area-cpf" DefaultButton="btnBuscar">
-                <h2 class="Subtitulo">Vamos encontrar seu cadastro</h2>
                 <p class="ajuda">
                     Informe seu CPF para continuar.
                 </p>
@@ -179,7 +139,7 @@
                 </div>
             </asp:Panel>
             <asp:Panel ID="pnlArea" runat="server" CssClass="AreaNaveg area-unificada" Visible="false">
-                <div class="cabecalho-aluno">
+                <div style="display:flex; justify-content:space-between">
                     <h2 class="Subtitulo">
                         Bem-vindo(a),
                         <asp:Label ID="lblBoasVindas" runat="server" />
@@ -213,8 +173,6 @@
                 </div>
 
                 <asp:Panel ID="pnlDados" runat="server" CssClass="conteudo-aba">
-                    <h2 class="Subtitulo">Minhas informa&ccedil;&otilde;es</h2>
-                    <p class="ajuda">Confira seus dados. O CPF não pode ser alterado nesta tela.</p>
                     <asp:Label ID="lblRiscoEdicao" runat="server" CssClass="mensagem erro" Visible="false"
                         Text="Atenção: a consulta por CPF não confirma a identidade. Não edite dados de outra pessoa."
                         role="alert" />
@@ -223,56 +181,53 @@
                             <label id="lbltxtNome" for="<%= txtNome.ClientID %>">
                                 Nome
                             </label>
-                            <asp:TextBox ID="txtNome" runat="server" CssClass="caixa_texto_menor" Width="100%" MaxLength="150" ReadOnly="true" />
+                            <asp:TextBox ID="txtNome" runat="server" CssClass="caixa_texto_menor" Width="100%" MaxLength="150" Enabled="false" />
                         </div>
                         <div class="campo">
                             <label id="lbltxtCpfCadastro" for="<%= txtCpfCadastro.ClientID %>">
                                 CPF
                             </label>
-                            <asp:TextBox ID="txtCpfCadastro" runat="server" CssClass="caixa_texto_menor" Width="100%" onkeydown="formataCPF(this, event)" ReadOnly="true" />
+                            <asp:TextBox ID="txtCpfCadastro" runat="server" CssClass="caixa_texto_menor" Width="100%" onkeydown="formataCPF(this, event)" Enabled="false" />
                         </div>
                         <div class="campo">
                             <label id="lbltxtEmail" for="<%= txtEmail.ClientID %>">
                                 E-mail
                             </label>
-                            <asp:TextBox ID="txtEmail" runat="server" CssClass="caixa_texto_menor" Width="100%" MaxLength="150" oninput="handleKeyDownEmail(this, 'MultiLine', '150', event)" ReadOnly="true" />
+                            <asp:TextBox ID="txtEmail" runat="server" CssClass="caixa_texto_menor" Width="100%" MaxLength="150" oninput="handleKeyDownEmail(this, 'MultiLine', '150', event)" Enabled="false" />
                         </div>
                         <div class="campo">
                             <label id="lbltxtTelefone" for="<%= txtTelefone.ClientID %>">
                                 Telefone
                             </label>
                             <asp:TextBox ID="txtTelefone" runat="server" CssClass="caixa_texto_menor" Width="100%" MaxLength="15" onkeydown="tratarExclusaoMascara(this, event)"
-                             oninput="handleFormatarCel(this, event)" ReadOnly="true" />
+                             oninput="handleFormatarCel(this, event)" Enabled="false" />
                         </div>
                         <div class="campo">
-                            <label id="lblddlSecretariaPerfil" for="<%= ddlSecretariaPerfil.Visible ? ddlSecretariaPerfil.ClientID : txtSecretaria.ClientID %>">
+                            <label id="lblddlSecretariaPerfil" for="<%= ddlSecretariaPerfil.ClientID %>">
                                 Secretaria
                             </label>
-                            <asp:TextBox ID="txtSecretaria" runat="server" CssClass="caixa_texto_menor" Width="100%" ReadOnly="true" />
                             <asp:DropDownList ID="ddlSecretariaPerfil" runat="server" CssClass="ComboBox"
-                                Width="100%" Visible="false" DataValueField="COD" DataTextField="DSC" />
+                                Width="100%" Enabled="false" DataValueField="COD" DataTextField="DSC" />
                         </div>
                         <div class="campo">
                             <label id="lbltxtArea" for="<%= txtArea.ClientID %>">
                                 &Aacute;rea
                             </label>
-                            <asp:TextBox ID="txtArea" runat="server" CssClass="caixa_texto_menor" Width="100%" MaxLength="100" ReadOnly="true" />
+                            <asp:TextBox ID="txtArea" runat="server" CssClass="caixa_texto_menor" Width="100%" MaxLength="100" Enabled="false" />
                         </div>
                         <div class="campo">
-                            <label id="lblddlNivelGeoPerfil" for="<%= ddlNivelGeoPerfil.Visible ? ddlNivelGeoPerfil.ClientID : txtNivelGeo.ClientID %>">
+                            <label id="lblddlNivelGeoPerfil" for="<%= ddlNivelGeoPerfil.ClientID %>">
                                 Geoprocessamento
                             </label>
-                            <asp:TextBox ID="txtNivelGeo" runat="server" CssClass="caixa_texto_menor" Width="100%" ReadOnly="true" />
                             <asp:DropDownList ID="ddlNivelGeoPerfil" runat="server" CssClass="ComboBox"
-                                Width="100%" Visible="false" DataValueField="COD" DataTextField="DSC" />
+                                Width="100%" Enabled="false" DataValueField="COD" DataTextField="DSC" />
                         </div>
                         <div class="campo">
-                            <label id="lblddlNivelQgisPerfil" for="<%= ddlNivelQgisPerfil.Visible ? ddlNivelQgisPerfil.ClientID : txtNivelQgis.ClientID %>">
+                            <label id="lblddlNivelQgisPerfil" for="<%= ddlNivelQgisPerfil.ClientID %>">
                                 QGIS
                             </label>
-                            <asp:TextBox ID="txtNivelQgis" runat="server" CssClass="caixa_texto_menor" Width="100%" ReadOnly="true" />
                             <asp:DropDownList ID="ddlNivelQgisPerfil" runat="server" CssClass="ComboBox"
-                                Width="100%" Visible="false" DataValueField="COD" DataTextField="DSC" />
+                                Width="100%" Enabled="false" DataValueField="COD" DataTextField="DSC" />
                         </div>
                         <div class="campo largura-total">
                             <label id="lbltxtObservacoes" for="<%= txtObservacoes.ClientID %>">
@@ -283,7 +238,7 @@
                                 runat="server"
                                 CssClass="caixa_texto_menor"
                                 Width="100%"
-                                ReadOnly="true"
+                                Enabled="false"
                                 TextMode="MultiLine"
                                 Rows="3" />
                         </div>
@@ -332,28 +287,28 @@
                                         <td><%# Eval("DTA_INSCRICAO", "{0:dd/MM/yyyy HH:mm}") %></td>
                                         <td><%# Eval("PRIMEIRA_AULA", "{0:dd/MM/yyyy HH:mm}") %></td>
                                         <td><%# Eval("ULTIMA_AULA", "{0:dd/MM/yyyy HH:mm}") %></td>
-                                        <td class="acoes-grid">
-                                            <asp:Button ID="btnInscrever" runat="server" CssClass="botao" Text="Inscrever-se"
+                                        <td>
+                                            <asp:Button ID="btnInscrever" runat="server" CssClass="botao botao-tbCurso" Text="Inscrever-se"
                                                 CommandName="inscrever" CommandArgument='<%# Eval("ID_TURMA") %>'
                                                 Visible='<%# System.Convert.ToString(Eval("DSC_STATUS_PORTAL")) == "Disponível" && System.Convert.ToString(Eval("ID_TURMA")) != "" && System.Convert.ToString(Eval("IND_MATRICULADO")) == "N" %>' CausesValidation="false" />
-                                            <asp:Button ID="btnAcompanhar" runat="server" CssClass="botao" Text="Acompanhar"
+                                            <asp:Button ID="btnAcompanhar" runat="server" CssClass="botao botao-tbCurso" Text="Acompanhar"
                                                 CommandName="acompanhar" CommandArgument='<%# Eval("ID_INSCRICAO_ATIVA") %>'
                                                 Visible='<%# System.Convert.ToString(Eval("DSC_STATUS_PORTAL")) == "Inscrito" || System.Convert.ToString(Eval("DSC_STATUS_PORTAL")) == "Em andamento" %>' CausesValidation="false" />
-                                            <asp:Button ID="btnCancelarInscricao" runat="server" CssClass="botao" Text="Cancelar inscrição"
+                                            <asp:Button ID="btnCancelarInscricao" runat="server" CssClass="botao botao-tbCurso" Text="Cancelar inscrição"
                                                 CommandName="cancelarInscricao" CommandArgument='<%# Eval("ID_INSCRICAO_ATIVA") %>'
                                                 Visible='<%# System.Convert.ToString(Eval("ID_INSCRICAO_ATIVA")) != "" && (System.Convert.ToString(Eval("DSC_STATUS_PORTAL")) == "Inscrito" || System.Convert.ToString(Eval("DSC_STATUS_PORTAL")) == "Em andamento") %>'
                                                 OnClientClick="return confirmarAcaoCurso(this, 'Cancelar sua inscrição? O histórico será preservado. Se a turma ainda não tiver começado e houver vaga, você poderá se inscrever novamente. Não entrará automaticamente na lista de espera.');" CausesValidation="false" />
-                                            <asp:Button ID="btnCertificado" runat="server" CssClass="botao" Text="Certificado"
+                                            <asp:Button ID="btnCertificado" runat="server" CssClass="botao botao-tbCurso" Text="Certificado"
                                                 CommandName="certificado" CommandArgument='<%# Eval("ID_CERTIFICADO") %>'
                                                 Visible='<%# System.Convert.ToString(Eval("DSC_STATUS_PORTAL")) == "Finalizado" && System.Convert.ToString(Eval("IND_CERTIFICADO_DISPONIVEL")) == "S" %>' CausesValidation="false" />
-                                            <asp:Button ID="btnAvaliarCurso" runat="server" CssClass="botao"
+                                            <asp:Button ID="btnAvaliarCurso" runat="server" CssClass="botao botao-tbCurso"
                                                 Text='<%# System.Convert.ToString(Eval("IND_AVALIADO")) == "S" ? "Ver avaliação" : "Avaliar curso" %>'
                                                 CommandName="avaliar" CommandArgument='<%# Eval("ID_CERTIFICADO") %>'
                                                 Visible='<%# System.Convert.ToString(Eval("DSC_STATUS_PORTAL")) == "Finalizado" && System.Convert.ToString(Eval("IND_CERTIFICADO_DISPONIVEL")) == "S" %>' CausesValidation="false" />
-                                            <asp:Button ID="btnEntrarEspera" runat="server" CssClass="botao" Text="Entrar na lista"
+                                            <asp:Button ID="btnEntrarEspera" runat="server" CssClass="botao botao-tbCurso" Text="Entrar na lista"
                                                 CommandName="entrar" CommandArgument='<%# Eval("ID_CURSO") %>'
                                                 Visible='<%# (System.Convert.ToString(Eval("DSC_STATUS_PORTAL")) == "Lista de Espera" || System.Convert.ToString(Eval("DSC_STATUS_PORTAL")) == "Curso Iniciado" || System.Convert.ToString(Eval("DSC_STATUS_PORTAL")) == "Cancelado" || System.Convert.ToString(Eval("DSC_STATUS_PORTAL")) == "Turma Cancelada" || System.Convert.ToString(Eval("DSC_STATUS_PORTAL")) == "Disponível") && System.Convert.ToString(Eval("ID_ESPERA")) == "" && System.Convert.ToString(Eval("IND_MATRICULADO")) == "N" %>' CausesValidation="false" />
-                                            <asp:Button ID="btnSairEspera" runat="server" CssClass="botao" Text="Sair da lista"
+                                            <asp:Button ID="btnSairEspera" runat="server" CssClass="botao botao-tbCurso" Text="Sair da lista"
                                                 CommandName="sair" CommandArgument='<%# Eval("ID_ESPERA") %>'
                                                 Visible='<%# System.Convert.ToString(Eval("ID_ESPERA")) != "" && System.Convert.ToString(Eval("IND_MATRICULADO")) == "N" && System.Convert.ToString(Eval("DSC_STATUS_PORTAL")) != "Finalizado" %>'
                                                 OnClientClick="return confirmarAcaoCurso(this, 'Sair desta lista?');" CausesValidation="false" />

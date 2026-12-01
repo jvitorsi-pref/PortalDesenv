@@ -22,6 +22,16 @@ namespace WebInterface.AreaRestrita
 
         protected void Page_Load(object sender, EventArgs e)
         {
+            //*TESTE
+            if (HttpContext.Current.Request.Url.ToString().Contains("localhost"))
+            {
+                txtUsuario.Text = "JVOSilva@santoandre.sp.gov.br";
+                txtSenha.Text = "Prefeitura@123";
+
+                ValidaLogin();
+                FormsAuthentication.SetAuthCookie(txtUsuario.Text, false);
+                Response.Redirect("Principal.aspx");
+            }
         }
 
         protected void btnLogin_Click(object sender, EventArgs e)

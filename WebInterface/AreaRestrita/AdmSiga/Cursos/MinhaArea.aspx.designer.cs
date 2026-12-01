@@ -292,15 +292,6 @@ namespace WebInterface.AreaRestrita.AdmSiga.Cursos {
         protected global::System.Web.UI.WebControls.TextBox txtTelefone;
         
         /// <summary>
-        /// Controle txtSecretaria.
-        /// </summary>
-        /// <remarks>
-        /// Campo gerado automaticamente.
-        /// Modificar a declaração do campo de movimento do arquivo de designer para o arquivo code-behind.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox txtSecretaria;
-        
-        /// <summary>
         /// Controle ddlSecretariaPerfil.
         /// </summary>
         /// <remarks>
@@ -319,15 +310,6 @@ namespace WebInterface.AreaRestrita.AdmSiga.Cursos {
         protected global::System.Web.UI.WebControls.TextBox txtArea;
         
         /// <summary>
-        /// Controle txtNivelGeo.
-        /// </summary>
-        /// <remarks>
-        /// Campo gerado automaticamente.
-        /// Modificar a declaração do campo de movimento do arquivo de designer para o arquivo code-behind.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox txtNivelGeo;
-        
-        /// <summary>
         /// Controle ddlNivelGeoPerfil.
         /// </summary>
         /// <remarks>
@@ -335,15 +317,6 @@ namespace WebInterface.AreaRestrita.AdmSiga.Cursos {
         /// Modificar a declaração do campo de movimento do arquivo de designer para o arquivo code-behind.
         /// </remarks>
         protected global::System.Web.UI.WebControls.DropDownList ddlNivelGeoPerfil;
-        
-        /// <summary>
-        /// Controle txtNivelQgis.
-        /// </summary>
-        /// <remarks>
-        /// Campo gerado automaticamente.
-        /// Modificar a declaração do campo de movimento do arquivo de designer para o arquivo code-behind.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox txtNivelQgis;
         
         /// <summary>
         /// Controle ddlNivelQgisPerfil.

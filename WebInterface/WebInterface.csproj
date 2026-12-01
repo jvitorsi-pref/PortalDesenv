@@ -295,13 +295,9 @@
     <Content Include="AreaRestrita\AdmSiga\Cursos\GerenciarCursos.aspx" />
     <Content Include="AreaRestrita\AdmSiga\Cursos\GerenciarMateriais.aspx" />
     <Content Include="AreaRestrita\AdmSiga\Cursos\GerenciarPresencas.aspx" />
-    <Content Include="AreaRestrita\AdmSiga\Cursos\InscricaoCurso.aspx" />
-    <Content Include="AreaRestrita\AdmSiga\Cursos\LembreteCurso.aspx" />
     <Content Include="AreaRestrita\AdmSiga\Cursos\ListaPresenca.aspx" />
     <Content Include="AreaRestrita\AdmSiga\Cursos\MateriaisAluno.aspx" />
-    <Content Include="AreaRestrita\AdmSiga\Cursos\MaterialCurso.aspx" />
     <Content Include="AreaRestrita\AdmSiga\Cursos\MinhaArea.aspx" />
-    <Content Include="AreaRestrita\AdmSiga\Cursos\CursosSIGA.css" />
     <Content Include="AreaRestrita\AdmSiga\Cursos\ValidacaoCursos.js" />
     <Content Include="AreaRestrita\AdmSiga\EAD\GerenciarVideoAulas.aspx" />
     <Content Include="AreaRestrita\AdmSiga\Equipe\Atividades.aspx" />
@@ -1178,7 +1174,6 @@
     <Content Include="ckeditor\skins\moono-lisa\images\refresh.png" />
     <Content Include="ckeditor\skins\moono-lisa\images\spinner.gif" />
     <Content Include="ckeditor\styles.js" />
-    <Content Include="ConfirmacaoMatricula.aspx" />
     <Content Include="DadosLotePublico.aspx" />
     <Content Include="DadosLotePublico2004.aspx" />
     <Content Include="DadosLotePublico2026.aspx" />
@@ -1457,7 +1452,6 @@
     <Content Include="Includes\SweetAlert\sweetalert2.min.css" />
     <Content Include="Includes\SweetAlert\sweetalert2.min.js" />
     <Content Include="Indicadores.aspx" />
-    <Content Include="Inscricao.aspx" />
     <Content Include="Catalogo.aspx" />
     <Content Include="Noticia.aspx" />
     <Content Include="PaginaMetadados.aspx" />
@@ -1711,20 +1705,6 @@
     <Compile Include="AreaRestrita\AdmSiga\Cursos\GerenciarPresencas.aspx.designer.cs">
       <DependentUpon>GerenciarPresencas.aspx</DependentUpon>
     </Compile>
-    <Compile Include="AreaRestrita\AdmSiga\Cursos\InscricaoCurso.aspx.cs">
-      <DependentUpon>InscricaoCurso.aspx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
-    <Compile Include="AreaRestrita\AdmSiga\Cursos\InscricaoCurso.aspx.designer.cs">
-      <DependentUpon>InscricaoCurso.aspx</DependentUpon>
-    </Compile>
-    <Compile Include="AreaRestrita\AdmSiga\Cursos\LembreteCurso.aspx.cs">
-      <DependentUpon>LembreteCurso.aspx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
-    <Compile Include="AreaRestrita\AdmSiga\Cursos\LembreteCurso.aspx.designer.cs">
-      <DependentUpon>LembreteCurso.aspx</DependentUpon>
-    </Compile>
     <Compile Include="AreaRestrita\AdmSiga\Cursos\ListaPresenca.aspx.cs">
       <DependentUpon>ListaPresenca.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -1738,13 +1718,6 @@
     </Compile>
     <Compile Include="AreaRestrita\AdmSiga\Cursos\MateriaisAluno.aspx.designer.cs">
       <DependentUpon>MateriaisAluno.aspx</DependentUpon>
-    </Compile>
-    <Compile Include="AreaRestrita\AdmSiga\Cursos\MaterialCurso.aspx.cs">
-      <DependentUpon>MaterialCurso.aspx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
-    <Compile Include="AreaRestrita\AdmSiga\Cursos\MaterialCurso.aspx.designer.cs">
-      <DependentUpon>MaterialCurso.aspx</DependentUpon>
     </Compile>
     <Compile Include="AreaRestrita\AdmSiga\Cursos\MinhaArea.aspx.cs">
       <DependentUpon>MinhaArea.aspx</DependentUpon>
@@ -3567,13 +3540,6 @@
     <Compile Include="BairrosOficiais.aspx.designer.cs">
       <DependentUpon>BairrosOficiais.aspx</DependentUpon>
     </Compile>
-    <Compile Include="ConfirmacaoMatricula.aspx.cs">
-      <DependentUpon>ConfirmacaoMatricula.aspx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
-    <Compile Include="ConfirmacaoMatricula.aspx.designer.cs">
-      <DependentUpon>ConfirmacaoMatricula.aspx</DependentUpon>
-    </Compile>
     <Compile Include="DadosLotePublico.aspx.cs">
       <DependentUpon>DadosLotePublico.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -3639,13 +3605,6 @@
     </Compile>
     <Compile Include="Indicadores.aspx.designer.cs">
       <DependentUpon>Indicadores.aspx</DependentUpon>
-    </Compile>
-    <Compile Include="Inscricao.aspx.cs">
-      <DependentUpon>Inscricao.aspx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
-    <Compile Include="Inscricao.aspx.designer.cs">
-      <DependentUpon>Inscricao.aspx</DependentUpon>
     </Compile>
     <Compile Include="PaginaMetadados.aspx.cs">
       <DependentUpon>PaginaMetadados.aspx</DependentUpon>

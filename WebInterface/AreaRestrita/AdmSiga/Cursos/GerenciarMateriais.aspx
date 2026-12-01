@@ -4,18 +4,6 @@
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
     <link rel="stylesheet" href='<%= ResolveUrl("~/AreaRestrita/AdmSiga/Cursos/CursosSIGA.css") %>' />
     <script src='<%= ResolveUrl("~/AreaRestrita/AdmSiga/Cursos/ValidacaoCursos.js") %>'></script>
-    <style type="text/css">
-        /* Controles visuais são do Portal; somente disposição local. */
-        
-        .gm .abas { display: flex; flex-wrap: wrap; gap: 4px; margin: 14px 0 0; }
-        .gm .AreaNaveg { height: auto !important; min-height: 0 !important; box-sizing: border-box; padding: 18px; margin-bottom: 18px; }
-        .gm .secao-edicao { background: #f4f4f4; }
-        .gm .acoes-icone { width: 70px; white-space: nowrap; }
-        .gm .icone-grid { width: 20px; height: 20px; margin-right: 5px; vertical-align: middle; cursor: pointer; }
-        .gm .aviso { display: block; margin: 10px 0; padding: 10px; border-left: 4px solid #48a638; background: #f4f4f4; }
-        .gm .erro { border-color: #b43d2c; }
-        @media(max-width:700px) { .gm .campo { grid-template-columns:1fr; gap:3px; } .gm .campo label { padding-top:0; } .gm .AreaNaveg { padding:14px; } }
-    </style>
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
     <form id="frmMasterPortal" runat="server" enctype="multipart/form-data">

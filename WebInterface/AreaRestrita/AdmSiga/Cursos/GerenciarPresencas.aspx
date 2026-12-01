@@ -4,38 +4,6 @@
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
     <link rel="stylesheet" href='<%= ResolveUrl("~/AreaRestrita/AdmSiga/Cursos/CursosSIGA.css") %>' />
     <script src='<%= ResolveUrl("~/AreaRestrita/AdmSiga/Cursos/ValidacaoCursos.js") %>'></script>
-    <style type="text/css">
-        /* AreaNaveg, botao, ComboBox, caixa_texto_menor e DtaGrid vêm do Portal. */
-        .presenca-curso .AreaNaveg { width: 100%; max-width: 100%; height: auto !important; min-height: 0 !important; margin: 0; padding: 18px; box-sizing: border-box; background: #f4f4f4; }
-        .presenca-curso .campo { display: grid; grid-template-columns: 20% minmax(0,1fr); gap: 12px; align-items: center; margin: 12px 0; text-align: left; }
-        .presenca-curso .campo .ComboBox, .presenca-curso .campo .caixa_texto_menor { width: 100%; max-width: 680px; box-sizing: border-box; }
-        .presenca-curso .secao-edicao { width: 100%; box-sizing: border-box; background: #fff; padding: 16px 20px; margin-top: 24px; }
-        .presenca-curso .AreaNaveg > p, .presenca-curso .AreaNaveg > .aviso,
-        .presenca-curso .secao-edicao > p { margin: 10px 0; position: static; text-indent: 0; }
-        .presenca-curso .campo > label { margin: 0; padding: 0; float: none; position: static; width: auto; text-indent: 0; }
-        .presenca-curso .acoes { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin: 14px 0; }
-        .presenca-curso .acoes a.botao { display: inline-block; text-decoration: none; }
-        .presenca-curso .aviso { display: block; padding: 10px; margin: 12px 0; background: #fff; border-left: 4px solid #48a638; }
-        .presenca-curso .aviso.erro { border-color: #b43d2c; }
-        .presenca-curso .icone-email { display: inline-flex; vertical-align: middle; align-items: center; justify-content: center; color: #2a732a; padding: 4px; }
-        .presenca-curso .sobreposicao { position: fixed; inset: 0; z-index: 1200; overflow-y: auto; padding: 20px; background: rgba(0,0,0,.55); box-sizing: border-box; }
-        .presenca-curso .janela { width: min(790px,100%); margin: 4vh auto; padding: 22px; background: #fff; box-sizing: border-box; box-shadow: 0 10px 28px rgba(0,0,0,.25); }
-        .presenca-curso .janela h2 { margin-top: 0; }
-        .presenca-curso .email-cabecalho { width: 100%; border: 0; }
-        .presenca-curso .email-cabecalho img { max-width: 540px; width: 100%; height: auto; }
-        .presenca-curso .email-brasao { display:block;max-width:217px;width:100%;height:auto;margin:18px 0; }
-        .presenca-curso .email-mensagem { display:block; }
-        .presenca-curso .email-mensagem label { display:block;margin-bottom:8px; }
-        .presenca-curso .email-mensagem textarea.caixa_texto_menor { width:100%;max-width:none; }
-        .presenca-curso .email-saudacao, .presenca-curso .email-assinatura { margin-left:0; padding-left:0;text-align:left; }
-        .presenca-curso .email-assinatura { margin-top: 24px; }
-        .presenca-curso .certificado-modelo { padding: 24px; border: 4px double #3b9835; text-align: center; margin: 18px 0; }
-        .presenca-curso .certificado-modelo img { width: 170px; max-width: 100%; }
-        .presenca-curso .certificado-modelo .assinaturas { display: flex; gap: 24px; margin-top: 42px; }
-        .presenca-curso .certificado-modelo .assinaturas span { flex: 1; border-top: 1px solid #333; padding-top: 7px; }
-        @media(max-width:600px) { .presenca-curso .certificado-modelo .assinaturas { display:block; } .presenca-curso .certificado-modelo .assinaturas span { display:block; margin-top:28px; } }
-        @media(max-width:700px) { .presenca-curso .campo { grid-template-columns: 1fr; gap: 3px; } .presenca-curso .AreaNaveg, .presenca-curso .secao-edicao, .presenca-curso .janela { padding: 14px; } .presenca-curso .sobreposicao { padding: 8px; } }
-    </style>
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
     <form id="frmMasterPortal" method="post" runat="server">

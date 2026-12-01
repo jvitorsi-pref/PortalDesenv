@@ -3,11 +3,6 @@
 <%@ Register Src="~/AreaRestrita/Controles/BotaoVoltar.ascx" TagName="BotaoVoltar" TagPrefix="uc" %>
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
     <link rel="stylesheet" href='<%= ResolveUrl("~/AreaRestrita/AdmSiga/Cursos/CursosSIGA.css") %>' />
-    <style type="text/css">
-        .material-aluno .AreaNaveg { height: auto !important; min-height: 0 !important; box-sizing: border-box; padding: 18px; }
-        .material-aluno .mensagem { display: block; margin: 12px 0; padding: 10px; border-left: 4px solid #48a638; background: #f4f4f4; }
-        .material-aluno .erro { border-color: #b43d2c; }
-    </style>
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
     <form id="frmMasterPortal" method="post" runat="server">
