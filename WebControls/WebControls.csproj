@@ -95,6 +95,9 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="CepDigital.cs" />
+    <Compile Include="Cursos\AvisoCurso.cs" />
+    <Compile Include="Cursos\CertificadoCursoPdf.cs" />
+    <Compile Include="Cursos\ModeloEmailCurso.cs" />
     <Compile Include="EnvioEmail.cs" />
     <Compile Include="ErrorManager.cs" />
     <Compile Include="Formatacao.cs" />

@@ -20,7 +20,7 @@
             </div>
         </div>
         <div class="gc cursos-siga-page">
-            <div class="gc-header">
+            <div style="display:flex; flex-direction:row; justify-content:space-between; align-items:center;">
                 <h1 class="Titulo">Gerenciar Cursos</h1>
                 <asp:Button
                     ID="btnNovo"
@@ -33,10 +33,6 @@
             <asp:Label ID="lblAviso" runat="server" CssClass="gc-aviso" Visible="false" role="status" />
             <%-- O grid fica sempre à vista; os editores são modais acima dele. --%>
             <asp:Panel ID="pnlLista" runat="server" CssClass="AreaNaveg">
-                <h2 class="Subtitulo">Cursos cadastrados</h2>
-                <p class="gc-contexto">
-                    Edite um curso para consultar suas turmas e a lista de espera.
-                </p>
                 <div class="scroll">
                     <table class="display DtaGrid DtaGridTable no-buttons">
                         <thead>

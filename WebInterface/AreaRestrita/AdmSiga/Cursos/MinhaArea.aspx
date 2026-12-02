@@ -5,7 +5,6 @@
     <link rel="stylesheet" href='<%= ResolveUrl("~/AreaRestrita/Includes/Estilos/style.css") %>' />
     
     <script type="text/javascript" src="../../../Includes/JavaScripts/mascara.js"></script>
-    <script src='<%= ResolveUrl("~/AreaRestrita/AdmSiga/Cursos/ValidacaoCursos.js") %>'></script>
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
     <form id="frmMasterPortal" method="post" runat="server">
@@ -377,7 +376,7 @@
             </asp:Panel>
         </div>
     </form>
-    <script>
+    <script>        
 
         document.addEventListener("DOMContentLoaded", function (evt) {
             var tel = document.getElementById('<%= txtTelefone.ClientID %>');

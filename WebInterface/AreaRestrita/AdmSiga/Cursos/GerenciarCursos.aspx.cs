@@ -7,6 +7,7 @@ using System.Web;
 using System.Web.UI.WebControls;
 using PortalSiga.OracleDAL.AreaRestrita.Cursos;
 using PortalSiga.WebControls;
+using PortalSiga.WebControls.Cursos;
 
 namespace WebInterface.AreaRestrita.AdmSiga.Cursos
 {
@@ -756,7 +757,7 @@ namespace WebInterface.AreaRestrita.AdmSiga.Cursos
                     {
                         string nome = Convert.ToString(r["DSC_NOME"]);
                         new EnvioEmail().Enviarmail(Convert.ToString(r["DSC_EMAIL"]), assunto,
-                            HttpUtility.HtmlEncode(nome), Cursos.ModeloEmailCurso.Corpo(nome, mensagem));
+                            HttpUtility.HtmlEncode(nome), ModeloEmailCurso.Corpo(nome, mensagem));
                         ok++;
                     }
                     catch (Exception ex)

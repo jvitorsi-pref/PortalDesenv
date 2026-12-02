@@ -1,4 +1,5 @@
 // Contrato de Validacao.DisparaMensagemErro: a label tem o ID "lbl" + ID do campo.
+
 function destacarCampos(campos) {
     if (typeof campos === 'string') {
         try { campos = JSON.parse(campos); } catch (e) { return; }
@@ -24,11 +25,13 @@ function destacarCampos(campos) {
 }
 function dispararSwal(mensagens, campos) {
     if (typeof Swal === 'undefined' || !Swal.fire) { destacarCampos(campos); return; }
-    return Swal.fire({ title: 'AtenÃ§Ã£o!', html: mensagens, icon: 'warning',
-        confirmButtonColor: '#48a638', didClose: function () { destacarCampos(campos); } });
+    return Swal.fire({
+        title: 'Atenção!', html: mensagens, icon: 'warning',
+        confirmButtonColor: '#48a638', didClose: function () { destacarCampos(campos); }
+    });
 }
 
-// Reexecuta o clique original apÃ³s a confirmaÃ§Ã£o, preservando o postback do Web Forms.
+// Reexecuta o clique original após a confirmação, preservando o postback do Web Forms.
 function confirmarAcaoCurso(botao, mensagem) {
     if (botao._confirmacaoCursoAceita) return true;
     if (botao._confirmacaoCursoPendente) return false;

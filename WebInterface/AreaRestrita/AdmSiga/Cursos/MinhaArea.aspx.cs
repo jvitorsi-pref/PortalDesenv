@@ -12,6 +12,7 @@ using System.Web.UI.WebControls;
 using PortalSiga.Model.AreaRestrita.Cursos;
 using PortalSiga.OracleDAL.AreaRestrita.Cursos;
 using PortalSiga.WebControls;
+using PortalSiga.WebControls.Cursos;
 
 namespace WebInterface.AreaRestrita.AdmSiga.Cursos
 {

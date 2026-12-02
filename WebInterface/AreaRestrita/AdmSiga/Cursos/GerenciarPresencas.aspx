@@ -14,15 +14,11 @@
         <div class="presenca-curso cursos-siga-page">
             <h1 class="Titulo" style="text-align:center">Gerenciar Presença</h1>
             <div class="AreaNaveg">
-                <h2 class="Subtitulo">Selecione curso, turma e aula</h2>
-                <p>O grid aparece depois da seleção da aula. A marcação é de lembrete antes da aula e de presença após seu encerramento.</p>
                 <asp:Label ID="lblAviso" runat="server" CssClass="aviso" Visible="false" role="status" />
                 <div class="campo"><label for="<%= ddlCurso.ClientID %>">Curso</label><asp:DropDownList ID="ddlCurso" runat="server" CssClass="ComboBox" AutoPostBack="true" OnSelectedIndexChanged="ddlCurso_SelectedIndexChanged" /></div>
                 <div class="campo"><label for="<%= ddlTurma.ClientID %>">Turma</label><asp:DropDownList ID="ddlTurma" runat="server" CssClass="ComboBox" AutoPostBack="true" OnSelectedIndexChanged="ddlTurma_SelectedIndexChanged" /></div>
                 <div class="campo"><label for="<%= ddlAula.ClientID %>">Aula</label><asp:DropDownList ID="ddlAula" runat="server" CssClass="ComboBox" AutoPostBack="true" OnSelectedIndexChanged="ddlAula_SelectedIndexChanged" /></div>
-                <asp:Panel ID="pnlPresenca" runat="server" Visible="false" CssClass="secao-edicao">
-                    <h2 class="Subtitulo">Alunos da aula selecionada</h2>
-                    <p>Antes do início, marque pelo menos dois alunos para o lembrete em massa ou use o envelope para envio individual. Depois que a aula terminar, marque os presentes.</p>
+                <asp:Panel ID="pnlPresenca" runat="server" Visible="false">
                     <asp:HiddenField ID="hfMarcados" runat="server" />
                     <div class="scroll">
                         <table class="display DtaGrid DtaGridTable no-buttons" style="width:100%">
@@ -39,8 +35,8 @@
                             </tr></ItemTemplate></asp:Repeater></tbody>
                         </table>
                     </div>
-                    <div class="acoes">
-                        <asp:HyperLink ID="lnkImprimir" runat="server" Text="Imprimir lista de presença" Target="_blank" CssClass="botao" style="display:flex; align-items:center; padding:0 5px;" />
+                    <div style="display:flex; grid-gap:5px;">
+                        <asp:HyperLink ID="lnkImprimir" runat="server" Text="Imprimir lista de presença" Target="_blank" CssClass="botao" style="display:flex; align-items:center; padding:0 5px; width:fit-content !important;" />
                         <asp:Button ID="btnSalvarPresenca" runat="server" Text="Confirmar presença" CssClass="botao" OnClick="btnSalvarPresenca_Click" CausesValidation="false" />
                         <asp:Button ID="btnPrevia" runat="server" Text="Enviar lembrete em massa" CssClass="botao" OnClick="btnPrevia_Click" CausesValidation="false" />
                         <asp:Button ID="btnEditarPresenca" runat="server" Text="Editar presença" CssClass="botao" OnClick="btnEditarPresenca_Click" CausesValidation="false" Visible="false" />

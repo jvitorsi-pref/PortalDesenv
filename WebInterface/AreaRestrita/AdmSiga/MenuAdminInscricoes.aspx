@@ -18,11 +18,7 @@
                 <uc:BotaoSair runat="server" ID="BotaoSair1" />
             </div>
         </div>
-        <div class="AreaNaveg menu-cursos-area">
-            <h1 class="Titulo" style="text-align:center">Administra&ccedil;&atilde;o de Cursos</h1>
-            <p style="text-align:center; margin:0 0 24px">
-                Escolha a &aacute;rea que deseja gerenciar.
-            </p>
+        <div class="AreaNaveg">
             <div class="AreaNaveg-grid">
                 <div class="AreaNaveg-card">
                     <a
@@ -37,7 +33,7 @@
                     <a
                         id="linkMateriais"
                         runat="server"
-                        href="~/AreaRestrita/AdmSiga/Cursos/GerenciarMateriais.aspx"
+                        href="~/AreaRestrita/AdmSiga/Cursos/GerenciarMaterialCurso.aspx"
                         class="AreaNaveg-botao">
                         Gerenciar Materiais
                     </a>

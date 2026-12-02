@@ -87,10 +87,7 @@
     <Compile Include="AreaRestrita\Cultura\BustoEstatuaOutrosInfo.cs" />
     <Compile Include="AreaRestrita\Cultura\EquipamentosInfo.cs" />
     <Compile Include="AreaRestrita\Cursos\CursoAvaliacaoInfo.cs" />
-    <Compile Include="AreaRestrita\Cursos\CursoCadastroInfo.cs" />
-    <Compile Include="AreaRestrita\Cursos\CursoDatasInfo.cs" />
     <Compile Include="AreaRestrita\Cursos\CursoModuloInfo.cs" />
-    <Compile Include="AreaRestrita\Cursos\CursosMatriculaInfo.cs" />
     <Compile Include="AreaRestrita\Cursos\CursoAlunoInfo.cs" />
     <Compile Include="AreaRestrita\Cursos\CursoAlunoInscritoInfo.cs" />
     <Compile Include="AreaRestrita\Cursos\MaterialCursoInfo.cs" />

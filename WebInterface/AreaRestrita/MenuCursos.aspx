@@ -22,7 +22,7 @@
                     </a>
                 </div>
                 <div class="AreaNaveg-card">
-                    <a id="linkMateriais" runat="server" href="~/AreaRestrita/AdmSiga/Cursos/MateriaisAluno.aspx" class="AreaNaveg-botao">
+                    <a id="linkMateriais" runat="server" href="~/AreaRestrita/AdmSiga/Cursos/MaterialCurso.aspx" class="AreaNaveg-botao">
                         Materiais
                     </a>
                 </div>

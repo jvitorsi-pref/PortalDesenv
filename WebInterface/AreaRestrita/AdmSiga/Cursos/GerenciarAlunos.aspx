@@ -39,10 +39,6 @@
                     CausesValidation="false" />
             </div>
             <asp:Panel ID="pnlLista" runat="server" CssClass="AreaNaveg">
-                <h2 class="Subtitulo">Alunos cadastrados</h2>
-                <p>
-                    Use o cadastro manual para solicita&ccedil;&otilde;es recebidas por e-mail ou telefone.
-                </p>
                 <div class="scroll">
                     <table class="display DtaGrid DtaGridTable no-buttons">
                         <thead>

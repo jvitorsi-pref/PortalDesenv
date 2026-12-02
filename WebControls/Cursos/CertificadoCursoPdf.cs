@@ -5,7 +5,7 @@ using System.IO;
 using iTextSharp.text;
 using iTextSharp.text.pdf;
 
-namespace WebInterface.AreaRestrita.AdmSiga.Cursos
+namespace PortalSiga.WebControls.Cursos
 {
     // PDF individual: a package devolve dados somente para inscrição FINALIZADO.
     public static class CertificadoCursoPdf

@@ -2,12 +2,11 @@ using System.Collections.Generic;
 using System.Web;
 using System.Web.UI;
 using System.Web.UI.WebControls;
-using PortalSiga.WebControls;
 
-namespace WebInterface.AreaRestrita.AdmSiga.Cursos
+namespace PortalSiga.WebControls.Cursos
 {
     // Mantém os rótulos como alternativa quando os scripts não estão disponíveis.
-    internal static class AvisoCurso
+    public static class AvisoCurso
     {
         public static void Exibir(Page pagina, string mensagem, bool erro, params Control[] alternativas)
         {

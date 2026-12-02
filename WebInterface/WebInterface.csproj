@@ -293,10 +293,10 @@
     <Content Include="AreaRestrita\AdmSiga\Cursos\AvaliacoesCurso.aspx" />
     <Content Include="AreaRestrita\AdmSiga\Cursos\GerenciarAlunos.aspx" />
     <Content Include="AreaRestrita\AdmSiga\Cursos\GerenciarCursos.aspx" />
-    <Content Include="AreaRestrita\AdmSiga\Cursos\GerenciarMateriais.aspx" />
+    <Content Include="AreaRestrita\AdmSiga\Cursos\GerenciarMaterialCurso.aspx" />
     <Content Include="AreaRestrita\AdmSiga\Cursos\GerenciarPresencas.aspx" />
     <Content Include="AreaRestrita\AdmSiga\Cursos\ListaPresenca.aspx" />
-    <Content Include="AreaRestrita\AdmSiga\Cursos\MateriaisAluno.aspx" />
+    <Content Include="AreaRestrita\AdmSiga\Cursos\MaterialCurso.aspx" />
     <Content Include="AreaRestrita\AdmSiga\Cursos\MinhaArea.aspx" />
     <Content Include="AreaRestrita\AdmSiga\Cursos\ValidacaoCursos.js" />
     <Content Include="AreaRestrita\AdmSiga\EAD\GerenciarVideoAulas.aspx" />
@@ -677,8 +677,6 @@
     <Content Include="AreaRestrita\Webservice\DadosLoteRestrito.aspx" />
     <Content Include="AreaRestrita\Webservice\DadosLoteRestrito2004.aspx" />
     <Content Include="AreaRestrita\Webservice\DadosLoteRestrito2026.aspx" />
-    <Content Include="AvaliacaoPortal.aspx" />
-    <Content Include="AvaliacaoQGIS.aspx" />
     <Content Include="BairrosOficiais.aspx" />
     <Content Include="ckeditor\adapters\jquery.js" />
     <Content Include="ckeditor\build-config.js" />
@@ -1675,8 +1673,6 @@
     <Compile Include="AreaRestrita\AdmSiga\Cursos\AvaliacoesCurso.aspx.designer.cs">
       <DependentUpon>AvaliacoesCurso.aspx</DependentUpon>
     </Compile>
-    <Compile Include="AreaRestrita\AdmSiga\Cursos\AvisoCurso.cs" />
-    <Compile Include="AreaRestrita\AdmSiga\Cursos\CertificadoCursoPdf.cs" />
     <Compile Include="AreaRestrita\AdmSiga\Cursos\GerenciarAlunos.aspx.cs">
       <DependentUpon>GerenciarAlunos.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -1691,12 +1687,12 @@
     <Compile Include="AreaRestrita\AdmSiga\Cursos\GerenciarCursos.aspx.designer.cs">
       <DependentUpon>GerenciarCursos.aspx</DependentUpon>
     </Compile>
-    <Compile Include="AreaRestrita\AdmSiga\Cursos\GerenciarMateriais.aspx.cs">
-      <DependentUpon>GerenciarMateriais.aspx</DependentUpon>
+    <Compile Include="AreaRestrita\AdmSiga\Cursos\GerenciarMaterialCurso.aspx.cs">
+      <DependentUpon>GerenciarMaterialCurso.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
-    <Compile Include="AreaRestrita\AdmSiga\Cursos\GerenciarMateriais.aspx.designer.cs">
-      <DependentUpon>GerenciarMateriais.aspx</DependentUpon>
+    <Compile Include="AreaRestrita\AdmSiga\Cursos\GerenciarMaterialCurso.aspx.designer.cs">
+      <DependentUpon>GerenciarMaterialCurso.aspx</DependentUpon>
     </Compile>
     <Compile Include="AreaRestrita\AdmSiga\Cursos\GerenciarPresencas.aspx.cs">
       <DependentUpon>GerenciarPresencas.aspx</DependentUpon>
@@ -1712,12 +1708,12 @@
     <Compile Include="AreaRestrita\AdmSiga\Cursos\ListaPresenca.aspx.designer.cs">
       <DependentUpon>ListaPresenca.aspx</DependentUpon>
     </Compile>
-    <Compile Include="AreaRestrita\AdmSiga\Cursos\MateriaisAluno.aspx.cs">
-      <DependentUpon>MateriaisAluno.aspx</DependentUpon>
+    <Compile Include="AreaRestrita\AdmSiga\Cursos\MaterialCurso.aspx.cs">
+      <DependentUpon>MaterialCurso.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
-    <Compile Include="AreaRestrita\AdmSiga\Cursos\MateriaisAluno.aspx.designer.cs">
-      <DependentUpon>MateriaisAluno.aspx</DependentUpon>
+    <Compile Include="AreaRestrita\AdmSiga\Cursos\MaterialCurso.aspx.designer.cs">
+      <DependentUpon>MaterialCurso.aspx</DependentUpon>
     </Compile>
     <Compile Include="AreaRestrita\AdmSiga\Cursos\MinhaArea.aspx.cs">
       <DependentUpon>MinhaArea.aspx</DependentUpon>
@@ -1726,7 +1722,6 @@
     <Compile Include="AreaRestrita\AdmSiga\Cursos\MinhaArea.aspx.designer.cs">
       <DependentUpon>MinhaArea.aspx</DependentUpon>
     </Compile>
-    <Compile Include="AreaRestrita\AdmSiga\Cursos\ModeloEmailCurso.cs" />
     <Compile Include="AreaRestrita\AdmSiga\EAD\GerenciarVideoAulas.aspx.cs">
       <DependentUpon>GerenciarVideoAulas.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -3518,20 +3513,6 @@
     </Compile>
     <Compile Include="AreaRestrita\Webservice\DadosLoteRestrito2026.aspx.designer.cs">
       <DependentUpon>DadosLoteRestrito2026.aspx</DependentUpon>
-    </Compile>
-    <Compile Include="AvaliacaoPortal.aspx.cs">
-      <DependentUpon>AvaliacaoPortal.aspx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
-    <Compile Include="AvaliacaoPortal.aspx.designer.cs">
-      <DependentUpon>AvaliacaoPortal.aspx</DependentUpon>
-    </Compile>
-    <Compile Include="AvaliacaoQGIS.aspx.cs">
-      <DependentUpon>AvaliacaoQGIS.aspx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
-    <Compile Include="AvaliacaoQGIS.aspx.designer.cs">
-      <DependentUpon>AvaliacaoQGIS.aspx</DependentUpon>
     </Compile>
     <Compile Include="BairrosOficiais.aspx.cs">
       <DependentUpon>BairrosOficiais.aspx</DependentUpon>

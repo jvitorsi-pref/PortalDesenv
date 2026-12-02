@@ -121,14 +121,8 @@
     <Compile Include="AreaRestrita\Cultura\BustoEstatuaOutrosDAL.cs" />
     <Compile Include="AreaRestrita\Cultura\EquipamentosDAL.cs" />
     <Compile Include="AreaRestrita\Cursos\AdministracaoCursoDAL.cs" />
-    <Compile Include="AreaRestrita\Cursos\CursoAvaliacaoDAL.cs" />
-    <Compile Include="AreaRestrita\Cursos\CursoCadastroDAL.cs" />
-    <Compile Include="AreaRestrita\Cursos\CursoDatasDAL.cs" />
-    <Compile Include="AreaRestrita\Cursos\CursoModuloDAL.cs" />
-    <Compile Include="AreaRestrita\Cursos\CursosMatriculaDAL.cs" />
     <Compile Include="AreaRestrita\Cursos\CursoAlunoDAL.cs" />
     <Compile Include="AreaRestrita\Cursos\CursoAlunoInscritoDAL.cs" />
-    <Compile Include="AreaRestrita\Cursos\CursosRelatoriosDAL.cs" />
     <Compile Include="AreaRestrita\Cursos\MaterialCursosDAL.cs" />
     <Compile Include="AreaRestrita\DefesaCivil\AbrigosDAL.cs" />
     <Compile Include="AreaRestrita\DefesaCivil\EmergencialDAL.cs" />

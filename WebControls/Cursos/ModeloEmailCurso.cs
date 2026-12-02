@@ -3,12 +3,12 @@ using System.Globalization;
 using System.Text;
 using System.Web;
 
-namespace WebInterface.AreaRestrita.AdmSiga.Cursos
+namespace PortalSiga.WebControls.Cursos
 {
     // Somente HTML: não cria cliente SMTP nem altera PortalSiga.WebControls.EnvioEmail.
     // O Corpo é usado por lembrete e espera (o helper acrescenta cabeçalho/rodapé).
     // O Completo reproduz o mesmo envelope quando o certificado exige PDF anexo.
-    internal static class ModeloEmailCurso
+    public static class ModeloEmailCurso
     {
         public const string LogoSiga = "https://siga.santoandre.sp.gov.br/Includes/Imagens/Logo_Siga_Nome_540x86.png";
         public const string LogoPrefeitura = "https://siga.santoandre.sp.gov.br/Includes/Imagens/imgPSA.png";
