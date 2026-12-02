@@ -40,15 +40,6 @@ namespace WebInterface.AreaRestrita.AdmSiga.Cursos {
         protected global::WebInterface.AreaRestrita.Controles.BotaoSair BotaoSair1;
         
         /// <summary>
-        /// Controle btnNovo.
-        /// </summary>
-        /// <remarks>
-        /// Campo gerado automaticamente.
-        /// Modificar a declaração do campo de movimento do arquivo de designer para o arquivo code-behind.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.Button btnNovo;
-        
-        /// <summary>
         /// Controle lblAviso.
         /// </summary>
         /// <remarks>
@@ -58,13 +49,22 @@ namespace WebInterface.AreaRestrita.AdmSiga.Cursos {
         protected global::System.Web.UI.WebControls.Label lblAviso;
         
         /// <summary>
+        /// Controle btnNovo.
+        /// </summary>
+        /// <remarks>
+        /// Campo gerado automaticamente.
+        /// Modificar a declaração do campo de movimento do arquivo de designer para o arquivo code-behind.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Button btnNovo;
+        
+        /// <summary>
         /// Controle pnlLista.
         /// </summary>
         /// <remarks>
         /// Campo gerado automaticamente.
         /// Modificar a declaração do campo de movimento do arquivo de designer para o arquivo code-behind.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.Panel pnlLista;
+        protected global::System.Web.UI.HtmlControls.HtmlGenericControl pnlLista;
         
         /// <summary>
         /// Controle rptCursos.

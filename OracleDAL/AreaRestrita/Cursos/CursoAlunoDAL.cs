@@ -13,7 +13,6 @@ namespace PortalSiga.OracleDAL.AreaRestrita.Cursos
     /// </summary>
     public class CursoAlunoDAL
     {
-        // Nome da package. Confirme o owner: o DAL anterior usava GEOSIGA.
         private const string PKG_SIGA_CURSO_USUARIO = "GEOSIGA.PKG_SIGA_CURSO_USUARIO.";
         private const string PKG_SIGA_CURSO_INSCRICAO = "GEOSIGA.PKG_SIGA_CURSO_INSCRICAO.";
         private const string PKG_SIGA_CURSO_MATERIAL = "GEOSIGA.PKG_SIGA_CURSO_MATERIAL.";

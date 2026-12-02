@@ -1850,7 +1850,6 @@ slideshow-containerDic {
 }
 
 /* Estrutura dos editores e prévias de Cursos. Os controles continuam usando o tema do portal. */
-.gc .AreaNaveg { height: auto; min-height: 0; box-sizing: border-box; }
 .gc .gc-dialog-topo { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
 .gc .gc-dialog-topo h2 { margin: 0; }
 .gc .gc-contexto { margin: 8px 0 16px; }

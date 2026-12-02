@@ -3,6 +3,7 @@
 <%@ Register Src="~/AreaRestrita/Controles/BotaoVoltar.ascx" TagName="BotaoVoltar" TagPrefix="uc" %>
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
     <script src='<%= ResolveUrl("~/AreaRestrita/AdmSiga/Cursos/ValidacaoCursos.js") %>'></script>
+    <link rel="stylesheet" href='<%= ResolveUrl("~/AreaRestrita/Includes/Estilos/style.css") %>' />
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
     <form id="frmMasterPortal" runat="server">
@@ -18,20 +19,22 @@
                 <uc:BotaoSair ID="BotaoSair1" runat="server" />
             </div>
         </div>
-        <div class="gc cursos-siga-page">
-            <div style="display:flex; flex-direction:row; justify-content:space-between; align-items:center;">
-                <h1 class="Titulo">Gerenciar Cursos</h1>
-                <asp:Button
-                    ID="btnNovo"
-                    runat="server"
-                    Text="Novo curso"
-                    CssClass="botao"
-                    OnClick="btnNovo_Click"
-                    CausesValidation="false" />
-            </div>
-            <asp:Label ID="lblAviso" runat="server" CssClass="gc-aviso" Visible="false" role="status" />
-            <%-- O grid fica sempre à vista; os editores são modais acima dele. --%>
-            <asp:Panel ID="pnlLista" runat="server" CssClass="AreaNaveg">
+        <div class="gc cursos-siga-page">            
+            <div class="AreaNaveg"> 
+                <asp:Label ID="lblAviso" runat="server" CssClass="gc-aviso" Visible="false" role="status" />
+                <div class="col-100" style="text-align:center;">
+                    <h1 class="Titulo">Gerenciar Cursos</h1>
+                    <div style="display:flex; justify-content:flex-end;">
+                        <asp:Button
+                        ID="btnNovo"
+                        runat="server"
+                        Text="Novo curso"
+                        CssClass="botao"
+                        OnClick="btnNovo_Click"
+                        CausesValidation="false" />
+                    </div>
+                </div>
+                <div id="pnlLista" runat="server">
                 <div class="scroll">
                     <table class="display DtaGrid DtaGridTable no-buttons">
                         <thead>
@@ -80,7 +83,8 @@
                         </tbody>
                     </table>
                 </div>
-            </asp:Panel>
+            </div>
+            </div>
             <%-- Modal do curso: dados, turmas e lista de espera do curso selecionado. --%>
             <asp:Panel
                 ID="pnlCurso"
