@@ -49,7 +49,7 @@ namespace WebInterface.AreaRestrita.AdmSiga.Cursos
                 catch (Exception ex)
                 {
                     System.Diagnostics.Trace.TraceError("Presenca init: " + ex.GetType().FullName);
-                    Aviso(CursoAlunoDAL.MensagemErro(ex, "Não foi possível carregar os alunos da aula."), true);
+                    Aviso("Não foi possível carregar os alunos da aula.", true);
                 }
             }
         }
@@ -75,7 +75,7 @@ namespace WebInterface.AreaRestrita.AdmSiga.Cursos
                 catch (Exception ex)
                 {
                     System.Diagnostics.Trace.TraceError("Presenca cursos: " + ex.GetType().FullName);
-                    Aviso(CursoAlunoDAL.MensagemErro(ex, "Não foi possível carregar os cursos."), true);
+                    Aviso("Não foi possível carregar os cursos.", true);
                 }
             }
         }
@@ -87,7 +87,7 @@ namespace WebInterface.AreaRestrita.AdmSiga.Cursos
             catch (Exception ex)
             {
                 System.Diagnostics.Trace.TraceError("Presenca modo: " + ex.GetType().FullName);
-                Aviso(CursoAlunoDAL.MensagemErro(ex, "Não foi possível atualizar a situação desta aula."), true);
+                Aviso("Não foi possível atualizar a situação desta aula.", true);
                 btnSalvarPresenca.Visible = btnPrevia.Visible = btnCertificados.Visible = false;
             }
         }
@@ -251,7 +251,7 @@ namespace WebInterface.AreaRestrita.AdmSiga.Cursos
             catch (Exception ex)
             {
                 System.Diagnostics.Trace.TraceError("Presenca turmas: " + ex.GetType().FullName);
-                Aviso(CursoAlunoDAL.MensagemErro(ex, "Não foi possível carregar as turmas."), true);
+                Aviso("Não foi possível carregar as turmas.", true);
             }
         }
 
@@ -271,7 +271,7 @@ namespace WebInterface.AreaRestrita.AdmSiga.Cursos
             catch (Exception ex)
             {
                 System.Diagnostics.Trace.TraceError("Presenca turma: " + ex.GetType().FullName);
-                Aviso(CursoAlunoDAL.MensagemErro(ex, "Não foi possível carregar as aulas."), true);
+                Aviso("Não foi possível carregar as aulas.", true);
                 return;
             }
 
@@ -294,7 +294,7 @@ namespace WebInterface.AreaRestrita.AdmSiga.Cursos
             catch (Exception ex)
             {
                 System.Diagnostics.Trace.TraceError("Presenca consulta aulas: " + ex.GetType().FullName);
-                Aviso(CursoAlunoDAL.MensagemErro(ex, "Não foi possível carregar as aulas."), true);
+                Aviso("Não foi possível carregar as aulas.", true);
                 return;
             }
 
@@ -336,7 +336,7 @@ namespace WebInterface.AreaRestrita.AdmSiga.Cursos
             catch (Exception ex)
             {
                 System.Diagnostics.Trace.TraceError("Presenca seleção: " + ex.GetType().FullName);
-                Aviso(CursoAlunoDAL.MensagemErro(ex, "Aula indisponível."), true);
+                Aviso("Aula indisponível.", true);
             }
         }
 
@@ -395,7 +395,7 @@ namespace WebInterface.AreaRestrita.AdmSiga.Cursos
             catch (Exception ex)
             {
                 System.Diagnostics.Trace.TraceError("Presenca baixa: " + ex.GetType().FullName);
-                ErroAcao(CursoAlunoDAL.MensagemErro(ex, "Não foi possível confirmar a presença. Confira se a aula terminou e se a lista não mudou."));
+                Aviso("Não foi possível confirmar a presença. Confira se a aula terminou e se a lista não mudou.", true);
             }
         }
 
@@ -485,7 +485,7 @@ namespace WebInterface.AreaRestrita.AdmSiga.Cursos
             catch (Exception ex)
             {
                 System.Diagnostics.Trace.TraceError("Lembrete prévia em massa: " + ex.GetType().FullName);
-                ErroAcao(CursoAlunoDAL.MensagemErro(ex, "Não foi possível preparar o lembrete. Confira a aula e os alunos selecionados."));
+                Aviso("Não foi possível preparar o lembrete. Confira a aula e os alunos selecionados.", true);
             }
         }
 
@@ -518,7 +518,7 @@ namespace WebInterface.AreaRestrita.AdmSiga.Cursos
             catch (Exception ex)
             {
                 System.Diagnostics.Trace.TraceError("Lembrete individual: " + ex.GetType().FullName);
-                ErroAcao(CursoAlunoDAL.MensagemErro(ex, "Não foi possível preparar o lembrete individual."));
+                Aviso("Não foi possível preparar o lembrete individual.", true);
             }
         }
 
@@ -624,7 +624,7 @@ namespace WebInterface.AreaRestrita.AdmSiga.Cursos
             catch (Exception ex)
             {
                 System.Diagnostics.Trace.TraceError("Lembrete confirmação: " + ex.GetType().FullName);
-                ErroAcao(CursoAlunoDAL.MensagemErro(ex, "Não foi possível confirmar o envio. Confira a turma e tente novamente."));
+                Aviso("Não foi possível confirmar o envio. Confira a turma e tente novamente.", true);
             }
         }
         protected void btnEditarPresenca_Click(object sender, EventArgs e)
@@ -645,7 +645,7 @@ namespace WebInterface.AreaRestrita.AdmSiga.Cursos
                 lblAviso.Visible = true;
                 AvisoCurso.Atencao(this, orientacao); // A orientação deve continuar visível após o aviso.
             }
-            catch (Exception ex) { ErroAcao(CursoAlunoDAL.MensagemErro(ex, "Não foi possível editar as presenças.")); }
+            catch (Exception ex) { Aviso("Não foi possível editar as presenças.", true); }
         }
 
         // Revalida seleção, conclusão, turma e o último horário da agenda em cada operação.
@@ -697,7 +697,7 @@ namespace WebInterface.AreaRestrita.AdmSiga.Cursos
                 pnlErroAcao.Visible = false;
                 pnlCertificados.Visible = true;
             }
-            catch (Exception ex) { ErroAcao(CursoAlunoDAL.MensagemErro(ex, "Selecione alunos finalizados para emitir certificados.")); }
+            catch (Exception ex) { Aviso("Selecione alunos finalizados para emitir certificados.", true); }
         }
 
         protected void btnCancelarCertificados_Click(object sender, EventArgs e)
@@ -789,7 +789,7 @@ namespace WebInterface.AreaRestrita.AdmSiga.Cursos
             {
                 System.Diagnostics.Trace.TraceError("Certificado confirmação: " + ex.GetType().FullName);
                 LimparCertificados();
-                ErroAcao(CursoAlunoDAL.MensagemErro(ex, "Não foi possível confirmar o envio dos certificados."));
+                Aviso("Não foi possível confirmar o envio dos certificados.", true);
             }
         }
 
