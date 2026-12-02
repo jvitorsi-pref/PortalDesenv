@@ -1,4 +1,5 @@
 ﻿using PortalSiga.WebControls;
+using PortalSiga.WebControls.Cursos;
 using PortalSiga.OracleDAL.AreaRestrita.Cursos;
 using PortalSiga.Model.AreaRestrita.Cursos;
 using System;
@@ -222,8 +223,8 @@ namespace WebInterface.AreaRestrita.AdmSiga.Cursos
             }
             catch (Exception ex)
             {
-                ClientScript.RegisterStartupScript(GetType(), "alert",
-                    "swalPadrao('Erro!', 'Erro ao salvar o material: " + ex.Message.Replace("'", "") + "', 'error');", true);
+                System.Diagnostics.Trace.TraceError("Material curso: " + ex.GetType().FullName);
+                AvisoCurso.Exibir(this, CursoAlunoDAL.MensagemErro(ex, "Não foi possível salvar o material."), true);
             }
         }
         private void LimparFormulario()

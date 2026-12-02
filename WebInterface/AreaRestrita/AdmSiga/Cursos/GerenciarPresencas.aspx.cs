@@ -266,14 +266,40 @@ namespace WebInterface.AreaRestrita.AdmSiga.Cursos
             int curso, turma;
             if (!int.TryParse(ddlCurso.SelectedValue, out curso) ||
                 !int.TryParse(ddlTurma.SelectedValue, out turma)) return;
+            DataTable dadosTurma;
+            try { dadosTurma = _dal.Turma(turma); }
+            catch (Exception ex)
+            {
+                System.Diagnostics.Trace.TraceError("Presenca turma: " + ex.GetType().FullName);
+                Aviso(CursoAlunoDAL.MensagemErro(ex, "Não foi possível carregar as aulas."), true);
+                return;
+            }
+
             try
             {
-                DataTable dadosTurma = _dal.Turma(turma);
                 if (dadosTurma.Rows.Count != 1 ||
                     Convert.ToInt32(dadosTurma.Rows[0]["ID_CURSO"]) != curso ||
                     Convert.ToString(dadosTurma.Rows[0]["IND_CANCELADA"]) == "S")
                     throw new InvalidOperationException("Turma indisponível.");
-                DataTable aulas = _dal.Aulas(turma);
+            }
+            catch (Exception ex)
+            {
+                System.Diagnostics.Trace.TraceError("Presenca validação turma: " + ex.GetType().FullName);
+                Aviso("Não foi possível carregar as aulas.", true);
+                return;
+            }
+
+            DataTable aulas;
+            try { aulas = _dal.Aulas(turma); }
+            catch (Exception ex)
+            {
+                System.Diagnostics.Trace.TraceError("Presenca consulta aulas: " + ex.GetType().FullName);
+                Aviso(CursoAlunoDAL.MensagemErro(ex, "Não foi possível carregar as aulas."), true);
+                return;
+            }
+
+            try
+            {
                 aulas.Columns.Add("ROTULO", typeof(string));
                 foreach (DataRow r in aulas.Rows)
                     r["ROTULO"] = Convert.ToDateTime(r["HORA_INICIO"]).ToString("dd/MM/yyyy HH:mm") +
@@ -283,7 +309,7 @@ namespace WebInterface.AreaRestrita.AdmSiga.Cursos
             catch (Exception ex)
             {
                 System.Diagnostics.Trace.TraceError("Presenca aulas: " + ex.GetType().FullName);
-                Aviso(CursoAlunoDAL.MensagemErro(ex, "Não foi possível carregar as aulas."), true);
+                Aviso("Não foi possível carregar as aulas.", true);
             }
         }
 
