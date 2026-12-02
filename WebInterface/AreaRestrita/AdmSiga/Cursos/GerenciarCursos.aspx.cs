@@ -365,6 +365,8 @@ namespace WebInterface.AreaRestrita.AdmSiga.Cursos
                 int id = _dal.SalvarCurso(Curso, nome, desc, requisito);
                 Turma = Aula = null;
                 CarregarCurso(id);
+                rptCursos.DataSource = _dal.Cursos();
+                rptCursos.DataBind();
                 Aviso("Curso salvo. Lista de espera vinculada automaticamente.", false);
             }
             catch (Exception ex)

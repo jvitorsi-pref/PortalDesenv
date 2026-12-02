@@ -2,7 +2,6 @@
 <%@ Register Src="~/AreaRestrita/Controles/BotaoSair.ascx" TagName="BotaoSair" TagPrefix="uc" %>
 <%@ Register Src="~/AreaRestrita/Controles/BotaoVoltar.ascx" TagName="BotaoVoltar" TagPrefix="uc" %>
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
-    <link rel="stylesheet" href='<%= ResolveUrl("~/AreaRestrita/Includes/Estilos/style.css") %>' />
     
     <script type="text/javascript" src="../../../Includes/JavaScripts/mascara.js"></script>
 </asp:Content>
