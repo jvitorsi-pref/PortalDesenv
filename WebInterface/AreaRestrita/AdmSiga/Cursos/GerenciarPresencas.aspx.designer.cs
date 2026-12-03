@@ -40,15 +40,6 @@ namespace WebInterface.AreaRestrita.AdmSiga.Cursos {
         protected global::WebInterface.AreaRestrita.Controles.BotaoSair BotaoSair1;
         
         /// <summary>
-        /// Controle lblAviso.
-        /// </summary>
-        /// <remarks>
-        /// Campo gerado automaticamente.
-        /// Modificar a declaração do campo de movimento do arquivo de designer para o arquivo code-behind.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.Label lblAviso;
-        
-        /// <summary>
         /// Controle ddlCurso.
         /// </summary>
         /// <remarks>

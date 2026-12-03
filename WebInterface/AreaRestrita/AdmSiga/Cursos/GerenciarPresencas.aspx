@@ -11,9 +11,10 @@
             <div class="col-50" style="text-align:right"><uc:BotaoSair ID="BotaoSair1" runat="server" /></div>
         </div>
         <div class="presenca-curso cursos-siga-page">
-            <h1 class="Titulo" style="text-align:center">Gerenciar Presença</h1>
             <div class="AreaNaveg">
-                <asp:Label ID="lblAviso" runat="server" CssClass="aviso" Visible="false" role="status" />
+                
+                <h1 class="Titulo" style="text-align:center">Gerenciar Presença</h1>
+                <br />
                 <div class="campo"><label for="<%= ddlCurso.ClientID %>">Curso</label><asp:DropDownList ID="ddlCurso" runat="server" CssClass="ComboBox" AutoPostBack="true" OnSelectedIndexChanged="ddlCurso_SelectedIndexChanged" /></div>
                 <div class="campo"><label for="<%= ddlTurma.ClientID %>">Turma</label><asp:DropDownList ID="ddlTurma" runat="server" CssClass="ComboBox" AutoPostBack="true" OnSelectedIndexChanged="ddlTurma_SelectedIndexChanged" /></div>
                 <div class="campo"><label for="<%= ddlAula.ClientID %>">Aula</label><asp:DropDownList ID="ddlAula" runat="server" CssClass="ComboBox" AutoPostBack="true" OnSelectedIndexChanged="ddlAula_SelectedIndexChanged" /></div>

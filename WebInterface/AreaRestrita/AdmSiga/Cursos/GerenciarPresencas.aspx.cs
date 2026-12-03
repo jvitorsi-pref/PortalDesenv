@@ -156,10 +156,7 @@ namespace WebInterface.AreaRestrita.AdmSiga.Cursos
 
         private void Aviso(string texto, bool erro)
         {
-            lblAviso.Text = HttpUtility.HtmlEncode(texto);
-            lblAviso.CssClass = erro ? "aviso erro" : "aviso";
-            lblAviso.Visible = true;
-            AvisoCurso.Exibir(this, texto, erro, lblAviso);
+            AvisoCurso.Exibir(this, texto, erro);
         }
 
         private void ErroAcao(string texto)
@@ -640,9 +637,6 @@ namespace WebInterface.AreaRestrita.AdmSiga.Cursos
                 CarregarGrid(aula);
                 pnlPresenca.Visible = true;
                 string orientacao = "Revise as presenças; clique em Confirmar presença para recalcular a conclusão.";
-                lblAviso.Text = HttpUtility.HtmlEncode(orientacao);
-                lblAviso.CssClass = "aviso";
-                lblAviso.Visible = true;
                 AvisoCurso.Atencao(this, orientacao); // A orientação deve continuar visível após o aviso.
             }
             catch (Exception ex) { Aviso("Não foi possível editar as presenças.", true); }
