@@ -298,7 +298,7 @@
     <Content Include="AreaRestrita\AdmSiga\Cursos\ListaPresenca.aspx" />
     <Content Include="AreaRestrita\AdmSiga\Cursos\MaterialCurso.aspx" />
     <Content Include="AreaRestrita\AdmSiga\Cursos\MinhaArea.aspx" />
-    <Content Include="AreaRestrita\AdmSiga\Cursos\ValidacaoCursos.js" />
+    <Content Include="Includes\JavaScripts\ValidacaoCursos.js" />
     <Content Include="AreaRestrita\AdmSiga\EAD\GerenciarVideoAulas.aspx" />
     <Content Include="AreaRestrita\AdmSiga\Equipe\Atividades.aspx" />
     <Content Include="AreaRestrita\AdmSiga\Equipe\CamadasAtividades.aspx" />
